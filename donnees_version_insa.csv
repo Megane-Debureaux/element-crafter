@@ -1,0 +1,34 @@
+Element 1,Element 2,Resulat
+,,Boulgour
+,,Étudiant
+,,Bâtiment
+,,Turne
+Étudiant,Turne,After
+After,Bâtiment,Esca
+Étudiant,Bâtiment,Département
+Esca,After,Alcool
+GCU,Étudiant,Ruine
+Alcool,Bâtiment,K-fet
+Étudiant,Alcool,William
+Bâtiment,Ruine,Humanités
+Bâtiment,Boulgour,RI
+RI,Alcool,Beurk Bourré
+Étudiant,Étudiant,Miff
+Humanités,Alcool,Urhinos
+Miff,Turne,Karaoké
+Département,Bâtiment,GCU
+Miff,Karaoké,Chant de Miff
+Département,Miff,FIMI
+FIMI ,K-Fet,Chomage
+Département,Chomage,TC
+Boulgour,Turne,Moisissure
+Moisissure,Département,BS
+After,Turne,Sécu
+Sécu,Bâtiment,Incendie
+Incendie,Département,IF
+Étudiant,IF,Argent
+FIMI,Département,GM
+FIMI,Étudiant,Travail
+,,MAT
+Département,Travail,GE
+,,Chimie
