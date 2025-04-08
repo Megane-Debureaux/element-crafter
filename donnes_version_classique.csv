@@ -1,37 +1,80 @@
-
 Element 1 ;Element 2;Resultat
+;;Feu
+;;Eau
+;;Vent
+;;Terre
 Eau;Terre;Plante
-Vent;Terre;PoussiÃ¨re
+Vent;Terre;Poussière
 Feu;Eau;Vapeur
 Plante;Eau;Arbre
-Arbre;Arbre;ForÃªt
+Arbre;Arbre;Forêt
 Eau;Eau;Lac
 Mer;Vent;Vague
 Feu;Terre;Argile
 Arbre;Vent;Pollen
-PoussiÃ¨re;Feu;Poudre Ã  canon
+Poussière;Feu;Poudre à canon
 Lac;Lac;Mer
-Lac;ForÃªt;MarÃ©cage
+Lac;Forêt;Marécage
 Vent;Feu;Soleil
-Soleil;Mer;Sable
-Sable;MarÃ©cage;Sables mouvants
+Soleil;Mer;Sel
+Sable;Marécage;Sables mouvants
 Plante;Mer;Algue
-Algue;Soleil;OxygÃ¨ne
-OxygÃ¨ne;Argile;Humain
+Algue;Soleil;Oxygène
+Oxygène;Argile;Humain
 Argile;Feu;Brique
 Brique;Brique;Mur
 Mur;Mur;Maison
 Maison;Maison;Village
 Village;Village;Ville
-Humain;Humain;BÃ©bÃ©
+Humain;Humain;Amour
 Humain;Pollen;Allergies
 Maison;Plante;Jardin
 Humain;Allergies;Pleurs
-Pleurs;BÃ©bÃ©;Fatigue
+Pleurs;Bébé;Fatigue
 Humain ;Fatigue;Mort
-Poudre Ã  canon;Feu;Explosion
+Poudre à canon;Feu;Explosion
 Explosion;Maison;Ruine
-Ruine;Mort;FantÃ´me
-FantÃ´me;Pleurs;HantÃ©
-Maison;HantÃ©;Attraction
-
+Ruine;Mort;Fantôme
+Fantôme;Pleurs;Hanté
+Maison;Hanté;Attraction
+Feu;Feu;Lave
+Lave;Eau;Pierre
+Pierre;Eau ;Sable
+Vapeur;Vapeur;Pression
+Humain;Eau;Bouteille
+Bouteille;Pression ;Fusée à eau
+Vague;Ville;Tsunami
+Sables mouvants;Humain;Mort
+Jardin;Plante;Légumes
+Légumes;Humain;Cuisine
+Attraction;Enfant;Kermesse
+Sable;Feu;Verre
+Verre;Sable;Temps
+Bébé;Temps;Enfant
+Cuisine;Sel;Plat
+Sel;Mer;Mer morte
+Plat;Humain;Vie
+Vie;Temps;Mort
+Temps;Temps;Evolution
+Humain;Mer;Plongée
+Plongée;Algues;Poisson
+Poisson;Evolution;Dinosaures
+Dinosaures;Mort;Météorite
+Amour;Temps;Vie
+Humain;Maison;Famille
+Famille;Amour;Bébé
+Vent;Vapeur;Nuage
+Vent;Nuage;Ciel
+Ciel;Pierre;Lune
+Lune;Ciel;Nuit
+Nuit;Ciel ;Étoiles
+Ciel;Étoiles;Espace
+Vie;Espace;Extraterrestres
+Extraterrestres;Fusée à eau;Ovni
+Feu;Pierre;Métal
+Métal;Humain;Outils
+Outils;Arbre;Bois
+Eau;Bois;Bateau
+Bateau;Mer ;Voyage
+Terre;Vie;Humain
+Eau;Soleil;Vie
