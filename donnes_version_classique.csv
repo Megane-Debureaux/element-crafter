@@ -1,4 +1,5 @@
-﻿Element 1 ;Element 2;Resultat
+
+Element 1 ;Element 2;Resultat
 Eau;Terre;Plante
 Vent;Terre;Poussière
 Feu;Eau;Vapeur
@@ -33,3 +34,4 @@ Explosion;Maison;Ruine
 Ruine;Mort;Fantôme
 Fantôme;Pleurs;Hanté
 Maison;Hanté;Attraction
+
