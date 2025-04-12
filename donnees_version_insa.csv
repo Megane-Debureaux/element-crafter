@@ -1,34 +1,39 @@
-Element 1,Element 2,Resulat
-,,Boulgour
-,,Étudiant
-,,Bâtiment
-,,Turne
-Étudiant,Turne,After
-After,Bâtiment,Esca
-Étudiant,Bâtiment,Département
-Esca,After,Alcool
-GCU,Étudiant,Ruine
-Alcool,Bâtiment,K-fet
-Étudiant,Alcool,William
-Bâtiment,Ruine,Humanités
-Bâtiment,Boulgour,RI
-RI,Alcool,Beurk Bourré
-Étudiant,Étudiant,Miff
-Humanités,Alcool,Urhinos
-Miff,Turne,Karaoké
-Département,Bâtiment,GCU
-Miff,Karaoké,Chant de Miff
-Département,Miff,FIMI
-FIMI ,K-Fet,Chomage
-Département,Chomage,TC
-Boulgour,Turne,Moisissure
-Moisissure,Département,BS
-After,Turne,Sécu
-Sécu,Bâtiment,Incendie
-Incendie,Département,IF
-Étudiant,IF,Argent
-FIMI,Département,GM
-FIMI,Étudiant,Travail
-,,MAT
-Département,Travail,GE
-,,Chimie
+Element 1,Element 2,Resulat;Element 1;Element 2;R�sultat
+,,Boulgour;;;Boulgour
+,,Étudiant;;;Etudiant
+,,Bâtiment;;;B�timent
+,,Turne;;;Turne
+Étudiant,Turne,After;Etudiant;Turne;After
+After,Bâtiment,Esca;After;B�timent;Escalier
+Étudiant,Bâtiment,Département;Etudiant;B�timent;D�partement
+Esca,After,Alcool;Escalier;After;Alcool
+GCU,Étudiant,Ruine;GCU;Etudiant;Ruine
+Alcool,Bâtiment,K-fet;Alcool;B�timent;K-Fet
+Étudiant,Alcool,William;Etudiant;Alcool ;William
+Bâtiment,Ruine,Humanités;B�timent;Ruine;Humanit�s
+Bâtiment,Boulgour,RI;B�timent;Boulgour;RI
+RI,Alcool,Beurk Bourré;RI;Alcool ;Beurk Bourr�
+Étudiant,Étudiant,Miff;Etudiant;Etudiant;Miff
+Humanités,Alcool,Urhinos;Humanit�s;Alcool ;Urhinos
+Miff,Turne,Karaoké;Miff;Turne;Karaok�
+Département,Bâtiment,GCU;D�partement;B�timent;CGU
+Miff,Karaoké,Chant de Miff;Miff;Karaok�;Chant de miff
+Département,Miff,FIMI;D�partement;Miff;FIMI
+FIMI ,K-Fet,Chomage;FIMI;K-Fet;Ch�mage
+Département,Chomage,TC;D�partement;Ch�mage;TC
+Boulgour,Turne,Moisissure;Boulgour;Turne;Moisissure
+Moisissure,Département,BS;Moisissure;D�partement;BS
+After,Turne,Sécu;After;Turne;S�cu
+Sécu,Bâtiment,Incendie;S�cu;B�timent;Incendie
+Incendie,Département,IF;Incendie;D�partement;IF
+Étudiant,IF,Argent;Etudiant;IF;Argent
+FIMI,Département,GM;FIMI;D�partement ;GM
+FIMI,Étudiant,Travail;FIMI;Etudiant;Travail
+,,MAT;D�partement;Travail;GE
+Département,Travail,GE;B�timent;B�timent;Direction de l'INSA
+,,Chimie;Direction de l'INSA;Ch�mage;Hackers
+;Chant de miff;Alcool ;Int�
+;Int�;Etudiant;Biz
+;Argent;Direction de l'INSA;Error 404
+;S�cu;Alcool ;Post-partiels
+;Incendie;Biz;CA FAIT PIMPONNNN
