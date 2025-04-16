@@ -31,3 +31,5 @@ class MenuControler:
     
     def quit(self):
         self.menu_view.destroy()
+        
+        
