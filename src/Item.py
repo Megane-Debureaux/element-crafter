@@ -1,31 +1,29 @@
-
-
 class Item:
     """
-    Représente un item dans le jeu.
+    Represente un item dans le jeu.
 
     Attributs :
     ----------
     name : str
         Le nom de l'objet.
     image : str
-        Le chemin vers l'image associée à l'objet.
+        Le chemin vers l'image associee a l'objet.
     merge_dict : dict
         Un dictionnaire contenant les combinaisons possibles avec d'autres objets.
 
-    Méthodes :
+    Methodes :
     ---------
     is_unlocked():
-        Vérifie si l'objet est débloqué.
+        Permet de savoir si l'item a été découvert ou non par l'utilisateur
     add_merge(item2, result):
-        Ajoute une combinaison possible avec un autre objet dans le dictionnaire des comnbinaisons.
+        Ajoute une combinaison possible avec un autre objet dans le dictionnaire des combinaisons.
     """
 
     def __init__(self, name):
         """
         Initialise un nouvel objet avec un nom.
 
-        Paramètres :
+        Parametres :
         -----------
         name : str
             Le nom de l'objet.
@@ -36,12 +34,12 @@ class Item:
 
     def is_unlocked(self):
         """
-        Vérifie si l'objet est débloqué.
+        Verifie si l'objet est debloque.
 
         Retourne :
         ---------
         bool
-            True si l'objet est débloqué, False sinon.
+            True si l'objet est debloque, False sinon.
         """
         pass
 
@@ -49,11 +47,11 @@ class Item:
         """
         Ajoute une combinaison possible avec un autre objet.
 
-        Paramètres :
+        Parametres :
         -----------
         item2 : str
-            Le nom de l'autre objet avec lequel cet objet peut être combiné.
+            Le nom de l'autre objet avec lequel cet objet peut etre combine.
         result : str
-            Le résultat de la combinaison.
+            Le resultat de la combinaison.
         """
         self.merge_dict[item2] = result
