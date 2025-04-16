@@ -24,6 +24,7 @@ class MenuView(tk.Tk) :
         display_list_saves(self, liste_sauvegardes) : Methode qui permet d'afficher les sauvegardes dans la fenetre
         new_game(self, event) :  fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
         get_gamemode(self, event) : fonction callback qui récupère les choix des radiobutton et affiche la GameView correspondante
+        check_validate(self, event) : Fonction callback qui charge les sauvegardes en fonction du nom du joueur renseigné
     """ 
     
     def __init__(self, controler) :
@@ -62,6 +63,7 @@ class MenuView(tk.Tk) :
         #bouton valider
         self.validate = tk.Button(text = "Valider")
         self.validate.grid(self.frame, row = 0, column = 2)
+        self.validate.bind("<Button-1>", check_validate)
         
         
         
@@ -196,6 +198,7 @@ class MenuView(tk.Tk) :
         new_save_name = zone.get()
         
         return new_save_name
+    
         
     def get_gamemode(self, event):
         """
@@ -216,6 +219,21 @@ class MenuView(tk.Tk) :
         if self.gamemode.get() == "INSA":
             self.controler.create_new_save()
             
+    def check_validate(self, event):
+        """
+        Fonction callback qui charge les sauvegardes en fonction du nom du joueur renseigné
+
+        Parameters
+        ----------
+        event : TYPE evenement
+            DESCRIPTION.clic gauche sur le bouton "Valider"
+
+        Returns
+        -------
+        None.
+
+        """
+        self.controler.load_saves()
 
 
         
