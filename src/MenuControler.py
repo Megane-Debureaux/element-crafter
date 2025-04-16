@@ -72,4 +72,3 @@ class MenuControler:
         Ferme la vue du menu.
         """
         self.menu_view.destroy()
-
