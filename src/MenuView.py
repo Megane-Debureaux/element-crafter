@@ -4,9 +4,9 @@ from tkinter.messagebox import showerror, showwarning, showinfo
 
 class MenuView(tk.Tk) :
     """ 
-    C'est l’interface graphique du menu principal lorsque l’on lance le jeu. La vue principale contient un titre, deux 
-    RadioButton pour choisir le mode, une zone de saisie permettant d’entrer le nom d’utilisateur et une étiquette pour 
-    l’indiquer. Il y a aussi un bouton pour quitter le jeu.
+    C'est l'interface graphique du menu principal lorsque l'on lance le jeu. La vue principale contient un titre, deux 
+    RadioButton pour choisir le mode, une zone de saisie permettant d'entrer le nom d'utilisateur et une étiquette pour 
+    l'indiquer. Il y a aussi un bouton pour quitter le jeu.
     
     Attributs : 
         title : titre de la fenêtre
@@ -23,8 +23,6 @@ class MenuView(tk.Tk) :
         display_choice_saves(self, event) : fonction callback qui affiche à l'utilisateur le choix de supprimer ou charger la sauvegarde
         display_list_saves(self, liste_sauvegardes) : Methode qui permet d'afficher les sauvegardes dans la fenetre
         new_game(self, event) :  fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
-        get_gamemode(self, event) : fonction callback qui récupère les choix des radiobutton et affiche la GameView correspondante
-        check_validate(self, event) : Fonction callback qui charge les sauvegardes en fonction du nom du joueur renseigné
     """ 
     
     def __init__(self, controler) :
@@ -41,11 +39,14 @@ class MenuView(tk.Tk) :
 
         """
         super().__init__()
-        self.title = "Menu principal"
-        self.titre.pack(side = tk.TOP)
-        self.menu_controler = controler
+        self.title("Menu principal")
+
+        title = tk.Label(text = "Menu principal")
+        title.pack(side = tk.TOP)
+        self.controler = controler
         
         self.gamemode = tk.StringVar()
+        self.gamemode.initialize("Classique")
         
         self.current_save = ""
         
@@ -54,16 +55,16 @@ class MenuView(tk.Tk) :
         
         #étiquette joueur 
         self.player_label = tk.Label(text = "Joueur : ")
-        self.player_label.grid(self.frame, row = 0, column = 0)
+        self.player_label.grid(in_ = self.frame, row = 0, column = 0)
         
         #zone de saisie joueur
         self.player_entry = tk.Entry()
-        self.player_entry.grid(self.frame, row = 0, column = 1)
+        self.player_entry.grid(in_ = self.frame, row = 0, column = 1)
         
         #bouton valider
         self.validate = tk.Button(text = "Valider")
-        self.validate.grid(self.frame, row = 0, column = 2)
-        self.validate.bind("<Button-1>", check_validate)
+        self.validate.grid(in_ = self.frame, row = 0, column = 2)
+        self.validate.bind("<Button-1>", self.controler.load_saves)
         
         
         
@@ -76,7 +77,7 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        self.player_lablel.destroy()
+        self.player_label.destroy()
         self.player_entry.destroy()
         self.validate.destroy()
         
@@ -96,27 +97,22 @@ class MenuView(tk.Tk) :
         
         #radiobutton classique
         radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique")
-        radio_classic.pack(tk.LEFT, anchor = tk.W)
+        radio_classic.pack(side = tk.LEFT, anchor = tk.W)
         
         #radiobutton insa
         radio_insa = tk.Radiobutton(text = "Mode INSA", variable = self.gamemode, value = "INSA")
-        radio_insa.pack(tk.LEFT, anchor = tk.W)
-        
-        #bouton choix de mode 
-        choose_mode_button = tk.Button(text = "Choisir ce mode")
-        choose_mode_button.pack(side = tk.BOTTOM)
-        choose_mode_button.bind(self, get_gamemode)
+        radio_insa.pack(side = tk.LEFT, anchor = tk.W)
         
         #bouton nouvelle partie
         new_game_button = tk.Button(text = "Nouvelle partie")
         new_game_button.pack(side = tk.BOTTOM)
-        new_game_button.bind("<Button-1>", self.controler.create_new_save)
+        new_game_button.bind("<Button-1>", self.new_game)
    
         
     
     def display_choice_saves(self, event):
         """
-        Fonction callback qui affiche à l'utilisateur le choix de supprimer ou charger la sauvegarde'
+        Fonction callback qui affiche a l'utilisateur le choix de supprimer ou charger la sauvegarde.
 
         Parameters
         ----------
@@ -128,25 +124,26 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        selected_save = listbox.curselection()
-        #configurer la fenetre qui s'ouvre avec deux boutons : supprimer la sauvegarde ou charger la sauvegarde
+        index = int(self.display_saves.curselection()[0])
+        self.current_save = self.liste_sauvegardes[index]
+        # Configurer la fenetre qui s'ouvre avec deux boutons : supprimer la sauvegarde ou charger la sauvegarde
         window_choice_save = tk.Toplevel()
-        #message 
-        message = tk.Entry(window_choice_save, text = "Que voulez-vous faire ?")
-        message.pack(side = tk.TOP)
-        #bouton supprimer la sauvegarde
-        delete_button = tk.Button(window_choice_save, text = "Supprimer" )
-        delete_button.pack(side = tk.LEFT)
+        # Message 
+        message = tk.Label(window_choice_save, text="Que voulez-vous faire ?")
+        message.pack(side=tk.TOP)
+        # Bouton supprimer la sauvegarde
+        delete_button = tk.Button(window_choice_save, text="Supprimer")
+        delete_button.pack(side=tk.LEFT)
         delete_button.bind("<Button-1>", self.controler.delete_save)
-        #bouton charger
-        save_button = tk.Button(window_choice_save, text = "Charger")
-        save_button.pack(side = tk.RIGHT)
+        # Bouton charger
+        save_button = tk.Button(window_choice_save, text="Charger")
+        save_button.pack(side=tk.RIGHT)
         save_button.bind("<Button-1>", self.controler.resume_save)
-    
-    
-    def display_list_saves(self, liste_sauvegardes):
+
+
+    def display_save_list(self, liste_sauvegardes):
         """
-        Methode qui permet d'afficher les sauvegardes dans le menu 
+        Methode qui permet d'afficher les sauvegardes dans le menu.
 
         Parameters
         ----------
@@ -158,19 +155,23 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        #récupération de la liste des sauvegardes
-        liste_saves = tk.Variable(value = liste_sauvegardes)
+        # Recuperation de la liste des sauvegardes
+        self.liste_sauvegardes = liste_sauvegardes
         
-        #création d'une ListBox
-        display_saves = tk.Listbox(listvariable = liste_saves)
-        display_saves.pack(side = tk.RIGHT, fill = tk.BOTH, padx = 200, pady = 200, selectmode = tk.BROWSE)
-       
-        #lier ListBox à une sauvegarde choisie
-        display_saves.bind("<ListboxSelect>", display_choice_saves)
+        # Creation d'une ListBox
+        self.display_saves = tk.Listbox(selectmode=tk.SINGLE)
+        self.display_saves.pack(side=tk.RIGHT, fill=tk.BOTH, padx=200, pady=200)
         
-        #barre de défilement
-        scrollbar = tk.Scrollbar(orient = tk.VERTICAL, command = display_saves.yview)
-        display_saves['yscrollcommand'] = scrollbar.set
+        # Ajouter les sauvegardes
+        for save in liste_sauvegardes:
+            self.display_saves.insert(tk.END, save)
+        
+        # Lier ListBox a une sauvegarde choisie
+        self.display_saves.bind("<<ListboxSelect>>", self.display_choice_saves)
+        
+        # Barre de defilement
+        scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
+        self.display_saves['yscrollcommand'] = scrollbar.set
     
     
     def new_game(self, event):
@@ -188,53 +189,14 @@ class MenuView(tk.Tk) :
             DESCRIPTION. Nom de la sauvegarde lorsque le joueur commence une nouvelle partie.
 
         """
-        window_choice = tk.Toplevel()
+        self.window_choice = tk.Toplevel()
         #message 
-        message = tk.Entry(window_choice, text = "Choissisez le nom de la partie")
+        message = tk.Label(self.window_choice, text = "Choissisez le nom de la partie")
         message.pack(side = tk.TOP)
         #zone de saisie
-        zone = tk.Entry(window_choice)
-        zone.pack(side = tk.TOP)
-        new_save_name = zone.get()
-        
-        return new_save_name
-    
-        
-    def get_gamemode(self, event):
-        """
-        Fonction callback qui récupère les choix des radiobutton et affiche la GameView correspondante
-
-        Parameters
-        ----------
-        event : TYPE. evenement
-            DESCRIPTION.Choix du radiobutton
-
-        Returns
-        -------
-        None.
-
-        """
-        if self.gamemode.get() == "Classique" :
-            self.controler.create_new_save()
-        if self.gamemode.get() == "INSA":
-            self.controler.create_new_save()
-            
-    def check_validate(self, event):
-        """
-        Fonction callback qui charge les sauvegardes en fonction du nom du joueur renseigné
-
-        Parameters
-        ----------
-        event : TYPE evenement
-            DESCRIPTION.clic gauche sur le bouton "Valider"
-
-        Returns
-        -------
-        None.
-
-        """
-        self.controler.load_saves()
-
-
-        
-        
+        self.zone = tk.Entry(self.window_choice)
+        self.zone.pack(side = tk.TOP)
+        #bouton_valider
+        validation_button = tk.Button(self.window_choice, text = 'Valider')
+        validation_button.pack(side = tk.TOP)
+        validation_button.bind("<Button-1>", self.controler.create_new_save)

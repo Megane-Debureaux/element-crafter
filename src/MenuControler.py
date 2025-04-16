@@ -1,7 +1,7 @@
 import os
 import csv
 from MenuView import MenuView
-from GameControler import GameControler
+#from GameControler import GameControler
 
 class MenuControler:
     """
@@ -33,10 +33,11 @@ class MenuControler:
         """
         Initialise le controleur du menu.
         """
+        self.user_path = "saves/"
         self.menu_view = MenuView(self)
-        self.user_path = "saves"
+        self.menu_view.mainloop()
     
-    def load_saves(self):
+    def load_saves(self, event):
         """
         Charge et affiche la liste des sauvegardes disponibles.
         """
@@ -44,43 +45,49 @@ class MenuControler:
         self.user_path = self.user_path + user
         saves_list = []
         if os.path.exists(self.user_path):
-            for file in os.listdir("saves"):
+            for file in os.listdir(self.user_path):
                 saves_list.append(file)
         else:
             os.mkdir(self.user_path)
         self.menu_view.create_widgets()
+        print(saves_list)
         self.menu_view.display_save_list(saves_list)
 
-    def delete_save(self):
+    def delete_save(self, event):
         """
         Supprime une sauvegarde selectionnee.
         """
         file_name = self.menu_view.current_save
-        path = self.user_path + file_name
+        path = self.user_path + "/" + file_name
         os.remove(path)
     
-    def resume_save(self):
+    def resume_save(self, event):
         """
         Reprend une partie a partir d'une sauvegarde selectionnee.
         """
-        game_controler = GameControler(self.user_path + self.menu_view.current_save)
+        print("J'essaie de charger la partie")
+        #game_controler = GameControler(self.user_path + self.menu_view.current_save[0])
     
-    def create_new_save(self):
+    def create_new_save(self, event):
         """
         Cree une nouvelle sauvegarde et lance une nouvelle partie.
         """
-        save_path = self.user_path + self.menu_view.new_save_name + ".csv"
-        while os.path.exists(save_path):
+        file_name = self.menu_view.zone.get() + ".csv"
+        self.menu_view.window_choice.destroy()
+        save_path = self.user_path + "/" + file_name
+        print(save_path)
+        if os.path.exists(save_path):
+            #ici
             self.menu_view.new_game("<Button-1>")
-            save_path = self.user_path + self.menu_view.new_save_name + ".csv"
-        gamemode = self.menu_view.gamemode.get()
-        with open(save_path, 'w') as file:
-            writer = csv.writer(file)
-            writer.writerow([gamemode])
-            file.close()
-        game_controler = GameControler(save_path)
+        else:
+            gamemode = self.menu_view.gamemode.get()
+            with open(save_path, 'w') as file:
+                writer = csv.writer(file)
+                writer.writerow([gamemode])
+                file.close()
+            #game_controler = GameControler(save_path)
     
-    def quit(self):
+    def quit(self, event):
         """
         Ferme la vue du menu.
         """
