@@ -11,9 +11,12 @@ class MenuView(tk.Tk) :
     Attributs : 
         title : titre de la fenêtre
         gamemode : mode de jeu choisi par l'utilisateur 
-        username : nom de joueur choisi par l'utilisateur 
         cuurent_save : sauvegarde courente du jeu en cours
         menu_controler : controler issu de la classe MenuControler
+        player_label : étiquette joueur
+        player_entry : zone de saisie du nom du joueur
+        validate : bouton valider
+        
         
     Méthodes : 
         create_widgets() : permet de créer et placer les widgets dans la fenetre
@@ -42,9 +45,23 @@ class MenuView(tk.Tk) :
         self.menu_controler = controler
         
         self.gamemode = tk.StringVar()
-        self.username = tk.StringVar()
         
         self.current_save = ""
+        
+        self.frame = tk.Frame()
+        self.frame.pack(side = tk.TOP)
+        
+        #étiquette joueur 
+        self.player_label = tk.Label(text = "Joueur : ")
+        self.player_label.grid(self.frame, row = 0, column = 0)
+        
+        #zone de saisie joueur
+        self.player_entry = tk.Entry()
+        self.player_entry.grid(self.frame, row = 0, column = 1)
+        
+        #bouton valider
+        self.validate = tk.Button(text = "Valider")
+        self.validate.grid(self.frame, row = 0, column = 2)
         
         
         
@@ -57,19 +74,15 @@ class MenuView(tk.Tk) :
         None.
 
         """
+        self.player_lablel.destroy()
+        self.player_entry.destroy()
+        self.validate.destroy()
+        
         #bouton quitter en haut à gauche
         button_quit = tk.Button(text = "Quitter")
         button_quit.pack(side = tk.TOP, anchor = tk.E)
         button_quit.bind("<Button-1>", self.controler.quit)
         
-        #étiquette joueur à gauche
-        player_label = tk.Label(text = "Joueur : ")
-        player_label.pack(side = tk.LEFT, anchor = tk.E)
-        
-        #zone de saisie joueur
-        player_entry = tk.Entry()
-        player_entry.pack(side = tk.RIGHT, anchor = tk.W )
-        self.username = player_entry.get()
         
         #étiquette choix des modes
         modes_label = tk.Label(text = "Modes de jeu")
