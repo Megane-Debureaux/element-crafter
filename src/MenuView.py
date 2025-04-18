@@ -177,7 +177,7 @@ class MenuView(tk.Tk) :
         """
         # Recuperation de la liste des sauvegardes
         self.liste_sauvegardes = liste_sauvegardes
-        
+
         # Creation d'une ListBox
         self.display_saves = tk.Listbox(selectmode=tk.SINGLE)
         self.display_saves.pack(side=tk.RIGHT, fill=tk.BOTH, padx=200, pady=200)

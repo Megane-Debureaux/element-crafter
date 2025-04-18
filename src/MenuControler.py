@@ -37,7 +37,7 @@ class MenuControler:
         """
         Initialise le controleur du menu.
         """
-        self.user_dir_path = "saves/"
+        self.user_dir_path = "saves"
         self.menu_view = MenuView(self)
         self.menu_view.mainloop()
     
@@ -46,7 +46,7 @@ class MenuControler:
         Charge et affiche la liste des sauvegardes disponibles.
         """
         user = self.menu_view.player_entry.get()
-        self.user_dir_path = self.user_dir_path + user
+        self.user_dir_path = os.path.join(self.user_dir_path, user)
         saves_list = []
         if os.path.exists(self.user_dir_path):     # Verifier si l'utilisateur a deja un dossier de sauvegarde
             for file in os.listdir(self.user_dir_path):
@@ -61,7 +61,7 @@ class MenuControler:
         Supprime une sauvegarde selectionnee.
         """
         file_name = self.menu_view.current_save
-        path = self.user_dir_path + "/" + file_name
+        path = os.path.join(self.user_dir_path, file_name)
         os.remove(path)
     
     def resume_save(self, event):
@@ -70,7 +70,7 @@ class MenuControler:
         """
         print("J'essaie de charger la partie")
         file_name = self.menu_view.current_save
-        path = self.user_dir_path + "/" + file_name
+        path = os.path.join(self.user_dir_path, file_name)
         #game_controler = GameControler(path)
     
     def create_new_save(self, event):
@@ -78,7 +78,7 @@ class MenuControler:
         Cree une nouvelle sauvegarde et lance une nouvelle partie.
         """
         file_name = self.menu_view.zone.get() + ".csv"
-        save_path = self.user_dir_path + "/" + file_name
+        save_path = os.path.join(self.user_dir_path, file_name)
         if os.path.exists(save_path):
             self.menu_view.display_savename_error()
         else:
