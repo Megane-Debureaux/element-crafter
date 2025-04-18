@@ -97,7 +97,13 @@ class MenuControler:
         self.menu_view.destroy()
 
     def cancel_new_game(self, event):
+        """
+        Ferme la fenetre de creation de nouvelle partie
+        """
         self.menu_view.window_choice.destroy()
 
     def cancel_load_suppress(self, event):
+        """
+        Ferme la fenetre permettant de charger / supprimer une sauvegarde
+        """
         self.menu_view.window_choice_save.destroy()
