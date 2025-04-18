@@ -52,6 +52,7 @@ class MenuView(tk.Tk) :
         title = tk.Label(text = "Menu principal")
         title.pack(side = tk.TOP)
         self.controler = controler
+        self.geometry("500x500")
         
         self.gamemode = tk.StringVar()
         self.gamemode.initialize("Classique")
@@ -59,19 +60,19 @@ class MenuView(tk.Tk) :
         self.current_save = ""
         
         self.frame = tk.Frame()
-        self.frame.pack(side = tk.TOP)
+        self.frame.pack()
         
         #étiquette joueur 
         self.player_label = tk.Label(text = "Joueur : ")
-        self.player_label.grid(in_ = self.frame, row = 0, column = 0)
+        self.player_label.grid(in_ = self.frame, row = 10, column = 0)
         
         #zone de saisie joueur
         self.player_entry = tk.Entry()
-        self.player_entry.grid(in_ = self.frame, row = 0, column = 1)
+        self.player_entry.grid(in_ = self.frame, row = 10, column = 1)
         
         #bouton valider
         self.validate = tk.Button(text = "Valider")
-        self.validate.grid(in_ = self.frame, row = 0, column = 2)
+        self.validate.grid(in_ = self.frame, row = 10, column = 2)
         self.validate.bind("<Button-1>", self.controler.load_saves)
         
         
@@ -159,7 +160,7 @@ class MenuView(tk.Tk) :
         cancel_button.bind('<Button-1>', self.controler.cancel_load_suppress)
 
     
-def display_save_list(self, liste_sauvegardes):
+    def display_save_list(self, liste_sauvegardes):
         """
         Methode qui permet d'afficher les sauvegardes dans le menu.
 
@@ -192,7 +193,7 @@ def display_save_list(self, liste_sauvegardes):
         self.display_saves['yscrollcommand'] = scrollbar.set
     
     
-def new_game(self, event):
+    def new_game(self, event):
         """
         Fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
 
@@ -230,7 +231,7 @@ def new_game(self, event):
         cancel_button.bind('<Button-1>', self.controler.cancel_new_game)
         
    
-def invalid_save_name(self):
+    def invalid_save_name(self):
         """
         Affiche une box de message d'erreur si le nom de partie existe déjà
 
