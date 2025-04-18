@@ -12,7 +12,7 @@ class MenuControler:
     ----------
     menu_view : MenuView
         Instance de la vue du menu associee a ce controleur.
-    save_path : str
+    user_file_path : str
         Chemin relatif menant a la sauvegarde courante (initialement au dossier des sauvegardes)
 
     Methodes :
@@ -27,13 +27,17 @@ class MenuControler:
         Change de vue et initialise un game_controler avec le bon mode de jeu
     quit():
         Permet de quitter le jeu
+    cancel_new_game():
+        Permet de fermer la fenetre de création de nouvelle partie
+    cancel_load_suppress():
+        Permet de fermer la fenêtre de chargement / suppression de sauvegarde
     """
 
     def __init__(self):
         """
         Initialise le controleur du menu.
         """
-        self.user_path = "saves/"
+        self.user_file_path = "saves/"
         self.menu_view = MenuView(self)
         self.menu_view.mainloop()
     
@@ -42,15 +46,14 @@ class MenuControler:
         Charge et affiche la liste des sauvegardes disponibles.
         """
         user = self.menu_view.player_entry.get()
-        self.user_path = self.user_path + user
+        self.user_file_path = self.user_file_path + user
         saves_list = []
-        if os.path.exists(self.user_path):
-            for file in os.listdir(self.user_path):
+        if os.path.exists(self.user_file_path):     # Verifier si l'utilisateur a deja un dossier de sauvegarde
+            for file in os.listdir(self.user_file_path):
                 saves_list.append(file)
         else:
-            os.mkdir(self.user_path)
+            os.mkdir(self.user_file_path)
         self.menu_view.create_widgets()
-        print(saves_list)
         self.menu_view.display_save_list(saves_list)
 
     def delete_save(self, event):
@@ -58,7 +61,7 @@ class MenuControler:
         Supprime une sauvegarde selectionnee.
         """
         file_name = self.menu_view.current_save
-        path = self.user_path + "/" + file_name
+        path = self.user_file_path + "/" + file_name
         os.remove(path)
     
     def resume_save(self, event):
@@ -66,20 +69,20 @@ class MenuControler:
         Reprend une partie a partir d'une sauvegarde selectionnee.
         """
         print("J'essaie de charger la partie")
-        #game_controler = GameControler(self.user_path + self.menu_view.current_save[0])
+        file_name = self.menu_view.current_save
+        path = self.user_file_path + "/" + file_name
+        #game_controler = GameControler(path)
     
     def create_new_save(self, event):
         """
         Cree une nouvelle sauvegarde et lance une nouvelle partie.
         """
         file_name = self.menu_view.zone.get() + ".csv"
-        self.menu_view.window_choice.destroy()
-        save_path = self.user_path + "/" + file_name
-        print(save_path)
+        save_path = self.user_file_path + "/" + file_name
         if os.path.exists(save_path):
-            #ici
-            self.menu_view.new_game("<Button-1>")
+            self.menu_view.invalid_save_name()
         else:
+            self.menu_view.window_choice.destroy()
             gamemode = self.menu_view.gamemode.get()
             with open(save_path, 'w') as file:
                 writer = csv.writer(file)
@@ -92,3 +95,9 @@ class MenuControler:
         Ferme la vue du menu.
         """
         self.menu_view.destroy()
+
+    def cancel_new_game(self, event):
+        self.menu_view.window_choice.destroy()
+
+    def cancel_load_suppress(self, event):
+        self.menu_view.window_choice_save.destroy()
