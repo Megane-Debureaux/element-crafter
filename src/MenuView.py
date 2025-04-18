@@ -240,5 +240,5 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        message_box = tk.showwarning(title = "Erreur", message = "Ce nom de partie existe déjà, choisissez-en un nouveau")
+        tk.messagebox.showwarning("Erreur", "Ce nom de partie existe déjà, veuillez en choisir un nouveau.")
         
