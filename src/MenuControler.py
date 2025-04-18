@@ -37,7 +37,7 @@ class MenuControler:
         """
         Initialise le controleur du menu.
         """
-        self.user_dir_path = "saves"
+        self.user_dir_path = os.path.join("..", "saves")
         self.menu_view = MenuView(self)
         self.menu_view.mainloop()
     

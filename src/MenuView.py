@@ -190,9 +190,9 @@ class MenuView(tk.Tk) :
         self.display_saves.bind("<<ListboxSelect>>", self.display_choice_saves)
         
         # Barre de defilement
-        scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
-        self.display_saves['yscrollcommand'] = scrollbar.set
-        scrollbar.pack(side = tk.RIGHT)
+        #scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
+        #self.display_saves['yscrollcommand'] = scrollbar.set
+        #scrollbar.pack(side = tk.RIGHT)
     
     
     def display_savename_window(self, event):
