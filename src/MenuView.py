@@ -16,7 +16,7 @@ class MenuView(tk.Tk) :
         frame : zone de mise en forme de l'interface pour insérer le nom du joueur
         player_label : étiquette joueur
         player_entry : zone de saisie du nom du joueur
-        validate : bouton valider
+        valid_button : bouton valider
         liste_sauvegardes : liste des sauvegardes de jeu 
         display_saves : lisbox qui permet d'afficher les sauvegardes dans le menu principal
         window_choice : fenetre permettant au joueur de choisir le nom de la sauvegarde
@@ -29,8 +29,8 @@ class MenuView(tk.Tk) :
         create_widgets() : permet de créer et placer les widgets dans la fenetre
         display_choice_saves(self, event) : fonction callback qui affiche à l'utilisateur le choix de supprimer ou charger la sauvegarde
         display_list_saves(self, liste_sauvegardes) : Methode qui permet d'afficher les sauvegardes dans la fenetre
-        new_game(self, event) :  fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
-        invalid_save_name() : Affiche une boite de message d'erreur si le nom de partie existe déjà
+        display_savename_window(self, event) :  fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
+        display_savename_error() : Affiche une boite de message d'erreur si le nom de partie existe déjà
     """ 
     
     def __init__(self, controler) :
@@ -70,9 +70,9 @@ class MenuView(tk.Tk) :
         self.player_entry.grid(in_ = self.frame, row = 0, column = 2)
         
         #bouton valider
-        self.validate = tk.Button(text = "Valider")
-        self.validate.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2)
-        self.validate.bind("<Button-1>", self.controler.load_saves)
+        self.valid_button = tk.Button(text = "Valider")
+        self.valid_button.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2)
+        self.valid_button.bind("<Button-1>", self.controler.load_saves)
         
         
         
@@ -87,7 +87,7 @@ class MenuView(tk.Tk) :
         """
         self.player_label.destroy()
         self.player_entry.destroy()
-        self.validate.destroy()
+        self.valid_button.destroy()
         
         #bouton quitter en haut à gauche
         button_quit = tk.Button(text = "Quitter")
@@ -116,7 +116,7 @@ class MenuView(tk.Tk) :
         #bouton nouvelle partie
         new_game_button = tk.Button(text = "Nouvelle partie")
         new_game_button.pack(side = tk.BOTTOM)
-        new_game_button.bind("<Button-1>", self.new_game)
+        new_game_button.bind("<Button-1>", self.display_savename_window)
    
         
     
@@ -158,7 +158,7 @@ class MenuView(tk.Tk) :
         #bouton annuler 
         cancel_button = tk.Button(self.window_choice_save, text = "Annuler")
         cancel_button.pack(side = tk.BOTTOM)
-        cancel_button.bind('<Button-1>', self.controler.cancel_load_suppress)
+        cancel_button.bind('<Button-1>', self.controler.cancel_save_edition)
 
     
     def display_save_list(self, liste_sauvegardes):
@@ -195,7 +195,7 @@ class MenuView(tk.Tk) :
         scrollbar.pack()
     
     
-    def new_game(self, event):
+    def display_savename_window(self, event):
         """
         Fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
 
@@ -233,7 +233,7 @@ class MenuView(tk.Tk) :
         cancel_button.bind('<Button-1>', self.controler.cancel_new_game)
         
    
-    def invalid_save_name(self):
+    def display_savename_error(self):
         """
         Affiche une box de message d'erreur si le nom de partie existe déjà
 
