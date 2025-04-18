@@ -180,7 +180,7 @@ class MenuView(tk.Tk) :
 
         # Creation d'une ListBox
         self.display_saves = tk.Listbox(selectmode=tk.SINGLE)
-        self.display_saves.pack(side=tk.RIGHT, fill=tk.BOTH, padx=200, pady=200)
+        self.display_saves.pack(side=tk.RIGHT, fill=tk.BOTH)
         
         # Ajouter les sauvegardes
         for save in liste_sauvegardes:
@@ -188,11 +188,11 @@ class MenuView(tk.Tk) :
         
         # Lier ListBox a une sauvegarde choisie
         self.display_saves.bind("<<ListboxSelect>>", self.display_choice_saves)
-        
+
         # Barre de defilement
-        #scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
-        #self.display_saves['yscrollcommand'] = scrollbar.set
-        #scrollbar.pack(side = tk.RIGHT)
+        scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
+        self.display_saves['yscrollcommand'] = scrollbar.set
+        scrollbar.pack(side = tk.RIGHT)
     
     
     def display_savename_window(self, event):
