@@ -30,7 +30,7 @@ class MenuView(tk.Tk) :
         display_choice_saves(self, event) : fonction callback qui affiche à l'utilisateur le choix de supprimer ou charger la sauvegarde
         display_list_saves(self, liste_sauvegardes) : Methode qui permet d'afficher les sauvegardes dans la fenetre
         new_game(self, event) :  fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
-        invalid_save_name() : Affiche une box de message d'erreur si le nom de partie existe déjà
+        invalid_save_name() : Affiche une boite de message d'erreur si le nom de partie existe déjà
     """ 
     
     def __init__(self, controler) :
@@ -60,19 +60,18 @@ class MenuView(tk.Tk) :
         self.current_save = ""
         
         self.frame = tk.Frame()
-        self.frame.pack()
-        
+        self.frame.pack(expand = True)   
         #étiquette joueur 
         self.player_label = tk.Label(text = "Joueur : ")
-        self.player_label.grid(in_ = self.frame, row = 10, column = 0)
+        self.player_label.grid(in_ = self.frame, row = 0, column = 0, columnspan = 2)
         
         #zone de saisie joueur
         self.player_entry = tk.Entry()
-        self.player_entry.grid(in_ = self.frame, row = 10, column = 1)
+        self.player_entry.grid(in_ = self.frame, row = 0, column = 2)
         
         #bouton valider
         self.validate = tk.Button(text = "Valider")
-        self.validate.grid(in_ = self.frame, row = 10, column = 2)
+        self.validate.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2)
         self.validate.bind("<Button-1>", self.controler.load_saves)
         
         
@@ -97,8 +96,10 @@ class MenuView(tk.Tk) :
         
         
         #étiquette choix des modes
+        frame_modes = tk.Frame()
+        frame_modes.pack(expand = True, side = tk.LEFT)
         modes_label = tk.Label(text = "Modes de jeu")
-        modes_label.pack(side = tk.LEFT)
+        modes_label.grid(in_ = frame_modes, row = 0, column = 0)
         
         #étiquette sauvegardes
         saves_label = tk.Label(text = "Sauvegardes")
@@ -106,11 +107,11 @@ class MenuView(tk.Tk) :
         
         #radiobutton classique
         radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique")
-        radio_classic.pack(side = tk.LEFT, anchor = tk.W)
+        radio_classic.grid(in_ = frame_modes, row = 2, column = 0)
         
         #radiobutton insa
         radio_insa = tk.Radiobutton(text = "Mode INSA", variable = self.gamemode, value = "INSA")
-        radio_insa.pack(side = tk.LEFT, anchor = tk.W)
+        radio_insa.grid(in_ = frame_modes, row = 4, column = 0)
         
         #bouton nouvelle partie
         new_game_button = tk.Button(text = "Nouvelle partie")
@@ -191,6 +192,7 @@ class MenuView(tk.Tk) :
         # Barre de defilement
         scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
         self.display_saves['yscrollcommand'] = scrollbar.set
+        scrollbar.pack()
     
     
     def new_game(self, event):
