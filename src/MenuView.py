@@ -192,7 +192,7 @@ def display_save_list(self, liste_sauvegardes):
         self.display_saves['yscrollcommand'] = scrollbar.set
     
     
-    def new_game(self, event):
+def new_game(self, event):
         """
         Fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
 
@@ -230,7 +230,7 @@ def display_save_list(self, liste_sauvegardes):
         cancel_button.bind('<Button-1>', self.controler.cancel_new_game)
         
    
-    def invalid_save_name(self):
+def invalid_save_name(self):
         """
         Affiche une box de message d'erreur si le nom de partie existe déjà
 
