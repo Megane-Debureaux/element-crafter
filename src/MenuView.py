@@ -192,7 +192,7 @@ class MenuView(tk.Tk) :
         # Barre de defilement
         scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
         self.display_saves['yscrollcommand'] = scrollbar.set
-        scrollbar.pack()
+        scrollbar.pack(side = tk.RIGHT)
     
     
     def display_savename_window(self, event):
@@ -220,16 +220,16 @@ class MenuView(tk.Tk) :
         
         #zone de saisie
         self.zone = tk.Entry(self.window_choice)
-        self.zone.pack(side = tk.TOP)
+        self.zone.pack()
         
         #bouton_valider
         validation_button = tk.Button(self.window_choice, text = 'Valider')
-        validation_button.pack()
+        validation_button.pack(side = tk.RIGHT)
         validation_button.bind("<Button-1>", self.controler.create_new_save)
         
         #bouton annuler
         cancel_button = tk.Button(self.window_choice, text = "Annuler")
-        cancel_button.pack()
+        cancel_button.pack(side = tk.LEFT)
         cancel_button.bind('<Button-1>', self.controler.cancel_new_game)
         
    
