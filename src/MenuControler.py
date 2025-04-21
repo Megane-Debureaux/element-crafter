@@ -100,10 +100,18 @@ class MenuControler:
         """
         Ferme la fenetre de creation de nouvelle partie
         """
-        self.menu_view.window_choice.destroy()
+        #self.menu_view.window_choice.destroy()
+        self.menu_view.message.destroy()
+        self.menu_view.zone.destroy()
+        self.menu_view.validation_button.destroy()
+        self.menu_view.cancel_button.destroy()
 
     def cancel_save_edition(self, event):
         """
         Ferme la fenetre permettant de charger / supprimer une sauvegarde
         """
-        self.menu_view.window_choice_save.destroy()
+        #self.menu_view.window_choice_save.destroy()
+        self.menu_view.message_saves.destroy()
+        self.menu_view.delete_button_saves.destroy()
+        self.menu_view.save_button.destroy()
+        self.menu_view.cancel_button_saves.destroy()

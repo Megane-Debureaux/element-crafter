@@ -59,8 +59,10 @@ class MenuView(tk.Tk) :
         
         self.current_save = ""
         
+        #frame avec étiquette joueur, nom joueur et bouton valider
         self.frame = tk.Frame()
-        self.frame.pack(expand = True)   
+        self.frame.pack(expand = True) 
+        
         #étiquette joueur 
         self.player_label = tk.Label(text = "Joueur : ")
         self.player_label.grid(in_ = self.frame, row = 0, column = 0, columnspan = 2)
@@ -85,37 +87,44 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        self.player_label.destroy()
-        self.player_entry.destroy()
-        self.valid_button.destroy()
+        #self.player_label.destroy()
+        #self.player_entry.destroy()
+        #self.valid_button.destroy()
+        self.frame.destroy()
         
         #bouton quitter en haut à gauche
         button_quit = tk.Button(text = "Quitter")
-        button_quit.pack(side = tk.TOP, anchor = tk.E)
+        button_quit.pack(side = tk.TOP, fill = tk.BOTH)
         button_quit.bind("<Button-1>", self.controler.quit)
         
         
-        #étiquette choix des modes
-        frame_modes = tk.Frame()
-        frame_modes.pack(expand = True, side = tk.LEFT)
+        # un frame à gauche de la fenêtre
+        self.frame_modes = tk.Frame()
+        self.frame_modes.pack(side = tk.LEFT, anchor = tk.N)
+        
+        #un frame à droite de la fenêtre
+        self.frame_saves = tk.Frame()
+        self.frame_saves.pack(side = tk.RIGHT, anchor = tk.N)
+        
+         #etiquette modes de jeu
         modes_label = tk.Label(text = "Modes de jeu")
-        modes_label.grid(in_ = frame_modes, row = 0, column = 0)
+        modes_label.grid(in_ = self.frame_modes, row = 0, column = 1, columnspan = 2)
         
         #étiquette sauvegardes
         saves_label = tk.Label(text = "Sauvegardes")
-        saves_label.pack(side = tk.RIGHT)
+        saves_label.grid(in_ = self.frame_saves, row = 0, column = 0, columnspan = 3)
         
         #radiobutton classique
         radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique")
-        radio_classic.grid(in_ = frame_modes, row = 2, column = 0)
+        radio_classic.grid(in_ = self.frame_modes, row = 2, column = 1)
         
         #radiobutton insa
         radio_insa = tk.Radiobutton(text = "Mode INSA", variable = self.gamemode, value = "INSA")
-        radio_insa.grid(in_ = frame_modes, row = 4, column = 0)
+        radio_insa.grid(in_ = self.frame_modes, row = 4, column = 1)
         
         #bouton nouvelle partie
         new_game_button = tk.Button(text = "Nouvelle partie")
-        new_game_button.pack(side = tk.BOTTOM)
+        new_game_button.grid(in_ = self.frame_modes, row = 6, column = 1, columnspan = 2)
         new_game_button.bind("<Button-1>", self.display_savename_window)
    
         
@@ -137,28 +146,26 @@ class MenuView(tk.Tk) :
         index = int(self.display_saves.curselection()[0])
         self.current_save = self.liste_sauvegardes[index]
         
-        # Configurer la fenetre qui s'ouvre avec deux boutons : supprimer la sauvegarde ou charger la sauvegarde
-        self.window_choice_save = tk.Toplevel()
-        self.window_choice_save.geometry("500x500")
         
         # Message 
-        message = tk.Label(self.window_choice_save, text="Que voulez-vous faire ?")
-        message.pack(side=tk.TOP)
+        self.message_saves = tk.Label(text="Que voulez-vous faire ?")
+        self.message_saves.grid(in_ = self.frame_saves, row = 10, column = 1, columnspan = 2)
        
         # Bouton supprimer la sauvegarde
-        delete_button = tk.Button(self.window_choice_save, text="Supprimer")
-        delete_button.pack(side=tk.LEFT)
-        delete_button.bind("<Button-1>", self.controler.delete_save)
+        self.delete_button_saves = tk.Button(text="Supprimer")
+        self.delete_button_saves.grid(in_ = self.frame_saves, row = 12, column = 0)
+        self.delete_button_saves.bind("<Button-1>", self.controler.delete_save)
+            #fonction callback doit recharger la page pour que la sauvegarde disparaisse de la listbox
        
         # Bouton charger
-        save_button = tk.Button(self.window_choice_save, text="Charger")
-        save_button.pack(side=tk.RIGHT)
-        save_button.bind("<Button-1>", self.controler.resume_save)
+        self.save_button = tk.Button(text="Charger")
+        self.save_button.grid(in_ = self.frame_saves, row = 12, column = 3)
+        self.save_button.bind("<Button-1>", self.controler.resume_save)
         
         #bouton annuler 
-        cancel_button = tk.Button(self.window_choice_save, text = "Annuler")
-        cancel_button.pack(side = tk.BOTTOM)
-        cancel_button.bind('<Button-1>', self.controler.cancel_save_edition)
+        self.cancel_button_saves = tk.Button(text = "Annuler")
+        self.cancel_button_saves.grid(in_ = self.frame_saves, row = 14, column = 1, columnspan = 2)
+        self.cancel_button_saves.bind('<Button-1>', self.controler.cancel_save_edition)
 
     
     def display_save_list(self, liste_sauvegardes):
@@ -179,8 +186,9 @@ class MenuView(tk.Tk) :
         self.liste_sauvegardes = liste_sauvegardes
 
         # Creation d'une ListBox
-        self.display_saves = tk.Listbox(selectmode=tk.SINGLE)
-        self.display_saves.pack(side=tk.RIGHT, fill=tk.BOTH)
+        self.display_saves = tk.Listbox(selectmode = tk.SINGLE)
+        self.display_saves.grid(in_ = self.frame_saves, row = 2, column = 0, columnspan = 5)
+        
         
         # Ajouter les sauvegardes
         for save in liste_sauvegardes:
@@ -192,12 +200,12 @@ class MenuView(tk.Tk) :
         # Barre de defilement
         scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
         self.display_saves['yscrollcommand'] = scrollbar.set
-        scrollbar.pack(side = tk.RIGHT)
+        scrollbar.grid(in_ = self.frame_saves, row = 2, column = 6)
     
     
     def display_savename_window(self, event):
         """
-        Fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
+        Fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde/de la partie
 
         Parameters
         ----------
@@ -210,27 +218,30 @@ class MenuView(tk.Tk) :
             DESCRIPTION. Nom de la sauvegarde lorsque le joueur commence une nouvelle partie.
 
         """
+        """
         #création de la fenêtre
         self.window_choice = tk.Toplevel()
         self.window_choice.geometry("500x500")
+        """
+    
         
         #message 
-        message = tk.Label(self.window_choice, text = "Choissisez le nom de la partie")
-        message.pack()
+        self.message = tk.Label( text = "Choissisez le nom de la partie")
+        self.message.grid(in_ = self.frame_modes, row = 8, column = 1, columnspan = 2)
         
         #zone de saisie
-        self.zone = tk.Entry(self.window_choice)
-        self.zone.pack()
+        self.zone = tk.Entry(self.frame_modes)
+        self.zone.grid(in_ = self.frame_modes, row = 10, column = 1)
         
         #bouton_valider
-        validation_button = tk.Button(self.window_choice, text = 'Valider')
-        validation_button.pack(side = tk.RIGHT)
-        validation_button.bind("<Button-1>", self.controler.create_new_save)
+        self.validation_button = tk.Button(self.frame_modes, text = 'Valider')
+        self.validation_button.grid(in_ = self.frame_modes, row = 12, column = 4)
+        self.validation_button.bind("<Button-1>", self.controler.create_new_save)
         
         #bouton annuler
-        cancel_button = tk.Button(self.window_choice, text = "Annuler")
-        cancel_button.pack(side = tk.LEFT)
-        cancel_button.bind('<Button-1>', self.controler.cancel_new_game)
+        self.cancel_button = tk.Button(self.frame_modes, text = "Annuler")
+        self.cancel_button.grid(in_ = self.frame_modes, row = 12, column = 0)
+        self.cancel_button.bind('<Button-1>', self.controler.cancel_new_game)
         
    
     def display_savename_error(self):
