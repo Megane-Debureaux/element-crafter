@@ -87,9 +87,6 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        #self.player_label.destroy()
-        #self.player_entry.destroy()
-        #self.valid_button.destroy()
         self.frame.destroy()
         
         #bouton quitter en haut à gauche
@@ -106,13 +103,13 @@ class MenuView(tk.Tk) :
         self.frame_saves = tk.Frame(width = 300, height = 550)
         self.frame_saves.pack(side = tk.RIGHT, anchor = tk.N)
         
+          #étiquette sauvegardes
+        saves_label = tk.Label(text = "Sauvegardes")
+        saves_label.grid(in_ = self.frame_saves, row = 0, column = 0, columnspan = 3)
+        
          #etiquette modes de jeu
         modes_label = tk.Label(text = "Modes de jeu")
         modes_label.grid(in_ = self.frame_modes, row = 0, column = 1, columnspan = 2)
-        
-        #étiquette sauvegardes
-        saves_label = tk.Label(text = "Sauvegardes")
-        saves_label.grid(in_ = self.frame_saves, row = 0, column = 0, columnspan = 3)
         
         #radiobutton classique
         radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique")
@@ -127,7 +124,6 @@ class MenuView(tk.Tk) :
         new_game_button.grid(in_ = self.frame_modes, row = 6, column = 1, columnspan = 2)
         new_game_button.bind("<Button-1>", self.display_savename_window)
    
-        
     
     def display_choice_saves(self, event):
         """
@@ -143,10 +139,6 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        index = int(self.display_saves.curselection()[0])
-        self.current_save = self.liste_sauvegardes[index]
-        
-        
         # Message 
         self.message_saves = tk.Label(text="Que voulez-vous faire ?")
         self.message_saves.grid(in_ = self.frame_saves, row = 10, column = 1, columnspan = 2)
@@ -205,7 +197,7 @@ class MenuView(tk.Tk) :
     
     def display_savename_window(self, event):
         """
-        Fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde/de la partie
+        Fonction callback qui affiche les widgets permettant au joueur de choisir le nom de la sauvegarde/de la partie
 
         Parameters
         ----------
@@ -223,7 +215,6 @@ class MenuView(tk.Tk) :
         self.window_choice = tk.Toplevel()
         self.window_choice.geometry("500x500")
         """
-    
         
         #message 
         self.message = tk.Label( text = "Choissisez le nom de la partie")
