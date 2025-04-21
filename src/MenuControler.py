@@ -113,5 +113,4 @@ class MenuControler:
         #self.menu_view.window_choice_save.destroy()
         self.menu_view.message_saves.destroy()
         self.menu_view.delete_button_saves.destroy()
-        self.menu_view.save_button.destroy()
         self.menu_view.cancel_button_saves.destroy()

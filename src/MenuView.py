@@ -52,7 +52,7 @@ class MenuView(tk.Tk) :
         title = tk.Label(text = "Menu principal")
         title.pack(side = tk.TOP)
         self.controler = controler
-        self.geometry("500x500")
+        self.geometry("600x600")
         
         self.gamemode = tk.StringVar()
         self.gamemode.initialize("Classique")
@@ -99,11 +99,11 @@ class MenuView(tk.Tk) :
         
         
         # un frame à gauche de la fenêtre
-        self.frame_modes = tk.Frame()
+        self.frame_modes = tk.Frame(width = 300, height = 550)
         self.frame_modes.pack(side = tk.LEFT, anchor = tk.N)
         
         #un frame à droite de la fenêtre
-        self.frame_saves = tk.Frame()
+        self.frame_saves = tk.Frame(width = 300, height = 550)
         self.frame_saves.pack(side = tk.RIGHT, anchor = tk.N)
         
          #etiquette modes de jeu
@@ -116,11 +116,11 @@ class MenuView(tk.Tk) :
         
         #radiobutton classique
         radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique")
-        radio_classic.grid(in_ = self.frame_modes, row = 2, column = 1)
+        radio_classic.grid(in_ = self.frame_modes, row = 2, column = 1, sticky = tk.W)
         
         #radiobutton insa
         radio_insa = tk.Radiobutton(text = "Mode INSA", variable = self.gamemode, value = "INSA")
-        radio_insa.grid(in_ = self.frame_modes, row = 4, column = 1)
+        radio_insa.grid(in_ = self.frame_modes, row = 4, column = 1, sticky = tk.W)
         
         #bouton nouvelle partie
         new_game_button = tk.Button(text = "Nouvelle partie")
