@@ -61,8 +61,11 @@ class MenuControler:
         Supprime une sauvegarde selectionnee.
         """
         file_name = self.menu_view.current_save
+        self.menu_view.liste_sauvegardes.remove(file_name)
         path = os.path.join(self.user_dir_path, file_name)
         os.remove(path)
+        self.menu_view.display_save_list(self.menu_view.liste_sauvegardes)
+        
     
     def resume_save(self, event):
         """
