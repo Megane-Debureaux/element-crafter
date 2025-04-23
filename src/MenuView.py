@@ -139,6 +139,10 @@ class MenuView(tk.Tk) :
         None.
 
         """
+        # Mise a jour de current_save
+        index = self.display_saves.curselection()[0]
+        self.current_save = self.liste_sauvegardes[index]
+
         # Message 
         self.message_saves = tk.Label(text="Que voulez-vous faire ?")
         self.message_saves.grid(in_ = self.frame_saves, row = 10, column = 1, columnspan = 2)
