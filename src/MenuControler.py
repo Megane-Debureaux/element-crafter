@@ -82,7 +82,6 @@ class MenuControler:
         if os.path.exists(save_path):
             self.menu_view.display_savename_error()
         else:
-            self.menu_view.window_choice.destroy()
             gamemode = self.menu_view.gamemode.get()
             with open(save_path, 'w') as file:
                 writer = csv.writer(file)
