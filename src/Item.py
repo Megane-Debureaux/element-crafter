@@ -13,8 +13,6 @@ class Item:
 
     Methodes :
     ---------
-    is_unlocked():
-        Permet de savoir si l'item a été découvert ou non par l'utilisateur
     add_merge(item2, result):
         Ajoute une combinaison possible avec un autre objet dans le dictionnaire des combinaisons.
     """
@@ -32,17 +30,6 @@ class Item:
         self.image = "assets/" + name + ".png"
         self.merge_dict = {}
 
-    def is_unlocked(self):
-        """
-        Verifie si l'objet est debloque.
-
-        Retourne :
-        ---------
-        bool
-            True si l'objet est debloque, False sinon.
-        """
-        pass
-
     def add_merge(self, item2, result):
         """
         Ajoute une combinaison possible avec un autre objet.
@@ -50,8 +37,11 @@ class Item:
         Parametres :
         -----------
         item2 : str
-            Le nom de l'autre objet avec lequel cet objet peut etre combine.
+            L'item avec lequel cet objet peut etre combine.
         result : str
-            Le resultat de la combinaison.
+            L'item qui est le resultat de la combinaison.
         """
         self.merge_dict[item2] = result
+
+    def __str__(self):
+        return f"Item(name={self.name})"
