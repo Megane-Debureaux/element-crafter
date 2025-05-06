@@ -31,6 +31,10 @@ class MenuControler:
         Permet de fermer la fenetre de création de nouvelle partie
     cancel_save_edition():
         Permet de fermer la fenêtre de chargement / suppression de sauvegarde
+    entry_modification_is_valid(content):
+        Verifie la validite de la saisie de l'utilisateur, a chaque caractere ajoute
+    entry_content_is_valid(content):
+        Verifie si l'utilisateur a entre un nom de fichier/dossier valide
     """
 
     def __init__(self):
@@ -39,6 +43,11 @@ class MenuControler:
         """
         self.user_dir_path = os.path.join("..", "saves")
         self.menu_view = MenuView(self)
+        cwd = os.path.split(os.getcwd())[1]
+        if cwd != "src":
+            self.menu_view.display_wrong_working_directory()
+        else:
+            self.menu_view.create_menu_view()
         self.menu_view.mainloop()
     
     def load_saves(self, event):
@@ -123,6 +132,9 @@ class MenuControler:
         self.menu_view.save_button.destroy()
 
     def entry_modification_is_valid(self, content):
+        """
+        Verifie la validite de la saisie de l'utilisateur, a chaque caractere ajoute
+        """
         invalid_caracters = ["<", ">", ":", '"', "/", "\\", "|", "?", "*"]
         is_valid = True
         for carac in content:
@@ -131,4 +143,7 @@ class MenuControler:
         return len(content) <= 20 and is_valid
     
     def entry_content_is_valid(self, content):
+        """
+        Verifie si l'utilisateur a entre un nom de fichier/dossier valide
+        """
         return len(content.strip()) >= 1
