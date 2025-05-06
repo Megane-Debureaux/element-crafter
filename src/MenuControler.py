@@ -122,8 +122,13 @@ class MenuControler:
         self.menu_view.cancel_button_saves.destroy()
         self.menu_view.save_button.destroy()
 
-    def check_len_entry(self, content):
-        return len(content) <= 20
+    def entry_modification_is_valid(self, content):
+        invalid_caracters = ["<", ">", ":", '"', "/", "\\", "|", "?", "*"]
+        is_valid = True
+        for carac in content:
+            if carac in invalid_caracters:
+                is_valid = False
+        return len(content) <= 20 and is_valid
     
     def entry_content_is_valid(self, content):
         return len(content.strip()) >= 1
