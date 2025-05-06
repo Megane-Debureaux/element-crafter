@@ -41,10 +41,10 @@ class MenuControler:
         """
         Initialise le controleur du menu.
         """
-        self.user_dir_path = os.path.join("..", "saves")
+        self.user_dir_path = os.path.join("saves")
         self.menu_view = MenuView(self)
         cwd = os.path.split(os.getcwd())[1]
-        if cwd != "src":
+        if cwd != "projet-isn":
             self.menu_view.display_wrong_working_directory()
         else:
             self.menu_view.create_menu_view()
