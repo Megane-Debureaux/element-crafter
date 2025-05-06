@@ -1,32 +1,89 @@
 from GameModel import GameModel
 from GameView import GameView
+from Item import Item
 
 class GameControler:
     
-    def __init__(self, save_path, score):
+    def __init__(self, save_path):
         
         self.game_model = GameModel(save_path)
         self.game_view = GameView()
-        self.score = score
-        
+        self.item = Item()
+        self.score = len(self.game_model.discovered_items)
+        self.useless_items = set()
     
-    def change_score(self.score):
+    def change_score(self, gamemodel):
+        """
+        Parameters
+        ----------
+        self.score : TYPE
+            DESCRIPTION.
+        GameModel : TYPE
+            DESCRIPTION.
+
+        Returns
+        -------
+        None.
+
+        """
         
         score = self.score
+        #while score != len(self.game_model)
         
         
         
-    def get_merged_items():
+        
+    def get_merged_items(self, item_1, item_2):
+        
+        return item_1.merge_dict.get(item_2, None)  
         
         
-    def update_items_list():
+    def update_items_list(self, item_1, item_2):
         
+        result = self.get_merged_items(item_1, item_2)
         
-    def find_useless_items():
+        if  result != None:
+            self.game_model.unlock_item(result)
+            
+            self.game_view.add_item_to_items_list(result)
+                
+                       
+    def find_useless_items(self):
+        """
+        Permet de trouver les items pour lesquels il n'y a plus de d'action à réaliser. Tous les items possible ont été débloqué avec lui.
+
+        Returns : une liste des items inutiles 
+        -------
+        None.
+
+        """
+        all_items = self.game_model.items_dict
+        discovered_items = self.game_model.discovered_items
         
+        for item_i in discovered_items :
+            results_with_item_i = []
+            for result in item_i.merge_dict.values():
+                results_with_item_i.append(result)
+                
+            results_in_discovered_items = True
+            i = 0
+            while results_in_discovered_items  == True and  i <= len(discovered_items):
+                for result in results_with_item_i:
+                    if result not in discovered_items:
+                        results_in_discovered_items = False
+                i += 1
+                        
+            if results_in_discovered_items == True :
+                self.useless_items.append(item_i)
         
     def get_hint():
-        
+        ...
         
     def return_to_menu():
+        ...
         
+        
+if __name__ == "__main__":
+    
+    GameControler("..\\saves\\ln test\\test.csv")
+    
