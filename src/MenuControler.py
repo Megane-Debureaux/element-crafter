@@ -46,7 +46,7 @@ class MenuControler:
         Charge et affiche la liste des sauvegardes disponibles.
         """
         user = self.menu_view.player_entry.get()
-        if self.check_entry_content(user):
+        if self.entry_content_is_valid(user):
             self.user_dir_path = os.path.join(self.user_dir_path, user)
             saves_list = []
             if os.path.exists(self.user_dir_path):     # Verifier si l'utilisateur a deja un dossier de sauvegarde
@@ -88,7 +88,7 @@ class MenuControler:
         save_path = os.path.join(self.user_dir_path, file_name)
         if os.path.exists(save_path):
             self.menu_view.display_savename_error()
-        elif self.check_entry_content(zone_value):
+        elif not self.entry_content_is_valid(zone_value):
             self.menu_view.display_entry_content_error()
         else:
             gamemode = self.menu_view.gamemode.get()
@@ -125,5 +125,5 @@ class MenuControler:
     def check_len_entry(self, content):
         return len(content) <= 20
     
-    def check_entry_content(self, content):
+    def entry_content_is_valid(self, content):
         return len(content.strip()) >= 1
