@@ -65,7 +65,8 @@ class MenuView(tk.Tk) :
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
         self.validate_command = self.register(self.controler.entry_modification_is_valid),"%P" 
         
-        #bouton quitter
+        
+        #bouton quitter en haut à gauche
         quit_font = font.Font(family = "Times", size = 20)
         button_quit = tk.Button(text = "Quitter", fg = "red")
         button_quit.pack(side = tk.TOP, fill = tk.BOTH)
@@ -111,10 +112,6 @@ class MenuView(tk.Tk) :
         """
         self.frame.destroy()
         
-        #bouton quitter en haut à gauche
-        button_quit = tk.Button(text = "Quitter")
-        button_quit.pack(side = tk.TOP, fill = tk.BOTH)
-        button_quit.bind("<Button-1>", self.controler.quit)
         
         
         # un frame à gauche de la fenêtre
