@@ -117,3 +117,6 @@ class MenuControler:
         self.menu_view.delete_button_saves.destroy()
         self.menu_view.cancel_button_saves.destroy()
         self.menu_view.save_button.destroy()
+
+    def check_entry_content(self, content):
+        return len(content) <= 20
