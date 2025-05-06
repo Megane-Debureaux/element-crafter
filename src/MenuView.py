@@ -1,5 +1,8 @@
 import tkinter as tk 
 from tkinter.messagebox import showerror, showwarning, showinfo
+from tkinter import font
+import pyglet
+import os
 
 
 class MenuView(tk.Tk) :
@@ -47,37 +50,54 @@ class MenuView(tk.Tk) :
 
         """
         super().__init__()
-        self.title("Menu principal")
 
-        title = tk.Label(text = "Menu principal")
-        title.pack(side = tk.TOP)
         self.controler = controler
         self.geometry("600x600")
         
         self.gamemode = tk.StringVar()
         self.gamemode.initialize("Classique")
         
+        title_font_path = os.path.join('..','assets','polices', 'Chill Chrip Free.ttf')
+        pyglet.font.add_file(title_font_path)
+        
         self.current_save = ""
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
         self.validate_command = self.register(self.controler.check_len_entry),"%P" 
+        #entry_modification_is_valid
+        
+        #bouton quitter
+        quit_font = font.Font(family = "Times", size = 20)
+        button_quit = tk.Button(text = "Quitter", fg = "red")
+        button_quit.pack(side = tk.TOP, fill = tk.BOTH)
+        button_quit.bind("<Button-1>", self.controler.quit)
+        
+        #titre Menu Principal
+        self.title("Menu principal")
+        title = tk.Label(text = "Menu principal", font = ('Chill Chrip Free', 32))
+        title.pack(side = tk.TOP, pady = 30)
+        
         
         #frame avec étiquette joueur, nom joueur et bouton valider
         self.frame = tk.Frame()
         self.frame.pack(expand = True) 
         
         #étiquette joueur 
-        self.player_label = tk.Label(text = "Joueur : ")
+        player_label_font = font.Font(family = "Times", size = 20)
+        self.player_label = tk.Label(text = "Joueur : ", font = player_label_font)
         self.player_label.grid(in_ = self.frame, row = 0, column = 0, columnspan = 2)
         
         #zone de saisie joueur
-        self.player_entry = tk.Entry(validate = "key", validatecommand = self.validate_command)
-        self.player_entry.grid(in_ = self.frame, row = 0, column = 2)
+        entry_font = font.Font(family = "Times", size = 20)
+        self.player_entry = tk.Entry(validate = "key", validatecommand = self.validate_command, font = entry_font)
+        self.player_entry.grid(in_ = self.frame, row = 0, column = 2, rowspan = 2)
         
         #bouton valider
-        self.valid_button = tk.Button(text = "Valider")
-        self.valid_button.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2)
+        valid_button_font = font.Font(family = "Times", size = 20)
+        self.valid_button = tk.Button(text = "Valider", font = valid_button_font)
+        self.valid_button.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2, padx = 20)
         self.valid_button.bind("<Button-1>", self.controler.load_saves)
+        
         
         
         
@@ -100,7 +120,7 @@ class MenuView(tk.Tk) :
         
         # un frame à gauche de la fenêtre
         self.frame_modes = tk.Frame(width = 300, height = 550)
-        self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER, expand = 1)
+        self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER, expand = 1, padx = 10)
 
         #un frame à droite de la fenêtre
         self.frame_saves = tk.Frame(width = 300, height = 550)
@@ -197,9 +217,9 @@ class MenuView(tk.Tk) :
         self.display_saves.bind("<<ListboxSelect>>", self.display_choice_saves)
 
         # Barre de defilement
-        scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
-        self.display_saves['yscrollcommand'] = scrollbar.set
-        scrollbar.grid(in_ = self.frame_saves, row = 2, column = 6)
+        #scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
+        #self.display_saves['yscrollcommand'] = scrollbar.set
+        #scrollbar.grid(in_ = self.frame_saves, row = 2, column = 6)
     
     
     def display_savename_window(self, event):
