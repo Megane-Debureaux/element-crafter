@@ -60,7 +60,8 @@ class MenuView(tk.Tk) :
         self.current_save = ""
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
-        self.validate_command = self.register(self.controler.check_entry_content),"%P" 
+        self.validate_command = self.register(self.controler.check_len_entry),"%P" 
+            #check_len_entry
         
         #frame avec étiquette joueur, nom joueur et bouton valider
         self.frame = tk.Frame()
@@ -102,12 +103,11 @@ class MenuView(tk.Tk) :
         self.frame_modes = tk.Frame(width = 300, height = 550)
         self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER)
 
-        
         #un frame à droite de la fenêtre
         self.frame_saves = tk.Frame(width = 300, height = 550)
         self.frame_saves.pack(side = tk.RIGHT, anchor = tk.CENTER)
         
-          #étiquette sauvegardes
+          #etiquette sauvegardes
         saves_label = tk.Label(text = "Sauvegardes")
         saves_label.grid(in_ = self.frame_saves, row = 0, column = 0, columnspan = 3)
         
@@ -254,3 +254,13 @@ class MenuView(tk.Tk) :
         """
         tk.messagebox.showwarning("Erreur", "Ce nom de partie existe déjà, veuillez en choisir un nouveau.")
         
+    def display_entry_content_error(self):
+        """
+        Affiche une box de message d'erreur si le nom de joueur ou de partie est vide/rempli d'espace
+
+        Returns
+        -------
+        None.
+
+        """
+        tk.messagebox.showwarning("Erreur", "Veuillez entrer un nom valide (comportant au moins une lettre)")
