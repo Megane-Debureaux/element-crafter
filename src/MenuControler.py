@@ -46,15 +46,18 @@ class MenuControler:
         Charge et affiche la liste des sauvegardes disponibles.
         """
         user = self.menu_view.player_entry.get()
-        self.user_dir_path = os.path.join(self.user_dir_path, user)
-        saves_list = []
-        if os.path.exists(self.user_dir_path):     # Verifier si l'utilisateur a deja un dossier de sauvegarde
-            for file in os.listdir(self.user_dir_path):
-                saves_list.append(file)
+        if self.entry_content_is_valid(user):
+            self.user_dir_path = os.path.join(self.user_dir_path, user)
+            saves_list = []
+            if os.path.exists(self.user_dir_path):     # Verifier si l'utilisateur a deja un dossier de sauvegarde
+                for file in os.listdir(self.user_dir_path):
+                    saves_list.append(file)
+            else:
+                os.mkdir(self.user_dir_path)
+            self.menu_view.create_widgets()
+            self.menu_view.display_save_list(saves_list)
         else:
-            os.mkdir(self.user_dir_path)
-        self.menu_view.create_widgets()
-        self.menu_view.display_save_list(saves_list)
+            self.menu_view.display_entry_content_error()
 
     def delete_save(self, event):
         """
@@ -80,10 +83,13 @@ class MenuControler:
         """
         Cree une nouvelle sauvegarde et lance une nouvelle partie.
         """
-        file_name = self.menu_view.zone.get() + ".csv"
+        zone_value = self.menu_view.zone.get()
+        file_name = zone_value + ".csv"
         save_path = os.path.join(self.user_dir_path, file_name)
         if os.path.exists(save_path):
             self.menu_view.display_savename_error()
+        elif not self.entry_content_is_valid(zone_value):
+            self.menu_view.display_entry_content_error()
         else:
             gamemode = self.menu_view.gamemode.get()
             with open(save_path, 'w') as file:
@@ -102,7 +108,6 @@ class MenuControler:
         """
         Ferme la fenetre de creation de nouvelle partie
         """
-        #self.menu_view.window_choice.destroy()
         self.menu_view.message.destroy()
         self.menu_view.zone.destroy()
         self.menu_view.validation_button.destroy()
@@ -112,8 +117,13 @@ class MenuControler:
         """
         Ferme la fenetre permettant de charger / supprimer une sauvegarde
         """
-        #self.menu_view.window_choice_save.destroy()
         self.menu_view.message_saves.destroy()
         self.menu_view.delete_button_saves.destroy()
         self.menu_view.cancel_button_saves.destroy()
         self.menu_view.save_button.destroy()
+
+    def check_len_entry(self, content):
+        return len(content) <= 20
+    
+    def entry_content_is_valid(self, content):
+        return len(content.strip()) >= 1

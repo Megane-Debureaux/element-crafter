@@ -59,6 +59,9 @@ class MenuView(tk.Tk) :
         
         self.current_save = ""
         
+        #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
+        self.validate_command = self.register(self.controler.check_len_entry),"%P" 
+        
         #frame avec étiquette joueur, nom joueur et bouton valider
         self.frame = tk.Frame()
         self.frame.pack(expand = True) 
@@ -68,7 +71,7 @@ class MenuView(tk.Tk) :
         self.player_label.grid(in_ = self.frame, row = 0, column = 0, columnspan = 2)
         
         #zone de saisie joueur
-        self.player_entry = tk.Entry()
+        self.player_entry = tk.Entry(validate = "key", validatecommand = self.validate_command)
         self.player_entry.grid(in_ = self.frame, row = 0, column = 2)
         
         #bouton valider
@@ -97,13 +100,13 @@ class MenuView(tk.Tk) :
         
         # un frame à gauche de la fenêtre
         self.frame_modes = tk.Frame(width = 300, height = 550)
-        self.frame_modes.pack(side = tk.LEFT, anchor = tk.N)
-        
+        self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER, expand = 1)
+
         #un frame à droite de la fenêtre
         self.frame_saves = tk.Frame(width = 300, height = 550)
-        self.frame_saves.pack(side = tk.RIGHT, anchor = tk.N)
+        self.frame_saves.pack(side = tk.RIGHT, anchor = tk.CENTER, expand = 1)
         
-          #étiquette sauvegardes
+          #etiquette sauvegardes
         saves_label = tk.Label(text = "Sauvegardes")
         saves_label.grid(in_ = self.frame_saves, row = 0, column = 0, columnspan = 3)
         
@@ -214,18 +217,13 @@ class MenuView(tk.Tk) :
             DESCRIPTION. Nom de la sauvegarde lorsque le joueur commence une nouvelle partie.
 
         """
-        """
-        #création de la fenêtre
-        self.window_choice = tk.Toplevel()
-        self.window_choice.geometry("500x500")
-        """
         
         #message 
         self.message = tk.Label( text = "Choissisez le nom de la partie")
         self.message.grid(in_ = self.frame_modes, row = 8, column = 1, columnspan = 2)
         
         #zone de saisie
-        self.zone = tk.Entry(self.frame_modes)
+        self.zone = tk.Entry(self.frame_modes, validate = "key", validatecommand = self.validate_command)
         self.zone.grid(in_ = self.frame_modes, row = 10, column = 1)
         
         #bouton_valider
@@ -250,3 +248,13 @@ class MenuView(tk.Tk) :
         """
         tk.messagebox.showwarning("Erreur", "Ce nom de partie existe déjà, veuillez en choisir un nouveau.")
         
+    def display_entry_content_error(self):
+        """
+        Affiche une box de message d'erreur si le nom de joueur ou de partie est vide/rempli d'espace
+
+        Returns
+        -------
+        None.
+
+        """
+        tk.messagebox.showwarning("Erreur", "Veuillez entrer un nom valide (comportant au moins une lettre)")
