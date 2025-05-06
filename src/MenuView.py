@@ -61,7 +61,6 @@ class MenuView(tk.Tk) :
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
         self.validate_command = self.register(self.controler.check_len_entry),"%P" 
-            #check_len_entry
         
         #frame avec étiquette joueur, nom joueur et bouton valider
         self.frame = tk.Frame()
@@ -101,11 +100,11 @@ class MenuView(tk.Tk) :
         
         # un frame à gauche de la fenêtre
         self.frame_modes = tk.Frame(width = 300, height = 550)
-        self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER)
+        self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER, expand = 1)
 
         #un frame à droite de la fenêtre
         self.frame_saves = tk.Frame(width = 300, height = 550)
-        self.frame_saves.pack(side = tk.RIGHT, anchor = tk.CENTER)
+        self.frame_saves.pack(side = tk.RIGHT, anchor = tk.CENTER, expand = 1)
         
           #etiquette sauvegardes
         saves_label = tk.Label(text = "Sauvegardes")
@@ -217,11 +216,6 @@ class MenuView(tk.Tk) :
         new_save_name : TYPE. string
             DESCRIPTION. Nom de la sauvegarde lorsque le joueur commence une nouvelle partie.
 
-        """
-        """
-        #création de la fenêtre
-        self.window_choice = tk.Toplevel()
-        self.window_choice.geometry("500x500")
         """
         
         #message 
