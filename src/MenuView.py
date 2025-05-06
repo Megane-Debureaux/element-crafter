@@ -292,4 +292,4 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        tk.messagebow.showwarning("Erreur", "Veuillez exécuter le programme depuis la racine du projet")
+        tk.messagebox.showwarning("Erreur", "Veuillez exécuter le programme depuis la racine du projet")
