@@ -74,7 +74,7 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        title_font_path = os.path.join('..','assets','polices', 'Boogaloo-Regular.ttf')
+        title_font_path = os.path.join('assets','polices', 'Boogaloo-Regular.ttf')
         pyglet.font.add_file(title_font_path)
         
         #bouton quitter en haut à gauche
