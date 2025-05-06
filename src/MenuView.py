@@ -63,8 +63,7 @@ class MenuView(tk.Tk) :
         self.current_save = ""
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
-        self.validate_command = self.register(self.controler.check_len_entry),"%P" 
-        #entry_modification_is_valid
+        self.validate_command = self.register(self.controler.entry_modification_is_valid),"%P" 
         
         #bouton quitter
         quit_font = font.Font(family = "Times", size = 20)
