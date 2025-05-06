@@ -57,14 +57,25 @@ class MenuView(tk.Tk) :
         self.gamemode = tk.StringVar()
         self.gamemode.initialize("Classique")
         
-        title_font_path = os.path.join('..','assets','polices', 'Boogaloo-Regular.ttf')
-        pyglet.font.add_file(title_font_path)
+        
         
         self.current_save = ""
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
         self.validate_command = self.register(self.controler.entry_modification_is_valid),"%P" 
         
+        
+    def create_menu_view(self):
+        """
+        Construit la première fenêtre dans laquelle l'utilisateur entre son nom de joueur'
+
+        Returns
+        -------
+        None.
+
+        """
+        title_font_path = os.path.join('..','assets','polices', 'Boogaloo-Regular.ttf')
+        pyglet.font.add_file(title_font_path)
         
         #bouton quitter en haut à gauche
         quit_font = font.Font(family = "Times", size = 20)
@@ -74,7 +85,7 @@ class MenuView(tk.Tk) :
         
         #titre Menu Principal
         self.title("Menu principal")
-        title = tk.Label(text = "Menu principal", font = ('Boogaloo-Regular', 32))
+        title = tk.Label(text = "Menu principal", font = ('Times', 32))
         title.pack(side = tk.TOP, pady = 30)
         
         
@@ -94,10 +105,9 @@ class MenuView(tk.Tk) :
         
         #bouton valider
         valid_button_font = font.Font(family = "Times", size = 20)
-        self.valid_button = tk.Button(text = "Valider", font = valid_button_font)
+        self.valid_button = tk.Button(text = "Valider", font = valid_button_font, relief="ridge")
         self.valid_button.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2, padx = 20)
         self.valid_button.bind("<Button-1>", self.controler.load_saves)
-        
         
         
         
@@ -111,8 +121,6 @@ class MenuView(tk.Tk) :
 
         """
         self.frame.destroy()
-        
-        
         
         # un frame à gauche de la fenêtre
         self.frame_modes = tk.Frame(width = 300, height = 550)
