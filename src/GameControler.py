@@ -1,6 +1,7 @@
 from GameModel import GameModel
 from GameView import GameView
 from Item import Item
+from MenuControler import MenuControler
 
 class GameControler:
     
@@ -9,6 +10,7 @@ class GameControler:
         self.game_model = GameModel(save_path)
         self.game_view = GameView()
         self.item = Item()
+        self.menu_controler = MenuControler()
         self.score = len(self.game_model.discovered_items)
         self.useless_items = set()
     
@@ -77,11 +79,21 @@ class GameControler:
                 self.useless_items.append(item_i)
         
     def get_hint():
-        ...
+        """
+        parcourt le dictionnaire et trouve le/les élément(s) que l’on peut créer en deux coups à partir de ceux déjà découverts, 
+        pour aider le joueur
+
+        Returns
+        -------
+        None.
+        """
         
-    def return_to_menu():
-        ...
-        
+    def return_to_menu(self):
+        """
+        permet de retourner au menu (sauvegarde automatiquement la partie)
+        """
+        self.game_model.write_save()
+        self.menu_controler.menu_view.mainloop
         
 if __name__ == "__main__":
     
