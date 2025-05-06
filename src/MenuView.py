@@ -57,7 +57,7 @@ class MenuView(tk.Tk) :
         self.gamemode = tk.StringVar()
         self.gamemode.initialize("Classique")
         
-        title_font_path = os.path.join('..','assets','polices', 'Chill Chrip Free.ttf')
+        title_font_path = os.path.join('..','assets','polices', 'Boogaloo-Regular.ttf')
         pyglet.font.add_file(title_font_path)
         
         self.current_save = ""
@@ -74,7 +74,7 @@ class MenuView(tk.Tk) :
         
         #titre Menu Principal
         self.title("Menu principal")
-        title = tk.Label(text = "Menu principal", font = ('Chill Chrip Free', 32))
+        title = tk.Label(text = "Menu principal", font = ('Boogaloo-Regular', 32))
         title.pack(side = tk.TOP, pady = 30)
         
         
@@ -274,3 +274,14 @@ class MenuView(tk.Tk) :
 
         """
         tk.messagebox.showwarning("Erreur", "Veuillez entrer un nom valide (comportant au moins une lettre)")
+        
+    def display_wrong_working_directory(self):
+        """
+        Affiche une box de message d'erreur si l'utilisateur exécute le programme depuis le mauvais répertoire
+
+        Returns
+        -------
+        None.
+
+        """
+        tk.messagebow.showwarning("Erreur", "Veuillez exécuter le programme depuis la racine du projet")
