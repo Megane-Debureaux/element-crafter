@@ -75,7 +75,7 @@ class MenuView(tk.Tk) :
         #title_font_path = os.path.join('assets','polices', 'Boogaloo-Regular.ttf')
         #pyglet.font.add_file(title_font_path)
         
-        #Wpolice
+        #Définition des polices
         self.corps = font.Font(family = "Cascadia Code", size = 20)
         self.main_title = font.Font(family = "Boogaloo", size = 42)
         
