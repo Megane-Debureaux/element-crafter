@@ -3,7 +3,7 @@ from MenuControler import MenuControler
 
 class GlobalController:
     def __init__(self):
-        self.current_controller = MenuControler()
+        self.current_controller = MenuControler(self)
 
     def switch_to_game(self, pseudo, save_path):
         self.current_controller.quit("<Button-1>")

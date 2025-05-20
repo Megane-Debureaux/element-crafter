@@ -1,7 +1,6 @@
 import os
 import csv
 from MenuView import MenuView
-#from GameControler import GameControler
 
 class MenuControler:
     """
@@ -100,7 +99,7 @@ class MenuControler:
         print("J'essaie de charger la partie")
         file_name = self.menu_view.current_save
         path = os.path.join(self.user_dir_path, file_name)
-        #game_controler = GameControler(self.username, path)
+        self.global_controler.switch_to_game(self.user, path)
     
     def create_new_save(self, event):
         """
@@ -119,7 +118,7 @@ class MenuControler:
                 writer = csv.writer(file)
                 writer.writerow([gamemode])
                 file.close()
-            #game_controler = GameControler(self.username, save_path)
+            self.global_controler.switch_to_game(self.user, save_path)
     
     def quit(self, event):
         """
