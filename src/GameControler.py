@@ -5,9 +5,8 @@ from MenuControler import MenuControler
 
 class GameControler:
     
-    def __init__(self, global_controler, pseudo, save_path):
+    def __init__(self, save_path):
         
-        self.pseudo = pseudo
         self.game_model = GameModel(save_path)
         self.game_view = GameView()
         self.item = Item()
@@ -17,31 +16,65 @@ class GameControler:
     
     def change_score(self, gamemodel):
         """
+        
+
         Parameters
         ----------
-        self.score : TYPE
-            DESCRIPTION.
-        GameModel : TYPE
-            DESCRIPTION.
+        gamemodel : classe
+
+        Returns
+        -------
+        score : indique le nombre d'items découverts 
+        nb_all_items :indique le nombre d'items en tout
+        """
+        
+        score = self.score
+        list_items = []
+        nb_all_items = 0
+        for item in gamemodel.items_dict.keys:
+            list_items.append(item)
+        
+        nb_all_items = len(list_items)
+        
+        return score, nb_all_items
+        
+        
+        
+        
+    def get_merged_item(self, item_1, item_2):
+        """
+        Permet de retourner le résultat de la fusion de deux items, ou renvoie qu'il n'y en a pas
+        
+        Parameters
+        ----------
+        item_1 : premier item selectionné par le joueur
+        item_2 : deuxième item selectionné par le joueur
+        
+        Returns
+        -------
+        item qui est le resultat de la fusion des deux autres
+            
+
+        """
+        
+        return item_1.merge_dict.get(item_2, None)  
+        
+        
+    def update_items_list(self, item_1, item_2):
+        """
+        permet de mettre à jour la liste des éléments découverts dans le modèle, ainsi que l'interface correspondante dans la vue
+
+        Parameters
+        ----------
+        item_1 : premier item selectionné par le joueur
+            
+        item_2 : deuxième item selectionné par le joueur
 
         Returns
         -------
         None.
 
         """
-        
-        score = self.score
-        #while score != len(self.game_model)
-        
-        
-        
-        
-    def get_merged_items(self, item_1, item_2):
-        
-        return item_1.merge_dict.get(item_2, None)  
-        
-        
-    def update_items_list(self, item_1, item_2):
         
         result = self.get_merged_items(item_1, item_2)
         
@@ -55,7 +88,7 @@ class GameControler:
         """
         Permet de trouver les items pour lesquels il n'y a plus de d'action à réaliser. Tous les items possible ont été débloqué avec lui.
 
-        Returns : une liste des items inutiles 
+        Returns : 
         -------
         None.
 
@@ -96,9 +129,6 @@ class GameControler:
         self.game_model.write_save()
         self.menu_controler.menu_view.mainloop
         
-    def quit(self):
-        self.game_view.quit()
-
 if __name__ == "__main__":
     
     GameControler("..\\saves\\ln test\\test.csv")
