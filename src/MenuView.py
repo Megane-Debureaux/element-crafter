@@ -132,7 +132,7 @@ class MenuView(tk.Tk) :
         
           #etiquette sauvegardes
         saves_label = tk.Label(text = "Sauvegardes", font = self.corps)
-        saves_label.grid(in_ = self.frame_saves, row = 0, column = 0, columnspan = 3)
+        saves_label.grid(in_ = self.frame_saves, row = 0, column = 1, columnspan = 2)
         
          #etiquette modes de jeu
         modes_label = tk.Label(text = "Modes de jeu", font = self.corps)
@@ -248,7 +248,7 @@ class MenuView(tk.Tk) :
         
         #zone de saisie
         self.zone = tk.Entry(self.frame_modes, validate = "key", validatecommand = self.validate_command)
-        self.zone.grid(in_ = self.frame_modes, row = 10, column = 1)
+        self.zone.grid(in_ = self.frame_modes, row = 10, column = 1, columnspan = 2)
         
         #bouton_valider
         self.validation_button = tk.Button(self.frame_modes, text = 'Valider', font = self.corps)
