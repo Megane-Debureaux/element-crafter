@@ -60,7 +60,6 @@ class MenuControler:
         self.user = username
         if self.user != None:
             self.load_saves("<Button-1>")
-        self.menu_view.mainloop()
     
     def load_saves(self, event):
         """
