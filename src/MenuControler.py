@@ -14,6 +14,8 @@ class MenuControler:
         Instance de la vue du menu associee a ce controleur.
     user_dir_path : str
         Chemin relatif menant a la sauvegarde courante (initialement au dossier des sauvegardes)
+    user : str
+        Pseudo de l'utilisateur
 
     Methodes :
     ---------
@@ -37,9 +39,16 @@ class MenuControler:
         Verifie si l'utilisateur a entre un nom de fichier/dossier valide
     """
 
-    def __init__(self):
+    def __init__(self, username = None):
         """
-        Initialise le controleur du menu.
+        Initialise le controleur du menu
+
+        Paramètres :
+        ---------
+        username : str, par défaut None
+            pseudo de l'utilisateur utilisé pour ouvrir l'interface du menu
+            Si c'est None, le menu est ouvert pour la première fois, il faut ouvrir la page permettant à l'utilisateur d'entrer son pseudo
+            Sinon, on revient au menu à la fin d'une session de jeu, on ouvre la page contenant les sauvegardes de l'utilisateur
         """
         self.user_dir_path = os.path.join("saves")
         self.menu_view = MenuView(self)
@@ -48,15 +57,19 @@ class MenuControler:
             self.menu_view.display_wrong_working_directory()
         else:
             self.menu_view.create_menu_view()
+        self.user = username
+        if self.user != None:
+            self.load_saves("<Button-1>")
         self.menu_view.mainloop()
     
     def load_saves(self, event):
         """
         Charge et affiche la liste des sauvegardes disponibles.
         """
-        user = self.menu_view.player_entry.get()
-        if self.entry_content_is_valid(user):
-            self.user_dir_path = os.path.join(self.user_dir_path, user)
+        if self.user == None:
+            self.user = self.menu_view.player_entry.get()
+        if self.entry_content_is_valid(self.user):
+            self.user_dir_path = os.path.join(self.user_dir_path, self.user)
             saves_list = []
             if os.path.exists(self.user_dir_path):     # Verifier si l'utilisateur a deja un dossier de sauvegarde
                 for file in os.listdir(self.user_dir_path):
