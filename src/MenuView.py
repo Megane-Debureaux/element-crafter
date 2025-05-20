@@ -1,7 +1,7 @@
 import tkinter as tk 
 from tkinter.messagebox import showerror, showwarning, showinfo
 from tkinter import font
-import pyglet
+#import pyglet
 import os
 
 
