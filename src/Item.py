@@ -28,6 +28,7 @@ class Item:
         """
         self.name = name
         self.image_name = name + ".jpg"
+        self.tk_image = None
         self.merge_dict = {}
 
     def add_merge(self, item2, result):

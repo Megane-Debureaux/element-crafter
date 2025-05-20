@@ -50,32 +50,51 @@ class GameView(tk.Tk):
         for widget in self.scroll_frame.winfo_children():
             widget.destroy()
 
-        items = list(GameModel("saves/test/test_save.csv").discovered_items) * 10
+        useless_items = self.controler.find_useless_items()
+
+        items = list(GameModel("saves/test/test_save.csv").discovered_items)
+
         for item in items:
-            name = item.name
-            image_name = item.image_name
+            useless = False
+            for uselsess_item in useless_items:
+                if item.name == uselsess_item.name:
+                    useless = True
+                    break
 
-            item_entry_frame = tk.Frame(self.scroll_frame, bg="white")
-            item_entry_frame.pack(pady=10, padx=30, anchor="w", fill=tk.X)
+            self.add_item_to_items_list(item, useless)
 
-            try:
-                images_folder_path = "assets/pictures/"
-                img = Image.open(images_folder_path + image_name)
-                img = img.resize((64, 64), Image.Resampling.LANCZOS) 
-                photo_img = ImageTk.PhotoImage(img)
+    def add_item_to_items_list(self, item, useless) :
 
-                image_label = tk.Label(item_entry_frame, image=photo_img)
-                image_label.pack(side=tk.LEFT, padx=10)
+        # Frame
+        item_entry_frame = tk.Frame(self.scroll_frame, bg="white")
+        item_entry_frame.pack(pady=10, padx=30, anchor="w", fill=tk.X)
+        if useless:
+            print(f"Item {item.name} est inutile")
+            item_entry_frame.config(bg="lightgrey")
 
-            except:
-                # Placeholder if image is not found
-                placeholder_label = tk.Label(item_entry_frame, text="[ ]", relief="solid", borderwidth=1, width=3, height=1, bg="lightgrey")
-                placeholder_label.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)
-                print(f"Image non trouvée pour {name}: {images_folder_path + image_name}")
+        # Image
+        try:
+            if item.tk_image is None:
+                images_folder_path = "assets/photos_cartoon/"
+                image = Image.open(images_folder_path + item.image_name)
+                image = image.resize((64, 64), Image.Resampling.LANCZOS) 
+                photo_img = ImageTk.PhotoImage(image)
+                item.tk_image = photo_img
 
-            name_label = tk.Label(item_entry_frame, text=name, font=("Arial", 14))
-            name_label.pack(side=tk.LEFT)
+            image_widget = tk.Label(item_entry_frame, image=item.tk_image)
+            image_widget.pack(side=tk.LEFT, padx=10)
+
+        except:
+            placeholder_label = tk.Label(item_entry_frame, text="[ ]", relief="solid", borderwidth=1, width=3, height=1)
+            placeholder_label.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)
+            print(f"Image non trouvée pour {item.name}: {images_folder_path + item.image_name}")
+
+
+        # Name
+        name_label = tk.Label(item_entry_frame, text=item.name, font=("Arial", 14), bg="white")
+        name_label.pack(side=tk.LEFT)
 
 
 if __name__ == "__main__":
-    gameview = GameView(None)
+    from GameControler import GameControler
+    test = GameControler("saves/test/test_save.csv")

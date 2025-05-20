@@ -8,11 +8,10 @@ class GameControler:
     def __init__(self, save_path):
         
         self.game_model = GameModel(save_path)
-        self.game_view = GameView()
+        self.game_view = GameView(self)
         self.item = Item()
         self.menu_controler = MenuControler()
         self.score = len(self.game_model.discovered_items)
-        self.useless_items = set()
     
     def change_score(self, gamemodel):
         """
@@ -93,9 +92,10 @@ class GameControler:
         None.
 
         """
-        all_items = self.game_model.items_dict
         discovered_items = self.game_model.discovered_items
         
+        useless_items = set()
+
         for item_i in discovered_items :
             results_with_item_i = []
             for result in item_i.merge_dict.values():
@@ -110,7 +110,9 @@ class GameControler:
                 i += 1
                         
             if results_in_discovered_items == True :
-                self.useless_items.append(item_i)
+                useless_items.add(item_i)
+
+        return list(useless_items)
         
     def get_hint():
         """
