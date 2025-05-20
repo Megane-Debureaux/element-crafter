@@ -3,7 +3,7 @@ from tkinter import ttk
 from GameModel import GameModel
 from PIL import Image, ImageTk  # Added import
 
-class MenuView(tk.Tk):
+class GameView(tk.Tk):
     def __init__(self, controler):
         super().__init__()
         self.title("Infinite Crafter")
