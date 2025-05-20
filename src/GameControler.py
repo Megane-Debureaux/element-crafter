@@ -5,8 +5,9 @@ from MenuControler import MenuControler
 
 class GameControler:
     
-    def __init__(self, save_path):
+    def __init__(self, global_controler, pseudo, save_path):
         
+        self.pseudo = pseudo
         self.game_model = GameModel(save_path)
         self.game_view = GameView()
         self.item = Item()
@@ -95,6 +96,9 @@ class GameControler:
         self.game_model.write_save()
         self.menu_controler.menu_view.mainloop
         
+    def quit(self):
+        self.game_view.quit()
+
 if __name__ == "__main__":
     
     GameControler("..\\saves\\ln test\\test.csv")

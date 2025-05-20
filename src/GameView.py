@@ -50,16 +50,17 @@ class GameView(tk.Tk):
         for widget in self.scroll_frame.winfo_children():
             widget.destroy()
 
-        items = list(GameModel("saves/test/test_save.csv").discovered_items) * 200
+        items = list(GameModel("saves/test/test_save.csv").discovered_items) * 10
         for item in items:
             name = item.name
-            image_path = item.image_path
+            image_name = item.image_name
 
             item_entry_frame = tk.Frame(self.scroll_frame, bg="white")
             item_entry_frame.pack(pady=10, padx=30, anchor="w", fill=tk.X)
 
             try:
-                img = Image.open(image_path)
+                images_folder_path = "assets/pictures/"
+                img = Image.open(images_folder_path + image_name)
                 img = img.resize((64, 64), Image.Resampling.LANCZOS) 
                 photo_img = ImageTk.PhotoImage(img)
 
@@ -69,11 +70,12 @@ class GameView(tk.Tk):
             except:
                 # Placeholder if image is not found
                 placeholder_label = tk.Label(item_entry_frame, text="[ ]", relief="solid", borderwidth=1, width=3, height=1, bg="lightgrey")
-                placeholder_label.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)  # Adjust padding for placeholder
+                placeholder_label.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)
+                print(f"Image non trouvée pour {name}: {images_folder_path + image_name}")
 
             name_label = tk.Label(item_entry_frame, text=name, font=("Arial", 14))
             name_label.pack(side=tk.LEFT)
 
 
 if __name__ == "__main__":
-    menu_view = MenuView(None)
+    gameview = GameView(None)

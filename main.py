@@ -1,7 +1,7 @@
 import sys
 sys.path.append("src")
 
-from MenuControler import MenuControler
+from GlobalController import GlobalController
 
 
-controler = MenuControler()
+global_controller = GlobalController()

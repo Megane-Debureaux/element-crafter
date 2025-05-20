@@ -27,7 +27,7 @@ class Item:
             Le nom de l'objet.
         """
         self.name = name
-        self.image = "assets/" + name + ".png"
+        self.image_name = name + ".jpg"
         self.merge_dict = {}
 
     def add_merge(self, item2, result):
