@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from GameModel import GameModel
-from PIL import Image, ImageTk  # Added import
+from PIL import Image, ImageTk 
 
 class GameView(tk.Tk):
     def __init__(self, controler):

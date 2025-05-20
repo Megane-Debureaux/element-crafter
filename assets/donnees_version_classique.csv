@@ -4,23 +4,23 @@ Element 1 ;Element 2;Resultat
 ;;Vent
 ;;Terre
 Eau;Terre;Plante
-Vent;Terre;Poussière
+Vent;Terre;PoussiÃ¨re
 Feu;Eau;Vapeur
 Plante;Eau;Arbre
-Arbre;Arbre;Forêt
+Arbre;Arbre;ForÃªt
 Eau;Eau;Lac
 Mer;Vent;Vague
 Feu;Terre;Argile
 Arbre;Vent;Pollen
-Poussière;Feu;Poudre à canon
+PoussiÃ¨re;Feu;Poudre Ã  canon
 Lac;Lac;Mer
-Lac;Forêt;Marécage
+Lac;ForÃªt;MarÃ©cage
 Vent;Feu;Soleil
 Soleil;Mer;Sel
-Sable;Marécage;Sables mouvants
+Sable;MarÃ©cage;Sables mouvants
 Plante;Mer;Algue
-Algue;Soleil;Oxygène
-Oxygène;Argile;Humain
+Algue;Soleil;OxygÃ¨ne
+OxygÃ¨ne;Argile;Humain
 Argile;Feu;Brique
 Brique;Brique;Mur
 Mur;Mur;Maison
@@ -30,39 +30,39 @@ Humain;Humain;Amour
 Humain;Pollen;Allergies
 Maison;Plante;Jardin
 Humain;Allergies;Pleurs
-Pleurs;Bébé;Fatigue
+Pleurs;BÃ©bÃ©;Fatigue
 Humain ;Fatigue;Mort
-Poudre à canon;Feu;Explosion
+Poudre Ã  canon;Feu;Explosion
 Explosion;Maison;Ruine
-Ruine;Mort;Fantôme
-Fantôme;Pleurs;Hanté
-Maison;Hanté;Attraction
+Ruine;Mort;FantÃ´me
+FantÃ´me;Pleurs;HantÃ©
+Maison;HantÃ©;Attraction
 Feu;Feu;Lave
 Lave;Eau;Pierre
 Pierre;Eau ;Sable
 Vapeur;Vapeur;Pression
 Humain;Eau;Bouteille
-Bouteille;Pression ;Fusée à eau
+Bouteille;Pression;FusÃ©e Ã  eau
 Vague;Ville;Tsunami
 Sables mouvants;Humain;Mort
-Jardin;Plante;Légumes
-Légumes;Humain;Cuisine
+Jardin;Plante;LÃ©gumes
+LÃ©gumes;Humain;Cuisine
 Attraction;Enfant;Kermesse
 Sable;Feu;Verre
 Verre;Sable;Temps
-Bébé;Temps;Enfant
+BÃ©bÃ©;Temps;Enfant
 Cuisine;Sel;Plat
 Sel;Mer;Mer morte
 Plat;Humain;Vie
 Vie;Temps;Mort
 Temps;Temps;Evolution
-Humain;Mer;Plongée
-Plongée;Algues;Poisson
+Humain;Mer;PlongÃ©e
+PlongÃ©e;Algues;Poisson
 Poisson;Evolution;Dinosaures
-Dinosaures;Mort;Météorité
+Dinosaures;Mort;MÃ©tÃ©orite
 Amour;Temps;Vie
 Humain;Maison;Famille
-Famille;Amour;Bébé
+Famille;Amour;BÃ©bÃ©
 Vent;Vapeur;Nuage
 Vent;Nuage;Ciel
 Ciel;Pierre;Lune
@@ -70,9 +70,9 @@ Lune;Ciel;Nuit
 Nuit;Ciel ;Etoiles
 Ciel;Etoiles;Espace
 Vie;Espace;Extraterrestres
-Extraterrestres;Fusée à eau;Ovni
-Feu;Pierre;Métal
-Métal;Humain;Outils
+Extraterrestres;FusÃ©e Ã  eau;Ovni
+Feu;Pierre;Mï¿½tal
+Mï¿½tal;Humain;Outils
 Outils;Arbre;Bois
 Eau;Bois;Bateau
 Bateau;Mer ;Voyage
@@ -81,20 +81,20 @@ Eau;Soleil;Vie
 Etoiles;Etoiles;Galaxie
 Galaxie;Galaxie;Trou noir
 Trou noir;Galaxie;Univers
-Poussière;Terre;Planète
-Planète;Soleil;Système solaire
-Poussière;Etoiles;Comète
-Planète;Planète;Galaxie
-Comète;Comète;Météorite
+PoussiÃ¨re;Terre;PlanÃ¨te
+PlanÃ¨te;Soleil;SystÃ¨me solaire
+PoussiÃ¨re;Etoiles;ComÃ¨te
+PlanÃ¨te;PlanÃ¨te;Galaxie
+ComÃ¨te;ComÃ¨te;MÃ©tÃ©orite
 Trou noir;Trou noir;Chaos
 Chaos;Chaos;Vie
 Dinosaures;Feu;Dragon
-Dragon;Dragon;Bébé dragon
+Dragon;Dragon;BÃ©bÃ© dragon
 Dieu;Amour;Humain
 Poisson;Vent;Poisson volant
 Dragon;Ciel;Oiseau
 Poisson;Maison;Poisson rouge
 Lave;Terre;Volcan
-Volcan;Volcan;Île
+Volcan;Volcan;Ãle
 Dragon;Eau;Kraken
-Île;Île;Continent
+Ãle;Ãle;Continent
