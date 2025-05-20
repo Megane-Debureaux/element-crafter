@@ -1,39 +1,64 @@
-Element 1,Element 2,Resulat;Element 1;Element 2;Résultat
-,,Boulgour;;;Boulgour
-,,Étudiant;;;Étudiant
-,,Bâtiment;;;Bâtiment
-,,Turne;;;Turne
-Étudiant,Turne,After;Étudiant;Turne;After
-After,Bâtiment,Esca;After;Bâtiment;Escalier
-Étudiant,Bâtiment,Département;Étudiant;Bâtiment;Département
-Esca,After,Alcool;Escalier;After;Alcool
-GCU,Étudiant,Ruine;GCU;Étudiant;Ruine
-Alcool,Bâtiment,K-fet;Alcool;Bâtiment;K-Fet
-Étudiant,Alcool,William;Étudiant;Alcool;William
-Bâtiment,Ruine,Humanités;Bâtiment;Ruine;Humanités
-Bâtiment,Boulgour,RI;Bâtiment;Boulgour;RI
-RI,Alcool,Beurk Bourré;RI;Alcool;Beurk Bourré
-Étudiant,Étudiant,Miff;Étudiant;Étudiant;Miff
-Humanités,Alcool,Urhinos;Humanités;Alcool;Urhinos
-Miff,Turne,Karaoké;Miff;Turne;Karaoké
-Département,Bâtiment,GCU;Département;Bâtiment;GCU
-Miff,Karaoké,Chant de Miff;Miff;Karaoké;Chant de Miff
-Département,Miff,FIMI;Département;Miff;FIMI
-FIMI,K-Fet,Chomage;FIMI;K-Fet;Chômage
-Département,Chomage,TC;Département;Chômage;TC
-Boulgour,Turne,Moisissure;Boulgour;Turne;Moisissure
-Moisissure,Département,BS;Moisissure;Département;BS
-After,Turne,Sécu;After;Turne;Sécu
-Sécu,Bâtiment,Incendie;Sécu;Bâtiment;Incendie
-Incendie,Département,IF;Incendie;Département;IF
-Étudiant,IF,Argent;Étudiant;IF;Argent
-FIMI,Département,GM;FIMI;Département;GM
-FIMI,Étudiant,Travail;FIMI;Étudiant;Travail
-,,MAT;Département;Travail;GE
-Département,Travail,GE;Bâtiment;Bâtiment;Direction de l'INSA
-,,Chimie;Direction de l'INSA;Chômage;Hackers
-;Chant de Miff;Alcool;Inté
-;Inté;Étudiant;Biz
-;Argent;Direction de l'INSA;Error 404
-;Sécu;Alcool;Post-partiels
-;Incendie;Biz;CA FAIT PIMPONNNN
+Element 1,Element 2,Résulat
+,,Boulgour
+,,Étudiant
+,,Bâtiment
+,,Turne
+Étudiant,Turne,After
+After,Bâtiment,Esca
+Étudiant,Bâtiment,Département
+Esca,After,Alcool
+GCU,Étudiant,Ruine
+Alcool,Bâtiment,K-fet
+Étudiant,Alcool,William
+Bâtiment,Ruine,Humanités
+Bâtiment,Boulgour,RI
+RI,Alcool,Beurk Bourré
+Étudiant,Étudiant,Miff
+Humanités,Alcool,Urhinos
+Miff,Turne,Karaoké
+Département,Bâtiment,GCU
+Miff,Karaoké,Chant de Miff
+Département,Miff,FIMI
+FIMI,K-Fet,Chômage
+Département,Chomage,TC
+Boulgour,Turne,Moisissure
+Moisissure,Département,BS
+After,Turne,Sécu
+Sécu,Bâtiment,Incendie
+Incendie,Département,IF
+Étudiant,IF,Argent
+FIMI,Département,GM
+FIMI,Étudiant,Travail
+Bâtiment,Bâtiment,Direction de l'INSA
+Direction de l'INSA,Chômage,Hackers
+Département,Travail,GE
+BS,Travail,TP
+BS,TP,Chimie
+Chimie,TP,MAT
+Chant de Miff,Alcool,Inté
+Inté,Étudiant,Biz
+Argent,Direction de l'INSA,Error 404
+Sécu,Alcool,Post-partiels
+Incendie,Biz,ET CA FAIT PIMPONNNN
+William,MDE,Listés
+Listés,Listés,Campagne
+Listés,Campagne,CDP
+Olivier,K-Fet,MDE
+RI,Argent,Olivier
+Listés,Olivier,Pizza
+CDP,William,Error 404
+After,William,Chamas
+,,Asso
+,,24H
+,,SHN
+,,Classique
+,,SCAN
+,,Eurinsa
+,,Asinsa
+,,Amerinsa
+Asso,Asinsa,la SA
+,,Rotonde
+,,Bât D
+Listés,Bâtiment,Bât C
+Asso,Rotonde,L’Art scène
+,,Ragda
