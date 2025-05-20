@@ -1,7 +1,7 @@
 import tkinter as tk 
 from tkinter.messagebox import showerror, showwarning, showinfo
 from tkinter import font
-#import pyglet
+import pyglet
 import os
 
 
@@ -53,6 +53,7 @@ class MenuView(tk.Tk) :
 
         self.controler = controler
         self.geometry("2000x1000")
+        self.configure(bg = 'white')
         
         self.gamemode = tk.StringVar()
         self.gamemode.initialize("Classique")
@@ -72,39 +73,42 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        #title_font_path = os.path.join('assets','polices', 'Boogaloo-Regular.ttf')
+        #title_font_path = os.path.join('assets','font', 'Boogaloo.ttf')
         #pyglet.font.add_file(title_font_path)
         
         #Définition des polices
         self.corps = font.Font(family = "Cascadia Code", size = 20)
         self.main_title = font.Font(family = "Boogaloo", size = 42)
         
+        #à choisir
+        self.main_title = font.Font(family = 'Gabriola', size = 42, weight = 'bold')
+        #self.main_title = font.Font(family = 'Impact', size = 42, weight = 'bold')
         
         #bouton quitter en haut à gauche
-        button_quit = tk.Button(text = "Quitter", fg = "red", font = self.corps)
+        button_quit = tk.Button(text = "Quitter", fg = "white", font = self.corps, bg = "#ff7171")
         button_quit.pack(side = tk.TOP, fill = tk.BOTH)
         button_quit.bind("<Button-1>", self.controler.quit)
         
         #titre Menu Principal
         self.title("Menu principal")
-        title = tk.Label(text = "Menu principal", font = self.main_title)
+        title = tk.Label(text = "Menu principal", font = self.main_title, bg = 'white')
         title.pack(side = tk.TOP, pady = 60)
         
         
         #frame avec étiquette joueur, nom joueur et bouton valider
-        self.frame = tk.Frame()
+        self.frame = tk.Frame(bg = 'white')
         self.frame.pack(expand = True) 
         
         #étiquette joueur 
-        self.player_label = tk.Label(text = "Joueur : ", font = self.corps)
+        self.player_label = tk.Label(text = "Joueur : ", font = self.corps, bg = 'white')
         self.player_label.grid(in_ = self.frame, row = 0, column = 0, columnspan = 2)
         
         #zone de saisie joueur
-        self.player_entry = tk.Entry(validate = "key", validatecommand = self.validate_command, font = self.corps)
+        self.player_entry = tk.Entry(validate = "key", validatecommand = self.validate_command, font = self.corps, borderwidth = 2)
         self.player_entry.grid(in_ = self.frame, row = 0, column = 2, rowspan = 2)
         
         #bouton valider
-        self.valid_button = tk.Button(text = "Valider", font = self.corps, relief="ridge")
+        self.valid_button = tk.Button(text = "Valider", font = self.corps, relief="ridge", bg = '#c6ff97')
         self.valid_button.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2, padx = 20)
         self.valid_button.bind("<Button-1>", self.controler.load_saves)
         
@@ -122,32 +126,32 @@ class MenuView(tk.Tk) :
         self.frame.destroy()
         
         # un frame à gauche de la fenêtre
-        self.frame_modes = tk.Frame(width = 300, height = 550)
+        self.frame_modes = tk.Frame(width = 300, height = 550, bg = 'white')
         self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER, expand = 1, padx = 10)
 
         #un frame à droite de la fenêtre
-        self.frame_saves = tk.Frame(width = 300, height = 550)
+        self.frame_saves = tk.Frame(width = 300, height = 550, bg = 'white')
         self.frame_saves.pack(side = tk.RIGHT, anchor = tk.CENTER, expand = 1)
         
         
           #etiquette sauvegardes
-        saves_label = tk.Label(text = "Sauvegardes", font = self.corps)
+        saves_label = tk.Label(text = "Sauvegardes", font = self.corps, bg = 'white')
         saves_label.grid(in_ = self.frame_saves, row = 0, column = 1, columnspan = 2)
         
          #etiquette modes de jeu
-        modes_label = tk.Label(text = "Modes de jeu", font = self.corps)
+        modes_label = tk.Label(text = "Modes de jeu", font = self.corps, bg = 'white')
         modes_label.grid(in_ = self.frame_modes, row = 0, column = 1, columnspan = 2)
         
         #radiobutton classique
-        radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique", font = self.corps)
+        radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique", font = self.corps, bg = 'white')
         radio_classic.grid(in_ = self.frame_modes, row = 2, column = 1, sticky = tk.W)
         
         #radiobutton insa
-        radio_insa = tk.Radiobutton(text = "Mode INSA", variable = self.gamemode, value = "INSA", font = self.corps)
+        radio_insa = tk.Radiobutton(text = "Mode INSA", variable = self.gamemode, value = "INSA", font = self.corps, bg = 'white')
         radio_insa.grid(in_ = self.frame_modes, row = 4, column = 1, sticky = tk.W)
         
         #bouton nouvelle partie
-        self.new_game_button = tk.Button(text = "Nouvelle partie", font = self.corps)
+        self.new_game_button = tk.Button(text = "Nouvelle partie", font = self.corps, bg = '#ade4ff')
         self.new_game_button.grid(in_ = self.frame_modes, row = 6, column = 1, columnspan = 2)
         self.new_game_button.bind("<Button-1>", self.display_savename_window)
    
@@ -171,22 +175,22 @@ class MenuView(tk.Tk) :
         self.current_save = self.liste_sauvegardes[index]
 
         # Message 
-        self.message_saves = tk.Label(text="Que voulez-vous faire ?", font = self.corps)
+        self.message_saves = tk.Label(text="Que voulez-vous faire ?", font = self.corps, bg = 'white')
         self.message_saves.grid(in_ = self.frame_saves, row = 10, column = 1, columnspan = 2)
        
         # Bouton supprimer la sauvegarde
-        self.delete_button_saves = tk.Button(text="Supprimer", font = self.corps)
+        self.delete_button_saves = tk.Button(text="Supprimer", font = self.corps, bg = '#ff2926')
         self.delete_button_saves.grid(in_ = self.frame_saves, row = 12, column = 0)
         self.delete_button_saves.bind("<Button-1>", self.controler.delete_save)
             #fonction callback doit recharger la page pour que la sauvegarde disparaisse de la listbox
        
         # Bouton charger
-        self.save_button = tk.Button(text="Charger", font = self.corps)
+        self.save_button = tk.Button(text="Charger", font = self.corps, bg = '#ade4ff')
         self.save_button.grid(in_ = self.frame_saves, row = 12, column = 3)
         self.save_button.bind("<Button-1>", self.controler.resume_save)
         
         #bouton annuler 
-        self.cancel_button_saves = tk.Button(text = "Annuler", font = self.corps)
+        self.cancel_button_saves = tk.Button(text = "Annuler", font = self.corps, bg = "#fff5bc")
         self.cancel_button_saves.grid(in_ = self.frame_saves, row = 14, column = 1, columnspan = 2)
         self.cancel_button_saves.bind('<Button-1>', self.controler.cancel_save_edition)
 
@@ -209,7 +213,7 @@ class MenuView(tk.Tk) :
         self.liste_sauvegardes = liste_sauvegardes
 
         # Creation d'une ListBox
-        self.display_saves = tk.Listbox(selectmode = tk.SINGLE)
+        self.display_saves = tk.Listbox(selectmode = tk.SINGLE, borderwidth = 2)
         self.display_saves.grid(in_ = self.frame_saves, row = 2, column = 0, columnspan = 5)
         
         
@@ -245,20 +249,20 @@ class MenuView(tk.Tk) :
         self.new_game_button.destroy()
         
         #message 
-        self.message = tk.Label( text = "Choissisez le nom de la partie", font = self.corps)
+        self.message = tk.Label( text = "Choissisez le nom de la partie", font = self.corps, bg = 'white')
         self.message.grid(in_ = self.frame_modes, row = 8, column = 1, columnspan = 2)
         
         #zone de saisie
-        self.zone = tk.Entry(self.frame_modes, validate = "key", validatecommand = self.validate_command)
+        self.zone = tk.Entry(self.frame_modes, validate = "key", validatecommand = self.validate_command, borderwidth = 2)
         self.zone.grid(in_ = self.frame_modes, row = 10, column = 1, columnspan = 2)
         
         #bouton_valider
-        self.validation_button = tk.Button(self.frame_modes, text = 'Valider', font = self.corps)
+        self.validation_button = tk.Button(self.frame_modes, text = 'Valider', font = self.corps, bg = '#c6ff97')
         self.validation_button.grid(in_ = self.frame_modes, row = 12, column = 4)
         self.validation_button.bind("<Button-1>", self.controler.create_new_save)
         
         #bouton annuler
-        self.cancel_button = tk.Button(self.frame_modes, text = "Annuler", font = self.corps)
+        self.cancel_button = tk.Button(self.frame_modes, text = "Annuler", font = self.corps, bg = "#fff5bc")
         self.cancel_button.grid(in_ = self.frame_modes, row = 12, column = 0)
         self.cancel_button.bind('<Button-1>', self.controler.cancel_new_game)
         
@@ -272,7 +276,7 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        self.new_game_button = tk.Button(text = "Nouvelle partie", font = self.corps)
+        self.new_game_button = tk.Button(text = "Nouvelle partie", font = self.corps, bg = '#ade4ff')
         self.new_game_button.grid(in_ = self.frame_modes, row = 6, column = 1, columnspan = 2)
         self.new_game_button.bind("<Button-1>", self.display_savename_window)
         
