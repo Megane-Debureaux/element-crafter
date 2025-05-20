@@ -147,9 +147,9 @@ class MenuView(tk.Tk) :
         radio_insa.grid(in_ = self.frame_modes, row = 4, column = 1, sticky = tk.W)
         
         #bouton nouvelle partie
-        new_game_button = tk.Button(text = "Nouvelle partie", font = self.corps)
-        new_game_button.grid(in_ = self.frame_modes, row = 6, column = 1, columnspan = 2)
-        new_game_button.bind("<Button-1>", self.display_savename_window)
+        self.new_game_button = tk.Button(text = "Nouvelle partie", font = self.corps)
+        self.new_game_button.grid(in_ = self.frame_modes, row = 6, column = 1, columnspan = 2)
+        self.new_game_button.bind("<Button-1>", self.display_savename_window)
    
     
     def display_choice_saves(self, event):
@@ -241,6 +241,8 @@ class MenuView(tk.Tk) :
             DESCRIPTION. Nom de la sauvegarde lorsque le joueur commence une nouvelle partie.
 
         """
+        #destruction du bouton "nouvelle partie"
+        self.new_game_button.destroy()
         
         #message 
         self.message = tk.Label( text = "Choissisez le nom de la partie", font = self.corps)
@@ -259,6 +261,20 @@ class MenuView(tk.Tk) :
         self.cancel_button = tk.Button(self.frame_modes, text = "Annuler", font = self.corps)
         self.cancel_button.grid(in_ = self.frame_modes, row = 12, column = 0)
         self.cancel_button.bind('<Button-1>', self.controler.cancel_new_game)
+        
+    
+    def create_new_game_button(self):
+        """
+        méthode qui permet de recréer le bouton "nouvelle partie" après avoir cliqué sur "annuler"
+
+        Returns
+        -------
+        None.
+
+        """
+        self.new_game_button = tk.Button(text = "Nouvelle partie", font = self.corps)
+        self.new_game_button.grid(in_ = self.frame_modes, row = 6, column = 1, columnspan = 2)
+        self.new_game_button.bind("<Button-1>", self.display_savename_window)
         
    
     def display_savename_error(self):
