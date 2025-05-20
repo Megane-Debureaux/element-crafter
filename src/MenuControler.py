@@ -39,7 +39,7 @@ class MenuControler:
         Verifie si l'utilisateur a entre un nom de fichier/dossier valide
     """
 
-    def __init__(self, username = None):
+    def __init__(self, global_controler, username = None):
         """
         Initialise le controleur du menu
 
@@ -50,6 +50,7 @@ class MenuControler:
             Si c'est None, le menu est ouvert pour la première fois, il faut ouvrir la page permettant à l'utilisateur d'entrer son pseudo
             Sinon, on revient au menu à la fin d'une session de jeu, on ouvre la page contenant les sauvegardes de l'utilisateur
         """
+        self.global_controler = global_controler
         self.user_dir_path = os.path.join("saves")
         self.menu_view = MenuView(self)
         cwd = os.path.split(os.getcwd())[1]
@@ -99,7 +100,7 @@ class MenuControler:
         print("J'essaie de charger la partie")
         file_name = self.menu_view.current_save
         path = os.path.join(self.user_dir_path, file_name)
-        #game_controler = GameControler(path)
+        #game_controler = GameControler(self.username, path)
     
     def create_new_save(self, event):
         """
@@ -118,7 +119,7 @@ class MenuControler:
                 writer = csv.writer(file)
                 writer.writerow([gamemode])
                 file.close()
-            #game_controler = GameControler(save_path)
+            #game_controler = GameControler(self.username, save_path)
     
     def quit(self, event):
         """
@@ -134,6 +135,7 @@ class MenuControler:
         self.menu_view.zone.destroy()
         self.menu_view.validation_button.destroy()
         self.menu_view.cancel_button.destroy()
+        self.menu_view.create_new_game_button()
 
     def cancel_save_edition(self, event):
         """
