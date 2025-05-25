@@ -82,9 +82,6 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        #title_font_path = os.path.join('assets','font', 'Boogaloo.ttf')
-        #pyglet.font.add_file(title_font_path)
-        
         #Définition des polices
         self.corps = font.Font(family = "Cascadia Code", size = 20)
         self.main_title = font.Font(family = "Boogaloo", size = 42)
@@ -233,11 +230,6 @@ class MenuView(tk.Tk) :
         # Lier ListBox a une sauvegarde choisie
         self.display_saves.bind("<<ListboxSelect>>", self.display_choice_saves)
 
-        # Barre de defilement
-        #scrollbar = tk.Scrollbar(orient=tk.VERTICAL, command=self.display_saves.yview)
-        #self.display_saves['yscrollcommand'] = scrollbar.set
-        #scrollbar.grid(in_ = self.frame_saves, row = 2, column = 6)
-    
     
     def display_savename_window(self, event):
         """
