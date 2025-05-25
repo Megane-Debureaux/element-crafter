@@ -15,25 +15,30 @@ class MenuView(tk.Tk) :
         title : titre de la fenêtre
         gamemode : mode de jeu choisi par l'utilisateur 
         current_save : sauvegarde courente du jeu en cours
-        menu_controler : controler issu de la classe MenuControler
-        frame : zone de mise en forme de l'interface pour insérer le nom du joueur
-        player_label : étiquette joueur
-        player_entry : zone de saisie du nom du joueur
-        valid_button : bouton valider
-        liste_sauvegardes : liste des sauvegardes de jeu 
-        display_saves : lisbox qui permet d'afficher les sauvegardes dans le menu principal
-        window_choice : fenetre permettant au joueur de choisir le nom de la sauvegarde
-        zone : zone de saisie dans laquelle le joueur entre le nom de la sauvegarde
-        window_choice_save : fenetre qui permet à l'utilisateur de choisir de charger ou supprimer la sauvegarde sélectionnée'
+        controler : controler issu de la classe MenuControler
+        validate_command : validation des entrees a laquelle on passe %P la valeur de l'entree après changement
+        corps : police pour le corps du menu
+        main-title : police pour le titre principal du menu
+        frame : zone contenant les widget permettant l'identification du joueur à l'ouverture du MenuView
+        frame_saves : zone contenant la liste déroulante et les widgets permettant de gérer les choix concernants les sauvegardes
+        frame_modes : zone contenant les widgets permettant de gérer les choix de mode de jeu
+        display_saves : liste déroulante des sauvegardes du joueur
+       
+        certains widgets sont passés en attributs pour permettre leur gestion par le controler
         
         
         
     Méthodes : 
-        create_widgets() : permet de créer et placer les widgets dans la fenetre
-        display_choice_saves(self, event) : fonction callback qui affiche à l'utilisateur le choix de supprimer ou charger la sauvegarde
-        display_list_saves(self, liste_sauvegardes) : Methode qui permet d'afficher les sauvegardes dans la fenetre
-        display_savename_window(self, event) :  fonction callback qui affiche une fenêtre permettant au joueur de choisir le nom de la sauvegarde
-        display_savename_error() : Affiche une boite de message d'erreur si le nom de partie existe déjà
+        create_menu_view() : Construit la première fenêtre dans laquelle l'utilisateur s'identifie
+        create_widgets() : Methode qui permet de creer et placer les widgets dans la fenetre de Menu principal.
+        display_choice_saves() : Méthode callback qui permet a l'utilisateur de supprimer ou charger la sauvegarde sélectionnée.
+        display_save_list() : Methode qui permet d'afficher les sauvegardes dans le menu sous forme de liste déroulante.
+        display_savename_window() : Méthode callback qui affiche les widgets permettant au joueur de choisir le nom de la sauvegarde/de la partie
+        create_new_game_button() : Méthode qui permet de recréer le bouton "nouvelle partie" après avoir cliqué sur "annuler"
+        display_savename_error() : Méthode qui affiche une boîte de message d'erreur si le nom de partie saisi existe déjà
+        display_entry_content_error() : Méthode qui affiche une boîte de message d'erreur si le nom de joueur ou de partie est vide/rempli d'espace
+        display_wrong_working_directory() : Méthode qui affiche une boîte de message d'erreur si l'utilisateur exécute le programme depuis le mauvais répertoire
+        
     """ 
     
     def __init__(self, controler) :
@@ -49,15 +54,19 @@ class MenuView(tk.Tk) :
         None.
 
         """
+        #héritage de tkinter
         super().__init__()
-
+        
+        #initialisation d'un controler et de la fenêtre (dimension, couleur)
         self.controler = controler
         self.geometry("2000x1000")
         self.configure(bg = 'white')
         
+        #initialisation d'attributs pour les choix des radiobuttons 
         self.gamemode = tk.StringVar()
         self.gamemode.initialize("Classique")
         
+        #initialisation d'un attribut qui stocke les sauvegardes pour chaque joueur
         self.current_save = ""
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
@@ -66,7 +75,7 @@ class MenuView(tk.Tk) :
         
     def create_menu_view(self):
         """
-        Construit la première fenêtre dans laquelle l'utilisateur entre son nom de joueur'
+        Construit la première fenêtre dans laquelle l'utilisateur s'identifie
 
         Returns
         -------
@@ -94,8 +103,7 @@ class MenuView(tk.Tk) :
         title = tk.Label(text = "Menu principal", font = self.main_title, bg = 'white')
         title.pack(side = tk.TOP, pady = 60)
         
-        
-        #frame avec étiquette joueur, nom joueur et bouton valider
+        #frame contenant étiquette joueur, nom joueur et bouton valider
         self.frame = tk.Frame(bg = 'white')
         self.frame.pack(expand = True) 
         
@@ -116,20 +124,21 @@ class MenuView(tk.Tk) :
         
     def create_widgets(self):
         """
-        Methode qui permet de creer et placer les widgets dans la fenetre.
+        Methode qui permet de creer et placer les widgets dans la fenetre de Menu principal.
 
         Returns
         -------
         None.
 
         """
+        #destruction de la frame initiale dans laquelle le joueur s'identifie
         self.frame.destroy()
         
-        # un frame à gauche de la fenêtre
+        #création d'un frame à gauche de la fenêtre
         self.frame_modes = tk.Frame(width = 300, height = 550, bg = 'white')
         self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER, expand = 1, padx = 10)
 
-        #un frame à droite de la fenêtre
+        #création d'un frame à droite de la fenêtre
         self.frame_saves = tk.Frame(width = 300, height = 550, bg = 'white')
         self.frame_saves.pack(side = tk.RIGHT, anchor = tk.CENTER, expand = 1)
         
@@ -158,7 +167,7 @@ class MenuView(tk.Tk) :
     
     def display_choice_saves(self, event):
         """
-        Fonction callback qui affiche a l'utilisateur le choix de supprimer ou charger la sauvegarde.
+        Méthode callback qui permet a l'utilisateur de supprimer ou charger la sauvegarde sélectionnée.
 
         Parameters
         ----------
@@ -197,7 +206,7 @@ class MenuView(tk.Tk) :
     
     def display_save_list(self, liste_sauvegardes):
         """
-        Methode qui permet d'afficher les sauvegardes dans le menu.
+        Methode qui permet d'afficher les sauvegardes dans le menu sous forme de liste déroulante.
 
         Parameters
         ----------
@@ -232,7 +241,7 @@ class MenuView(tk.Tk) :
     
     def display_savename_window(self, event):
         """
-        Fonction callback qui affiche les widgets permettant au joueur de choisir le nom de la sauvegarde/de la partie
+        Méthode callback qui affiche les widgets permettant au joueur de choisir le nom de la sauvegarde/de la partie
 
         Parameters
         ----------
@@ -241,8 +250,7 @@ class MenuView(tk.Tk) :
 
         Returns
         -------
-        new_save_name : TYPE. string
-            DESCRIPTION. Nom de la sauvegarde lorsque le joueur commence une nouvelle partie.
+        None
 
         """
         #destruction du bouton "nouvelle partie"
@@ -269,7 +277,7 @@ class MenuView(tk.Tk) :
     
     def create_new_game_button(self):
         """
-        méthode qui permet de recréer le bouton "nouvelle partie" après avoir cliqué sur "annuler"
+        Méthode qui permet de recréer le bouton "nouvelle partie" après avoir cliqué sur "annuler"
 
         Returns
         -------
@@ -283,7 +291,7 @@ class MenuView(tk.Tk) :
    
     def display_savename_error(self):
         """
-        Affiche une box de message d'erreur si le nom de partie existe déjà
+        Affiche une boîte de message d'erreur si le nom de partie saisi existe déjà
 
         Returns
         -------
@@ -294,7 +302,7 @@ class MenuView(tk.Tk) :
         
     def display_entry_content_error(self):
         """
-        Affiche une box de message d'erreur si le nom de joueur ou de partie est vide/rempli d'espace
+        Affiche une boîte de message d'erreur si le nom de joueur ou de partie est vide/rempli d'espace
 
         Returns
         -------
@@ -305,7 +313,7 @@ class MenuView(tk.Tk) :
         
     def display_wrong_working_directory(self):
         """
-        Affiche une box de message d'erreur si l'utilisateur exécute le programme depuis le mauvais répertoire
+        Affiche une boîte de message d'erreur si l'utilisateur exécute le programme depuis le mauvais répertoire
 
         Returns
         -------
