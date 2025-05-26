@@ -34,7 +34,7 @@ Direction de l'INSA,Chômage,Hackers
 Département,Travail,GE
 BS,Travail,TP
 BS,TP,Chimie
-Chimie,TP,MAT
+Chimie,TP,MT
 Chant de Miff,Alcool,Inté
 Inté,Étudiant,Biz
 Argent,Direction de l'INSA,Error 404
@@ -48,17 +48,19 @@ RI,Argent,Olivier
 Listés,Olivier,Pizza
 CDP,William,Error 404
 After,William,Chamas
-,,Asso
-,,24H
-,,SHN
+Etudiant,Argent,Asso
+Asso,After,24H
+Etudiant,Sport,SHN
 ,,Classique
 ,,SCAN
 ,,Eurinsa
-,,Asinsa
+Etudiant,Hackers,Asinsa
 ,,Amerinsa
 Asso,Asinsa,la SA
-,,Rotonde
-,,Bât D
+Direction de l'INSA,Etudiant,Rotonde
+B�timent,Dodo,Bât D
 Listés,Bâtiment,Bât C
 Asso,Rotonde,L’Art scène
-,,Ragda
+Rotonde,Sport,Ragda
+24H,Etudiant, Sport
+Post-partiels, Chimie, Dodo
