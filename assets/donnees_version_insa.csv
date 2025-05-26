@@ -51,11 +51,11 @@ After,William,Chamas
 Etudiant,Argent,Asso
 Asso,After,24H
 Etudiant,Sport,SHN
-,,Classique
-,,SCAN
-,,Eurinsa
+Etudiant,Etudiant,Classique
+Etudiant,Travail,SCAN
+Etudiant,Chômage,Eurinsa
 Etudiant,Hackers,Asinsa
-,,Amerinsa
+Etudiant,Pizza,Amerinsa
 Asso,Asinsa,la SA
 Direction de l'INSA,Etudiant,Rotonde
 Bâtiment,Dodo,BÃ¢t D
