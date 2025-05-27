@@ -89,7 +89,7 @@ class MenuView(tk.Tk) :
         #Définition des polices
         self.corps = font.Font(family = "Cascadia Code", size = 20)
         self.main_title = font.Font(family = 'Gabriola', size = 42, weight = 'bold')
-        self.tuto_title = font.Font(family = 'Gabriola', size = 30, weight = 'bold')
+        self.tuto_title = font.Font(family = 'Gbariola', size = 30, weight = 'bold')
         
         #bouton quitter en haut à gauche
         button_quit = tk.Button(text = "Quitter", fg = "white", font = self.corps, bg = "#ff7171")
