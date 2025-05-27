@@ -98,27 +98,27 @@ class MenuView(tk.Tk) :
         
         #titre Menu Principal
         self.title("Menu principal")
-        title = tk.Label(text = "Menu principal", font = self.main_title, bg = 'white')
+        title = tk.Label(text = "Menu principal", font = self.main_title, bg = self.bg)
         title.pack(side = tk.TOP, pady = 60)
         
         #tuto d'utilisation
         tuto_main = "Tuto d'utilisation"
-        tuto_main = tk.Label(text = tuto_main, font = self.tuto_title, bg = 'white' )
+        tuto_main = tk.Label(text = tuto_main, font = self.tuto_title, bg = self.bg)
         tuto_main.pack(side = tk.TOP, pady = 10)
         
         tuto_string = "Bienvenue ! Entre ton pseudo ci-dessous !\nPour jouer, \
 tu disposes de quatre éléments de base.\nPour en créer des nouveaux, \
 il faut les fusionner, en les plaçant les uns sur les autres !\n \
 Voyons si tu peux tous les découvrir !"
-        tuto = tk.Label(text = tuto_string, font = self.corps, bg = 'white')
+        tuto = tk.Label(text = tuto_string, font = self.corps, bg = self.bg)
         tuto.pack(side = tk.TOP, pady = 20)
         
         #frame contenant étiquette joueur, nom joueur et bouton valider
-        self.frame = tk.Frame(bg = 'white')
+        self.frame = tk.Frame(bg = self.bg)
         self.frame.pack(expand = True) 
         
         #étiquette joueur 
-        self.player_label = tk.Label(text = "Joueur : ", font = self.corps, bg = 'white')
+        self.player_label = tk.Label(text = "Joueur : ", font = self.corps, bg = self.bg)
         self.player_label.grid(in_ = self.frame, row = 0, column = 0, columnspan = 2)
         
         #zone de saisie joueur
@@ -129,7 +129,6 @@ Voyons si tu peux tous les découvrir !"
         self.valid_button = tk.Button(text = "Valider", font = self.corps, relief="ridge", bg = '#c6ff97')
         self.valid_button.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2, padx = 20)
         self.valid_button.bind("<Button-1>", self.controler.load_saves)
-        
         
         
     def create_widgets(self):
@@ -145,28 +144,28 @@ Voyons si tu peux tous les découvrir !"
         self.frame.destroy()
         
         #création d'un frame à gauche de la fenêtre
-        self.frame_modes = tk.Frame(width = 300, height = 550, bg = 'white')
+        self.frame_modes = tk.Frame(width = 300, height = 550, bg = self.bg)
         self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER, expand = 1, padx = 10)
 
         #création d'un frame à droite de la fenêtre
-        self.frame_saves = tk.Frame(width = 300, height = 550, bg = 'white')
+        self.frame_saves = tk.Frame(width = 300, height = 550, bg = self.bg)
         self.frame_saves.pack(side = tk.RIGHT, anchor = tk.CENTER, expand = 1)
         
         
           #etiquette sauvegardes
-        saves_label = tk.Label(text = "Sauvegardes", font = self.corps, bg = 'white')
+        saves_label = tk.Label(text = "Sauvegardes", font = self.corps, bg = self.bg)
         saves_label.grid(in_ = self.frame_saves, row = 0, column = 1, columnspan = 2)
         
          #etiquette modes de jeu
-        modes_label = tk.Label(text = "Modes de jeu", font = self.corps, bg = 'white')
+        modes_label = tk.Label(text = "Modes de jeu", font = self.corps, bg = self.bg)
         modes_label.grid(in_ = self.frame_modes, row = 0, column = 1, columnspan = 2)
         
         #radiobutton classique
-        radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique", font = self.corps, bg = 'white')
+        radio_classic = tk.Radiobutton(text = "Mode Classique", variable = self.gamemode, value = "Classique", font = self.corps, bg = self.bg)
         radio_classic.grid(in_ = self.frame_modes, row = 2, column = 1, sticky = tk.W)
         
         #radiobutton insa
-        radio_insa = tk.Radiobutton(text = "Mode INSA", variable = self.gamemode, value = "INSA", font = self.corps, bg = 'white')
+        radio_insa = tk.Radiobutton(text = "Mode INSA", variable = self.gamemode, value = "INSA", font = self.corps, bg = self.bg)
         radio_insa.grid(in_ = self.frame_modes, row = 4, column = 1, sticky = tk.W)
         
         #bouton nouvelle partie
@@ -200,7 +199,7 @@ Voyons si tu peux tous les découvrir !"
             self.existing_loading_widgets = True
 
             # Message 
-            self.message_saves = tk.Label(text="Que voulez-vous faire ?", font = self.corps, bg = 'white')
+            self.message_saves = tk.Label(text="Que voulez-vous faire ?", font = self.corps, bg = self.bg)
             self.message_saves.grid(in_ = self.frame_saves, row = 10, column = 1, columnspan = 2)
        
             # Bouton supprimer la sauvegarde
@@ -218,7 +217,6 @@ Voyons si tu peux tous les découvrir !"
             self.cancel_button_saves.grid(in_ = self.frame_saves, row = 14, column = 1, columnspan = 2)
             self.cancel_button_saves.bind('<Button-1>', self.controler.cancel_save_edition)
 
-    
     def display_save_list(self, liste_sauvegardes):
         """
         Methode qui permet d'afficher les sauvegardes dans le menu sous forme de liste déroulante.
@@ -267,7 +265,7 @@ Voyons si tu peux tous les découvrir !"
         self.new_game_button.destroy()
         
         #message 
-        self.message = tk.Label( text = "Choissisez le nom de la partie", font = self.corps, bg = 'white')
+        self.message = tk.Label( text = "Choissisez le nom de la partie", font = self.corps, bg = self.bg)
         self.message.grid(in_ = self.frame_modes, row = 8, column = 1, columnspan = 2)
         
         #zone de saisie
@@ -331,4 +329,4 @@ Voyons si tu peux tous les découvrir !"
 
         """
         tk.messagebox.showwarning("Erreur", "Pour jouer, veuillez exécuter le programme depuis la racine du projet")
-        
+
