@@ -1,29 +1,26 @@
 
 # Notre infinite-crafter revisité
 
-  
+
 
 Étudiants : Mégane DEBUREAUX, Hélène GARDETTE, Gabin OLLIER, Chloé POYET
 
-  
+
 
 ## Rappel du principe du jeu
 
-  
 
-Notre projet consiste en un crafteur infini. Il s'agit d'un jeu dans lequel le joueur dispose des quatre éléments de base (eau, terre, feu, air) qu'il peut fusionner pour en créer des nouveaux.
 
-Par exemple, s'il fusionne "eau" et "terre", il obtient "plante".
+Notre projet consiste en un crafteur infini. Il s'agit d'un jeu dans lequel le joueur dispose des quatre éléments de base (_Eau_, _Terre_, _Feu_, _Air_) qu'il peut fusionner pour en créer des nouveaux.
+
+Par exemple, s'il fusionne _Eau_ et _Terre_, il obtient _Plante_.
 
 Une fois qu'un objet a été créé, il peut être réutilisé à l'infini, jusqu'à ce que toutes les combinaisons aient été découvertes. Dans le cadre de notre projet, nous avons défini deux modes de jeu :
  - Un mode de jeu _classique_ comportant une centaine de combinaisons, correspondant à la définition donnée ci-dessus.
  - Un mode de jeu _INSA_, qui est une version revisitée du mode _classique_, basée sur les quatre éléments suivants : _Boulgour_, _Étudiant_, _Bâtiment_, _Turne_.
 
-  
 
-## Instructions d'utilisation
-
-  
+## Instructions d'utilisation 
 
 Pour lancer le jeu, il faut exécuter le fichier main.py depuis la racine du projet. Si le programme est exécuté depuis un autre répertoire, un message d'erreur s'affichera pour le signaler.
 Si le répertoire est le bon, une fenêtre "Menu Principal" s'ouvre, et le joueur peut entrer son pseudo. C'est sous ce pseudo que seront enregistrées ses parties. Il doit donc le conserver.
@@ -34,7 +31,7 @@ Dans la fenêtre suivante, le joueur peut soit commencer une nouvelle partie, so
 ### Commencer une nouvelle partie
 Le joueur choisit à gauche de la fenêtre son mode de jeu :
 
-- _classique_ : les éléments proposés sont les éléments ordinaires pour ce type de jeu (eau, terre, air, feu et leurs dérivés)
+- _Classique_ : les éléments proposés sont les éléments ordinaires pour ce type de jeu (eau, terre, air, feu et leurs dérivés)
 
 - _INSA_ : les éléments proposés sont inspirés de la vie étudiante à l'INSA
 
@@ -50,7 +47,6 @@ Les parties sauvegardées apparaissent dans la liste déroulante à droite de la
 
 Les parties sauvegardées apparaissent dans la liste déroulante à droite de la fenêtre. Le joueur clique sur la partie qu'il souhaite supprimer, puis sur _Supprimer_. La liste des parties sauvegardées est mise à jour automatiquement.
 
-  
 
 Si le joueur change d'avis, il peut cliquer sur le bouton _Annuler_.
 
@@ -62,19 +58,19 @@ Le bouton _Quitter_ en rouge en haut de la fenêtre permet de fermer la fenêtre
 
 Pour limiter les erreurs dans le menu, plusieurs sécurités ont été mises en place :
 - Limites de caractères : chacune des zones de saisie possède une limite de 20 caractères. En effet, leur contenu sert à créer des fichiers / dossiers, il ne faut donc pas laisser la possibilité d'entrer trop de caractères.
-- Gestion des caractères interdits : dans la plupart des systèmes d'exploitation, les caractères (<, >, :, ", /, \\, |, ?, *)sont interdits dans les noms de fichiers / dossiers. Il est donc impossible de les entrer dans les zones de saisie (fonction de vérification).
+- Gestion des caractères interdits : dans la plupart des systèmes d'exploitation, les caractères (< > : " / \\ | ? *) sont interdits dans les noms de fichiers / dossiers. Il est donc impossible de les entrer dans les zones de saisie (fonction de vérification).
 - Gestion des zones de saisies vides : si l'utilisateur valide une zone de saisie vide, un message d'erreur lui est envoyé et la validation est annulée pour lui permettre de modifier sa saisie.
 
 ### Jeu
 
 Lorsqu'une partie est créée ou chargée, la fenêtre de jeu s'ouvre. À droite de la fenêtre apparaissent les éléments à fusionner, avec leurs noms et illustrations correspondants. Lorsqu'un élément ne peut plus être fusionné (il n'appartient à aucun combinaison non découverte), il apparaît grisé. Il est donc **inutile** de chercher des combinaisons à partir de cet élément.
 
-Pour fusionner deux éléments,le joueur peut récupérer les éléments qu'il souhaite fusionner dans la liste déroulante à droite de la fenêtre en cliquant sur chaque photo et en les mettant au centre de la fenêtre grâce au drag and drop. Lorsque les deux éléments sont superposés, ils fusionnent et le résultat apparaît.
-Le résultat de la fusion est également disponible dans la liste des éléments à droite de la fenêtre.
+Pour fusionner deux éléments,le joueur peut récupérer les éléments qu'il souhaite fusionner dans la liste déroulante à droite de la fenêtre en cliquant sur l'élément voulu. Une image apparaît, qu'il peut déplacer à sa guise avec la souris.
+Lorsque deux éléments sont superposés, ils fusionnent si c'est possible et le résultat apparaît à la place.
+Il apparaît également dans la liste des éléments, à droite de la fenêtre.
 
 Le score s'affiche en bas de la fenêtre de jeu. Chaque combinaison permet d'ajouter 1 au score. Il y a 95 combinaisons à trouver pour le mode Classique, et 60 combinaisons pour le mode INSA.
 
-  
 
 ## Difficulté du projet
 
