@@ -1,7 +1,6 @@
 import tkinter as tk 
 from tkinter.messagebox import showerror, showwarning, showinfo
 from tkinter import font
-import pyglet
 import os
 
 
@@ -70,7 +69,11 @@ class MenuView(tk.Tk) :
         self.current_save = ""
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
+        #Enregistrement d'une fonction dont le paramètre %P correspond à la variable après modification (mise à jour d'un widget entry)
         self.validate_command = self.register(self.controler.entry_modification_is_valid),"%P" 
+        
+        #initialisation d'un attribut dont la valeur permet de savoir si un widget existe déjà
+        self.existing_loading_widgets = False
         
         
     def create_menu_view(self):
@@ -92,7 +95,7 @@ class MenuView(tk.Tk) :
         
         #bouton quitter en haut à gauche
         button_quit = tk.Button(text = "Quitter", fg = "white", font = self.corps, bg = "#ff7171")
-        button_quit.pack(side = tk.TOP, fill = tk.BOTH)
+        button_quit.pack(side = tk.TOP, anchor = tk.W)
         button_quit.bind("<Button-1>", self.controler.quit)
         
         #titre Menu Principal
@@ -176,29 +179,34 @@ class MenuView(tk.Tk) :
         None.
 
         """
-        # Mise a jour de current_save
+        #Récupère les indices des éléments sélectionnés
         index = self.display_saves.curselection()[0]
-        self.current_save = self.liste_sauvegardes[index]
-
-        # Message 
-        self.message_saves = tk.Label(text="Que voulez-vous faire ?", font = self.corps, bg = 'white')
-        self.message_saves.grid(in_ = self.frame_saves, row = 10, column = 1, columnspan = 2)
-       
-        # Bouton supprimer la sauvegarde
-        self.delete_button_saves = tk.Button(text="Supprimer", font = self.corps, bg = '#ff2926')
-        self.delete_button_saves.grid(in_ = self.frame_saves, row = 12, column = 0)
-        self.delete_button_saves.bind("<Button-1>", self.controler.delete_save)
-            #fonction callback doit recharger la page pour que la sauvegarde disparaisse de la listbox
-       
-        # Bouton charger
-        self.save_button = tk.Button(text="Charger", font = self.corps, bg = '#ade4ff')
-        self.save_button.grid(in_ = self.frame_saves, row = 12, column = 3)
-        self.save_button.bind("<Button-1>", self.controler.resume_save)
         
-        #bouton annuler 
-        self.cancel_button_saves = tk.Button(text = "Annuler", font = self.corps, bg = "#fff5bc")
-        self.cancel_button_saves.grid(in_ = self.frame_saves, row = 14, column = 1, columnspan = 2)
-        self.cancel_button_saves.bind('<Button-1>', self.controler.cancel_save_edition)
+        #Mise a jour de current_save
+        self.current_save = self.liste_sauvegardes[index]
+        
+        if not self.existing_loading_widgets :
+            
+            self.existing_loading_widgets = True
+
+            # Message 
+            self.message_saves = tk.Label(text="Que voulez-vous faire ?", font = self.corps, bg = 'white')
+            self.message_saves.grid(in_ = self.frame_saves, row = 10, column = 1, columnspan = 2)
+       
+            # Bouton supprimer la sauvegarde
+            self.delete_button_saves = tk.Button(text="Supprimer", font = self.corps, bg = '#ff2926')
+            self.delete_button_saves.grid(in_ = self.frame_saves, row = 12, column = 0)
+            self.delete_button_saves.bind("<Button-1>", self.controler.delete_save)
+       
+            # Bouton charger
+            self.save_button = tk.Button(text="Charger", font = self.corps, bg = '#ade4ff')
+            self.save_button.grid(in_ = self.frame_saves, row = 12, column = 3)
+            self.save_button.bind("<Button-1>", self.controler.resume_save)
+        
+            #bouton annuler 
+            self.cancel_button_saves = tk.Button(text = "Annuler", font = self.corps, bg = "#fff5bc")
+            self.cancel_button_saves.grid(in_ = self.frame_saves, row = 14, column = 1, columnspan = 2)
+            self.cancel_button_saves.bind('<Button-1>', self.controler.cancel_save_edition)
 
     
     def display_save_list(self, liste_sauvegardes):

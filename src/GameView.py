@@ -12,7 +12,6 @@ class GameView(tk.Tk):
         self.controler = controler
         self.geometry("1280x720")
         self.create_widgets()
-        self.mainloop()
         
     def create_widgets(self):
         self.right_frame = tk.Frame(self, width=200, bg="lightblue")
@@ -37,6 +36,12 @@ class GameView(tk.Tk):
         self.canvas.bind_all("<MouseWheel>", lambda event: self.canvas.yview_scroll(int(-1*(event.delta/120)), "units"))
         
         self.create_items_list()
+
+        # Left area
+
+        self.quit_button = tk.Button(self, text="Quitter", command=self.quit)
+        self.quit_button.place(x=0, y=0)
+        self.quit_button.bind("<Button-1>", self.controler.return_to_menu)
     
     def on_frame_configure(self, event):
         """Mise à jour de la région de défilement quand le contenu change"""
@@ -52,7 +57,8 @@ class GameView(tk.Tk):
 
         useless_items = self.controler.find_useless_items()
 
-        items = list(GameModel("saves/test/test_save.csv").discovered_items)
+        #items = list(GameModel("saves/test/test_save.csv").discovered_items)
+        items = list(self.controler.game_model.discovered_items)
 
         for item in items:
             useless = False
@@ -75,7 +81,7 @@ class GameView(tk.Tk):
         # Image
         try:
             if item.tk_image is None:
-                images_folder_path = "assets/photos_cartoon/"
+                images_folder_path = "assets/pictures/"
                 image = Image.open(images_folder_path + item.image_name)
                 image = image.resize((64, 64), Image.Resampling.LANCZOS) 
                 photo_img = ImageTk.PhotoImage(image)
@@ -89,12 +95,11 @@ class GameView(tk.Tk):
             placeholder_label.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)
             print(f"Image non trouvée pour {item.name}: {images_folder_path + item.image_name}")
 
-
         # Name
         name_label = tk.Label(item_entry_frame, text=item.name, font=("Arial", 14), bg="white")
         name_label.pack(side=tk.LEFT)
 
+    def quit(self):
+        self.destroy()
 
-if __name__ == "__main__":
-    from GameControler import GameControler
-    test = GameControler("saves/test/test_save.csv")
+        

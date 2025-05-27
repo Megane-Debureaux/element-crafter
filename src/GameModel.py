@@ -34,7 +34,7 @@ class GameModel:
 
 
     def load_gamemode_items(self):
-        if self.gamemode == "insa":
+        if self.gamemode == "INSA":
             path = self.path_to_csv_insa
         else:
             path = self.path_to_csv_classic

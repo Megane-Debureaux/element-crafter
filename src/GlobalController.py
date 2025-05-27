@@ -9,7 +9,7 @@ class GlobalController:
     def switch_to_game(self, pseudo, save_path):
         self.current_controller.quit("<Button-1>")
         self.current_controller = GameControler(self, pseudo, save_path)
-        #Deplacer le mainloop du GameControler ici
+        self.current_controller.game_view.mainloop()
 
     def switch_to_menu(self, pseudo):
         self.current_controller.quit()
