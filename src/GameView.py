@@ -1,6 +1,5 @@
 import tkinter as tk
 from tkinter import ttk
-from GameModel import GameModel
 from PIL import Image, ImageTk 
 from DragManager import DragManager
 
@@ -44,17 +43,34 @@ class GameView(tk.Tk):
         self.quit_button.place(x=0, y=0)
         self.quit_button.bind("<Button-1>", self.controler.return_to_menu)
 
+        # Bin icon
+        try:
+            # Use PIL to load JPG and convert to PhotoImage
+            bin_pil_image = Image.open("assets/pictures/Poubelle.jpg")
+            bin_pil_image = bin_pil_image.resize((64, 64), Image.Resampling.LANCZOS)  # Resize if needed
+            bin_image = ImageTk.PhotoImage(bin_pil_image)
+            self.bin_icon = tk.Label(self, image=bin_image)
+            self.bin_icon.image = bin_image  
+            self.bin_icon.place(x=0, rely=1.0, anchor="sw")
+        except Exception as e:
+            print(f"Could not load bin icon: {e}")
+            # Fallback to text
+            self.bin_icon = tk.Label(self, text="🗑️", font=("Arial", 32))
+            self.bin_icon.place(x=0, rely=1.0, anchor="sw")
+
+        self.bin_icon.bin = True  # Custom attribute to identify the bin
 
 
-    
     def on_frame_configure(self, event):
         """Mise à jour de la région de défilement quand le contenu change"""
         self.canvas.configure(scrollregion=self.canvas.bbox("all"))
     
+
     def on_canvas_configure(self, event):
         """Redimensionnement de la fenêtre du scroll_frame quand le canvas change"""
         self.canvas.itemconfig(self.scroll_window, width=event.width)
     
+
     def create_items_list(self):
         for widget in self.scroll_frame.winfo_children():
             widget.destroy()
@@ -72,17 +88,16 @@ class GameView(tk.Tk):
 
             self.add_item_to_items_list(item, useless)
 
+
     def add_item_to_items_list(self, item, useless) :
 
         # Frame
         item_entry_frame = tk.Frame(self.scroll_frame, bg="white")
         item_entry_frame.pack(pady=10, padx=30, anchor="w", fill=tk.X)
         if useless:
-            print(f"Item {item.name} est inutile")
             item_entry_frame.config(bg="lightgrey")
 
-        # Bind click event to create draggable image
-        item_entry_frame.bind("<Button-1>", lambda event: self.create_draggable_item(item, event))
+        
 
         # Image
         try:
@@ -97,13 +112,18 @@ class GameView(tk.Tk):
             image_widget.pack(side=tk.LEFT, padx=10)
 
         except:
-            placeholder_label = tk.Label(item_entry_frame, text="[ ]", relief="solid", borderwidth=1, width=3, height=1)
-            placeholder_label.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)
+            image_widget = tk.Label(item_entry_frame, text="[ ]", relief="solid", borderwidth=1, width=3, height=1)
+            image_widget.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)
             print(f"Image non trouvée pour {item.name}: {images_folder_path + item.image_name}")
 
         # Name
         name_label = tk.Label(item_entry_frame, text=item.name, font=("Arial", 14), bg="white")
         name_label.pack(side=tk.LEFT)
+
+        # Bind click event to create draggable image
+        item_entry_frame.bind("<Button-1>", lambda event: self.create_draggable_item(item, event))
+        name_label.bind("<Button-1>", lambda event: self.create_draggable_item(item, event))
+        image_widget.bind("<Button-1>", lambda event: self.create_draggable_item(item, event))
 
 
 

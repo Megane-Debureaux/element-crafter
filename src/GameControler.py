@@ -1,7 +1,5 @@
 from GameModel import GameModel
 from GameView import GameView
-from Item import Item
-from MenuControler import MenuControler
 
 class GameControler:
     
@@ -16,17 +14,9 @@ class GameControler:
     
     def change_score(self, gamemodel):
         """
-<<<<<<< HEAD
-        initialise et change le score au fur et à mesure
-
-        Parameters
-        ----------
-        gamemodel : classe
-=======
             Parameters
             ----------
             gamemodel : classe
->>>>>>> main
 
             Returns
             -------
@@ -45,10 +35,11 @@ class GameControler:
         return score, nb_all_items
         
         
-    def merge_items(self, item_1, item_2):
+    def merge_items(self, item_1, item_2, event):
         """
-        permet de mettre à jour la liste des éléments découverts dans le modèle, ainsi que l'interface correspondante dans la vue
-
+        Permet de mettre à jour la liste des éléments découverts dans le modèle, ainsi que l'interface correspondante dans la vue
+        C'est un callback appelé par les DragManager lorsqu'un item est déposé sur un autre.
+        
         Parameters
         ----------
         item_1 : premier item selectionné par le joueur
@@ -65,6 +56,8 @@ class GameControler:
             return
         self.game_model.unlock_item(new_item)
         self.game_view.create_items_list()
+        self.game_view.create_draggable_item(new_item, event)
+        
                        
     def find_useless_items(self):
         """

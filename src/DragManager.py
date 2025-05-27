@@ -42,15 +42,15 @@ class DragManager():
         
         # Check if target exists and has an item attribute, and it's not the dragged widget itself
         if target is not None and hasattr(target, 'item') and target.item is not None and target != self.widget:
-            print(f"Dropped on item: {target.item.name}")
             item1 = self.widget.item
             item2 = target.item
-            self.merge_callback(item1, item2)
+            self.merge_callback(item1, item2, event)
 
-            
-        
+            if item1.merge_dict.get(item2, None) is not None:
+                # Destroy the items after they marged
+                self.widget.destroy()
+                target.destroy()
 
-        try:
-            pass
-        except:
-            pass
+        if target is not None and hasattr(target, 'bin') and target.bin:
+            # If the target is a bin, destroy the widget
+            self.widget.destroy()

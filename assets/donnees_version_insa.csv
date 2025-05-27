@@ -1,71 +1,3 @@
-<<<<<<< HEAD
-Element 1,Element 2,Résulat
-,,Boulgour
-,,Étudiant
-,,Bâtiment
-,,Turne
-Étudiant,Turne,After
-After,Bâtiment,Esca
-Étudiant,Bâtiment,Département
-Esca,After,Alcool
-GCU,Étudiant,Ruine
-Alcool,Bâtiment,K-fet
-Étudiant,Alcool,William
-Bâtiment,Ruine,Humanités
-Bâtiment,Boulgour,RI
-RI,Alcool,Beurk Bourré
-Étudiant,Étudiant,Miff
-Humanités,Alcool,Urhinos
-Miff,Turne,Karaoké
-Département,Bâtiment,GCU
-Miff,Karaoké,Chant de Miff
-Département,Miff,FIMI
-FIMI,K-Fet,Chômage
-Département,Chomage,TC
-Boulgour,Turne,Moisissure
-Moisissure,Département,BS
-After,Turne,Sécu
-Sécu,Bâtiment,Incendie
-Incendie,Département,IF
-Étudiant,IF,Argent
-FIMI,Département,GM
-FIMI,Étudiant,Travail
-Bâtiment,Bâtiment,Direction de l'INSA
-Direction de l'INSA,Chômage,Hackers
-Département,Travail,GE
-BS,Travail,TP
-BS,TP,Chimie
-Chimie,TP,MT
-Chant de Miff,Alcool,Inté
-Inté,Étudiant,Biz
-Argent,Direction de l'INSA,Error 404
-Sécu,Alcool,Post-partiels
-Incendie,Biz,ET CA FAIT PIMPONNNN
-William,MDE,Listés
-Listés,Listés,Campagne
-Listés,Campagne,CDP
-Olivier,K-Fet,MDE
-RI,Argent,Olivier
-Listés,Olivier,Pizza
-CDP,William,Error 404
-After,William,Chamas
-Etudiant,Argent,Asso
-Asso,After,24H
-Etudiant,Sport,SHN
-Etudiant,Etudiant,Classique
-Etudiant,Travail,SCAN
-Etudiant,Chômage,Eurinsa
-Etudiant,Hackers,Asinsa
-Etudiant,Pizza,Amerinsa
-Asso,Asinsa,la SA
-Direction de l'INSA,Etudiant,Rotonde
-Bâtiment,Dodo,Bât D
-Listés,Bâtiment,Bât C
-Asso,Rotonde,L’Art scène
-Rotonde,Sport,Ragda
-24H,Etudiant, Sport
-Post-partiels, Chimie, Dodo
-=======
 Element 1;Element 2;Résulat
 ;;Boulgour
 ;;Étudiant
@@ -121,15 +53,14 @@ Asso;After;24H
 Etudiant;Sport;SHN
 Etudiant;Etudiant;Classique
 Etudiant;Travail;SCAN
-Etudiant;Ch�mage;Eurinsa
+Etudiant;Chômage;Eurinsa
 Etudiant;Hackers;Asinsa
 Etudiant;Pizza;Amerinsa
 Asso;Asinsa;la SA
 Direction de l'INSA;Etudiant;Rotonde
-B�timent;Dodo;Bât D
+Bâtiment;Dodo;Bât D
 Listés;Bâtiment;Bât C
 Asso;Rotonde;L'Art scène
 Rotonde;Sport;Ragda
 24H;Etudiant; Sport
 Post-partiels; Chimie; Dodo
->>>>>>> main
