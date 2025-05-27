@@ -89,7 +89,7 @@ class MenuView(tk.Tk) :
         #Définition des polices
         self.corps = font.Font(family = "Cascadia Code", size = 20)
         self.main_title = font.Font(family = 'Gabriola', size = 42, weight = 'bold')
-        self.tuto_title = font.Font(family = 'Gbariola', size = 30, weight = 'bold')
+        self.tuto_title = font.Font(family = 'Gabriola', size = 30, weight = 'bold')
         
         #bouton quitter en haut à gauche
         button_quit = tk.Button(text = "Quitter", fg = "white", font = self.corps, bg = "#ff7171")
@@ -108,12 +108,12 @@ class MenuView(tk.Tk) :
         #tuto d'utilisation
         tuto_main = "Tuto d'utilisation"
         tuto_main = tk.Label(text = tuto_main, font = self.tuto_title, bg = self.bg)
-        tuto_main.grid(in_ = self.frame, row = 0, column = 0, columnspan = 3, pady = 5)
+        tuto_main.grid(in_ = self.frame, row = 0, column = 0, columnspan = 3)
         
         tuto_string = "Bienvenue ! Entre ton pseudo ci-dessous !\nPour jouer, \
 tu disposes de quatre éléments de base.\nPour en créer des nouveaux, \
 il faut les fusionner, en les plaçant les uns sur les autres !\n \
-Voyons si tu peux tous les découvrir !"
+Voyons si tu peux tous les découvrir ! \n"
         tuto = tk.Label(text = tuto_string, font = self.corps, bg = self.bg)
         tuto.grid(in_ = self.frame, row = 1, column = 0,columnspan = 3, pady = 20)
         
