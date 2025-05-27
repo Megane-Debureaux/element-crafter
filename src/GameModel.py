@@ -93,6 +93,7 @@ class GameModel:
             L'item a debloquer.
         """
         self.discovered_items.add(item)
+        self.write_save()
 
 # Tests :
 if __name__ == "__main__":

@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 from GameModel import GameModel
 from PIL import Image, ImageTk 
+from DragManager import DragManager
 
 class GameView(tk.Tk):
     def __init__(self, controler):
@@ -37,11 +38,14 @@ class GameView(tk.Tk):
         
         self.create_items_list()
 
-        # Left area
+        # Quit button
 
         self.quit_button = tk.Button(self, text="Quitter", command=self.quit)
         self.quit_button.place(x=0, y=0)
         self.quit_button.bind("<Button-1>", self.controler.return_to_menu)
+
+
+
     
     def on_frame_configure(self, event):
         """Mise à jour de la région de défilement quand le contenu change"""
@@ -57,7 +61,6 @@ class GameView(tk.Tk):
 
         useless_items = self.controler.find_useless_items()
 
-        #items = list(GameModel("saves/test/test_save.csv").discovered_items)
         items = list(self.controler.game_model.discovered_items)
 
         for item in items:
@@ -77,6 +80,9 @@ class GameView(tk.Tk):
         if useless:
             print(f"Item {item.name} est inutile")
             item_entry_frame.config(bg="lightgrey")
+
+        # Bind click event to create draggable image
+        item_entry_frame.bind("<Button-1>", lambda event: self.create_draggable_item(item, event))
 
         # Image
         try:
@@ -99,7 +105,44 @@ class GameView(tk.Tk):
         name_label = tk.Label(item_entry_frame, text=item.name, font=("Arial", 14), bg="white")
         name_label.pack(side=tk.LEFT)
 
+
+
+    def create_draggable_item(self, item, event):
+        """Create a draggable image widget when clicking on an item frame"""
+        try:
+            if item.tk_image is None:
+                images_folder_path = "assets/pictures/"
+                image = Image.open(images_folder_path + item.image_name)
+                image = image.resize((64, 64), Image.Resampling.LANCZOS) 
+                photo_img = ImageTk.PhotoImage(image)
+                item.tk_image = photo_img
+            
+            draggable_image = tk.Label(self, image=item.tk_image, bg="white", relief="raised", borderwidth=2)
+            
+            x = event.widget.winfo_rootx() - self.winfo_rootx() + event.x
+            y = event.widget.winfo_rooty() - self.winfo_rooty() + event.y
+            
+            draggable_image.place(x=x, y=y)
+            
+            drag_manager = DragManager(draggable_image, item, self.controler.merge_items)
+            
+            draggable_image.item = item
+            
+        except Exception as e:
+            print(f"Error creating draggable item for {item.name}: {e}")
+            # Create a text-based draggable widget as fallback
+            draggable_text = tk.Label(self, text=item.name, bg="lightgray", relief="raised", borderwidth=2)
+            
+            x = event.widget.winfo_rootx() - self.winfo_rootx() + event.x
+            y = event.widget.winfo_rooty() - self.winfo_rooty() + event.y
+            
+            draggable_text.place(x=x, y=y)
+            drag_manager = DragManager(draggable_text, item, self.controler.merge_items)
+            draggable_text.item = item
+
+        
+
     def quit(self):
         self.destroy()
 
-        
+
