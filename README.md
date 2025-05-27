@@ -69,7 +69,8 @@ Pour limiter les erreurs dans le menu, plusieurs sécurités ont été mises en 
 
 Lorsqu'une partie est créée ou chargée, la fenêtre de jeu s'ouvre. À droite de la fenêtre apparaissent les éléments à fusionner, avec leurs noms et illustrations correspondants. Lorsqu'un élément ne peut plus être fusionné (il n'appartient à aucun combinaison non découverte), il apparaît grisé. Il est donc **inutile** de chercher des combinaisons à partir de cet élément.
 
-Pour fusionner deux éléments, le joueur clique sur le premier élément qu'il souhaite fusionner, puis sur le second. Ils apparaissent côte à côte au milieu de la fenêtre. Lorsque le joueur clique sur le bouton _Fusionner_, l'élément résultant apparaît en dessous. Il est également disponible dans la liste des éléments à droite de la fenêtre.
+Pour fusionner deux éléments,le joueur peut récupérer les éléments qu'il souhaite fusionner dans la liste déroulante à droite de la fenêtre en cliquant sur chaque photo et en les mettant au centre de la fenêtre grâce au drag and drop. Lorsque les deux éléments sont superposés, ils fusionnent et le résultat apparaît.
+Le résultat de la fusion est également disponible dans la liste des éléments à droite de la fenêtre.
 
 Le score s'affiche en bas de la fenêtre de jeu. Chaque combinaison permet d'ajouter 1 au score. Il y a 95 combinaisons à trouver pour le mode Classique, et 60 combinaisons pour le mode INSA.
 
