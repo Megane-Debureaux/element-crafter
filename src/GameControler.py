@@ -16,9 +16,17 @@ class GameControler:
     
     def change_score(self, gamemodel):
         """
+<<<<<<< HEAD
+        initialise et change le score au fur et à mesure
+
+        Parameters
+        ----------
+        gamemodel : classe
+=======
             Parameters
             ----------
             gamemodel : classe
+>>>>>>> main
 
             Returns
             -------
