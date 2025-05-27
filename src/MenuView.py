@@ -99,35 +99,35 @@ class MenuView(tk.Tk) :
         #titre Menu Principal
         self.title("Menu principal")
         title = tk.Label(text = "Menu principal", font = self.main_title, bg = self.bg)
-        title.pack(side = tk.TOP, pady = 60)
+        title.pack(side = tk.TOP)
+        
+        #frame contenant étiquette joueur, nom joueur et bouton valider
+        self.frame = tk.Frame(bg = self.bg)
+        self.frame.pack(expand = True) 
         
         #tuto d'utilisation
         tuto_main = "Tuto d'utilisation"
         tuto_main = tk.Label(text = tuto_main, font = self.tuto_title, bg = self.bg)
-        tuto_main.pack(side = tk.TOP, pady = 10)
+        tuto_main.grid(in_ = self.frame, row = 0, column = 0, columnspan = 3, pady = 5)
         
         tuto_string = "Bienvenue ! Entre ton pseudo ci-dessous !\nPour jouer, \
 tu disposes de quatre éléments de base.\nPour en créer des nouveaux, \
 il faut les fusionner, en les plaçant les uns sur les autres !\n \
 Voyons si tu peux tous les découvrir !"
         tuto = tk.Label(text = tuto_string, font = self.corps, bg = self.bg)
-        tuto.pack(side = tk.TOP, pady = 20)
-        
-        #frame contenant étiquette joueur, nom joueur et bouton valider
-        self.frame = tk.Frame(bg = self.bg)
-        self.frame.pack(expand = True) 
+        tuto.grid(in_ = self.frame, row = 1, column = 0,columnspan = 3, pady = 20)
         
         #étiquette joueur 
         self.player_label = tk.Label(text = "Joueur : ", font = self.corps, bg = self.bg)
-        self.player_label.grid(in_ = self.frame, row = 0, column = 0, columnspan = 2)
+        self.player_label.grid(in_ = self.frame, row = 2, column = 0)
         
         #zone de saisie joueur
         self.player_entry = tk.Entry(validate = "key", validatecommand = self.validate_command, font = self.corps, borderwidth = 2)
-        self.player_entry.grid(in_ = self.frame, row = 0, column = 2, rowspan = 2)
+        self.player_entry.grid(in_ = self.frame, row = 2, column = 1)
         
         #bouton valider
         self.valid_button = tk.Button(text = "Valider", font = self.corps, relief="ridge", bg = '#c6ff97')
-        self.valid_button.grid(in_ = self.frame, row = 0, column = 3, columnspan = 2, padx = 20)
+        self.valid_button.grid(in_ = self.frame, row = 2, column = 2, padx = 20)
         self.valid_button.bind("<Button-1>", self.controler.load_saves)
         
         
