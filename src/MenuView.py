@@ -59,7 +59,8 @@ class MenuView(tk.Tk) :
         #initialisation d'un controler et de la fenêtre (dimension, couleur)
         self.controler = controler
         self.geometry("2000x1000")
-        self.configure(bg = 'white')
+        self.bg = '#d1fffc'
+        self.configure(bg = self.bg)
         
         #initialisation d'attributs pour les choix des radiobuttons 
         self.gamemode = tk.StringVar()
@@ -87,11 +88,8 @@ class MenuView(tk.Tk) :
         """
         #Définition des polices
         self.corps = font.Font(family = "Cascadia Code", size = 20)
-        self.main_title = font.Font(family = "Boogaloo", size = 42)
-        
-        #à choisir
         self.main_title = font.Font(family = 'Gabriola', size = 42, weight = 'bold')
-        #self.main_title = font.Font(family = 'Impact', size = 42, weight = 'bold')
+        self.tuto_title = font.Font(family = 'Gabriola', size = 30, weight = 'bold')
         
         #bouton quitter en haut à gauche
         button_quit = tk.Button(text = "Quitter", fg = "white", font = self.corps, bg = "#ff7171")
@@ -102,6 +100,18 @@ class MenuView(tk.Tk) :
         self.title("Menu principal")
         title = tk.Label(text = "Menu principal", font = self.main_title, bg = 'white')
         title.pack(side = tk.TOP, pady = 60)
+        
+        #tuto d'utilisation
+        tuto_main = "Tuto d'utilisation"
+        tuto_main = tk.Label(text = tuto_main, font = self.tuto_title, bg = 'white' )
+        tuto_main.pack(side = tk.TOP, pady = 10)
+        
+        tuto_string = "Bienvenue ! Entre ton pseudo ci-dessous !\nPour jouer, \
+tu disposes de quatre éléments de base.\nPour en créer des nouveaux, \
+il faut les fusionner, en les plaçant les uns sur les autres !\n \
+Voyons si tu peux tous les découvrir !"
+        tuto = tk.Label(text = tuto_string, font = self.corps, bg = 'white')
+        tuto.pack(side = tk.TOP, pady = 20)
         
         #frame contenant étiquette joueur, nom joueur et bouton valider
         self.frame = tk.Frame(bg = 'white')
