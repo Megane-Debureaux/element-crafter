@@ -5,26 +5,25 @@ from MenuControler import MenuControler
 
 class GameControler:
     
-    def __init__(self, save_path):
+    def __init__(self, global_controler, pseudo, save_path):
         
         self.game_model = GameModel(save_path)
         self.game_view = GameView(self)
-        self.item = Item()
-        self.menu_controler = MenuControler()
         self.score = len(self.game_model.discovered_items)
+        self.pseudo = pseudo
+        self.global_controler = global_controler
+
     
     def change_score(self, gamemodel):
         """
-        
+            Parameters
+            ----------
+            gamemodel : classe
 
-        Parameters
-        ----------
-        gamemodel : classe
-
-        Returns
-        -------
-        score : indique le nombre d'items découverts 
-        nb_all_items :indique le nombre d'items en tout
+            Returns
+            -------
+            score : indique le nombre d'items découverts 
+            nb_all_items :indique le nombre d'items en tout
         """
         
         score = self.score
@@ -124,12 +123,19 @@ class GameControler:
         None.
         """
         
-    def return_to_menu(self):
+    def return_to_menu(self, event=None):
         """
         permet de retourner au menu (sauvegarde automatiquement la partie)
         """
         self.game_model.write_save()
-        self.menu_controler.menu_view.mainloop
+        self.global_controler.switch_to_menu(self.pseudo)
+        
+    def quit(self, event=None):
+        """
+        permet de quitter le jeu (sauvegarde automatiquement la partie)
+        """
+        self.game_model.write_save()
+        self.game_view.quit()
         
 if __name__ == "__main__":
     
