@@ -45,28 +45,7 @@ class GameControler:
         return score, nb_all_items
         
         
-        
-        
-    def get_merged_item(self, item_1, item_2):
-        """
-        Permet de retourner le résultat de la fusion de deux items, ou renvoie qu'il n'y en a pas
-        
-        Parameters
-        ----------
-        item_1 : premier item selectionné par le joueur
-        item_2 : deuxième item selectionné par le joueur
-        
-        Returns
-        -------
-        item qui est le resultat de la fusion des deux autres
-            
-
-        """
-        
-        return item_1.merge_dict.get(item_2, None)  
-        
-        
-    def update_items_list(self, item_1, item_2):
+    def merge_items(self, item_1, item_2):
         """
         permet de mettre à jour la liste des éléments découverts dans le modèle, ainsi que l'interface correspondante dans la vue
 
@@ -81,14 +60,11 @@ class GameControler:
         None.
 
         """
-        
-        result = self.get_merged_items(item_1, item_2)
-        
-        if  result != None:
-            self.game_model.unlock_item(result)
-            
-            self.game_view.add_item_to_items_list(result)
-                
+        new_item = item_1.merge_dict.get(item_2, None)
+        if new_item is None:
+            return
+        self.game_model.unlock_item(new_item)
+        self.game_view.create_items_list()
                        
     def find_useless_items(self):
         """
