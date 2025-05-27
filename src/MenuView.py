@@ -69,6 +69,7 @@ class MenuView(tk.Tk) :
         self.current_save = ""
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
+        #Enregistrement d'une fonction dont le paramètre %P correspond à la variable après modification (mise à jour d'un widget entry)
         self.validate_command = self.register(self.controler.entry_modification_is_valid),"%P" 
         
         
