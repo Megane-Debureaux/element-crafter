@@ -95,7 +95,7 @@ class MenuView(tk.Tk) :
         
         #bouton quitter en haut à gauche
         button_quit = tk.Button(text = "Quitter", fg = "white", font = self.corps, bg = "#ff7171")
-        button_quit.pack(side = tk.TOP, fill = tk.BOTH)
+        button_quit.pack(side = tk.TOP, anchor = tk.W)
         button_quit.bind("<Button-1>", self.controler.quit)
         
         #titre Menu Principal
