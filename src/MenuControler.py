@@ -96,7 +96,6 @@ class MenuControler:
         """
         Reprend une partie a partir d'une sauvegarde selectionnee.
         """
-        print("J'essaie de charger la partie")
         file_name = self.menu_view.current_save
         path = os.path.join(self.user_dir_path, file_name)
         self.global_controler.switch_to_game(self.user, path)
@@ -144,6 +143,7 @@ class MenuControler:
         self.menu_view.delete_button_saves.destroy()
         self.menu_view.cancel_button_saves.destroy()
         self.menu_view.save_button.destroy()
+        self.menu_view.existing_loading_widgets = False
 
     def entry_modification_is_valid(self, content):
         """
