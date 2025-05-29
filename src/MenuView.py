@@ -59,7 +59,7 @@ class MenuView(tk.Tk) :
         #initialisation d'un controler et de la fenêtre (dimension, couleur)
         self.controler = controler
         self.geometry("2000x1000")
-        self.bg = '#d1fffc'
+        self.bg = '#d6fcff'
         self.configure(bg = self.bg)
         
         #initialisation d'attributs pour les choix des radiobuttons 
@@ -98,12 +98,12 @@ class MenuView(tk.Tk) :
         
         #titre Menu Principal
         self.title("Menu principal")
-        title = tk.Label(text = "Menu principal", font = self.main_title, bg = self.bg)
+        title = tk.Label(text = "Menu principal", font = self.main_title, bg = self.bg,  pady = 40)
         title.pack(side = tk.TOP)
         
         #frame contenant étiquette joueur, nom joueur et bouton valider
         self.frame = tk.Frame(bg = self.bg)
-        self.frame.pack(expand = True) 
+        self.frame.pack() 
         
         #tuto d'utilisation
         tuto_main = "Tuto d'utilisation"
@@ -119,15 +119,16 @@ Voyons si tu peux tous les découvrir ! \n"
         
         #étiquette joueur 
         self.player_label = tk.Label(text = "Joueur : ", font = self.corps, bg = self.bg)
-        self.player_label.grid(in_ = self.frame, row = 2, column = 0)
+        self.player_label.grid(in_ = self.frame, row = 2, column = 0, sticky = tk.E)
         
         #zone de saisie joueur
         self.player_entry = tk.Entry(validate = "key", validatecommand = self.validate_command, font = self.corps, borderwidth = 2)
         self.player_entry.grid(in_ = self.frame, row = 2, column = 1)
         
         #bouton valider
-        self.valid_button = tk.Button(text = "Valider", font = self.corps, relief="ridge", bg = '#c6ff97')
-        self.valid_button.grid(in_ = self.frame, row = 2, column = 2, padx = 20)
+        self.valid_button = tk.Button(text = "Valider", font = self.corps, relief="ridge", bg = '#c6ff97', activebackground='#c6ff97')
+        #le paramètres activebackground permet de garder le bouton vert, même après les appels de méthodes de messagebox
+        self.valid_button.grid(in_ = self.frame, row = 2, column = 2, sticky = tk.W)
         self.valid_button.bind("<Button-1>", self.controler.load_saves)
         
         
@@ -269,11 +270,11 @@ Voyons si tu peux tous les découvrir ! \n"
         self.message.grid(in_ = self.frame_modes, row = 8, column = 1, columnspan = 2)
         
         #zone de saisie
-        self.zone = tk.Entry(self.frame_modes, validate = "key", validatecommand = self.validate_command, borderwidth = 2)
+        self.zone = tk.Entry(self.frame_modes, validate = "key", validatecommand = self.validate_command, borderwidth = 2, font = self.corps)
         self.zone.grid(in_ = self.frame_modes, row = 10, column = 1, columnspan = 2)
         
         #bouton_valider
-        self.validation_button = tk.Button(self.frame_modes, text = 'Valider', font = self.corps, bg = '#c6ff97')
+        self.validation_button = tk.Button(self.frame_modes, text = 'Valider', font = self.corps, bg = '#c6ff97', activebackground='#c6ff97')
         self.validation_button.grid(in_ = self.frame_modes, row = 12, column = 4)
         self.validation_button.bind("<Button-1>", self.controler.create_new_save)
         
@@ -319,6 +320,7 @@ Voyons si tu peux tous les découvrir ! \n"
         """
         tk.messagebox.showwarning("Erreur", "Veuillez entrer un nom valide (comportant au moins une lettre)")
         
+        
     def display_wrong_working_directory(self):
         """
         Affiche une boîte de message d'erreur si l'utilisateur exécute le programme depuis le mauvais répertoire
@@ -329,4 +331,4 @@ Voyons si tu peux tous les découvrir ! \n"
 
         """
         tk.messagebox.showwarning("Erreur", "Pour jouer, veuillez exécuter le programme depuis la racine du projet")
-
+        
