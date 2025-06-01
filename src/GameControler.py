@@ -1,5 +1,6 @@
 from GameModel import GameModel
 from GameView import GameView
+from random import random
 
 class GameControler:
     
@@ -90,15 +91,27 @@ class GameControler:
 
         return list(useless_items)
         
-    def get_hint():
+    def get_hint(self):
         """
-        parcourt le dictionnaire et trouve le/les élément(s) que l’on peut créer en deux coups à partir de ceux déjà découverts, 
+        parcourt le dictionnaire et trouve le/les élément(s) que l’on peut créer en un coups à partir de ceux déjà découverts, 
         pour aider le joueur
 
         Returns
         -------
         None.
         """
+        discovered_items = self.game_model.discovered_items
+        result = []
+        for item_1 in discovered_items:
+            can_merge_with_item_1 = item_1.merge_dict.keys()
+
+            for item in can_merge_with_item_1:
+                if item in discovered_items: 
+                    result.append(item_1.merge_dict[item].get)
+                    
+        hint = random.choice(result)
+                
+        return hint
         
     def return_to_menu(self, event=None):
         """
