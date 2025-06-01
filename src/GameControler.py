@@ -1,6 +1,6 @@
 from GameModel import GameModel
 from GameView import GameView
-from random import random
+import random
 
 class GameControler:
     
@@ -56,8 +56,8 @@ class GameControler:
         if new_item is None:
             return
         self.game_model.unlock_item(new_item)
-        self.game_view.create_items_list()
-        self.game_view.create_draggable_item(new_item, event)
+        self.game_view.refresh_ui()
+        self.game_view.create_draggable_widget(new_item, event)
         
                        
     def find_useless_items(self):
@@ -98,27 +98,51 @@ class GameControler:
 
         Returns
         -------
-        None.
+        Item or None.
         """
         discovered_items = self.game_model.discovered_items
-        result = []
+        if not discovered_items:
+            return None
+
+        results = []
+
         for item_1 in discovered_items:
             can_merge_with_item_1 = item_1.merge_dict.keys()
 
-            for item in can_merge_with_item_1:
-                if item in discovered_items: 
-                    result.append(item_1.merge_dict[item].get)
-                    
-        hint = random.choice(result)
-                
-        return hint
+            for item_2 in can_merge_with_item_1: 
+                if item_2 in discovered_items: 
+                    result = item_1.merge_dict[item_2]
+                    if (result not in discovered_items) and (result not in results):
+                        results.append(result) 
         
+        if not results:
+            return None
+                    
+        return random.choice(results)
+
+    
+    def display_hint(self):
+        hint_item = self.get_hint()
+        if hint_item:
+            self.game_view.display_hint_popup(f"Essayez de faire ceci : '{hint_item.name}'.")
+        else:
+            self.game_view.display_hint_popup("Pas d'indice pour le moment...") # Note : ça ne devrait jamais arriver sauf si le joueur a tout débloqué
+
+
+    def clear_all_draggable_items(self, event=None):
+        """Clear all draggable items from the canvas"""
+        for widget in self.game_view.winfo_children():
+            if hasattr(widget, 'is_draggable') and widget.is_draggable:
+                widget.destroy()
+
+
     def return_to_menu(self, event=None):
         """
         permet de retourner au menu (sauvegarde automatiquement la partie)
         """
         self.game_model.write_save()
         self.global_controler.switch_to_menu(self.pseudo)
+        
         
     def quit(self, event=None):
         """
@@ -130,4 +154,3 @@ class GameControler:
 if __name__ == "__main__":
     
     GameControler("..\\saves\\ln test\\test.csv")
-    

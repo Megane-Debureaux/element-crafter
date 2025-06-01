@@ -1,6 +1,6 @@
 # Class inspirée de https://infoforall.fr/python/python-act280.html 
 
-class DragManager():
+class DraggableWidget():
     def __init__(self, widget, item, merge_callback):
         self.widget = widget
         self.start_x = 0
@@ -15,6 +15,9 @@ class DragManager():
         widget.configure(cursor="hand1")
         for child in widget.winfo_children():
             self.bind_events_to_widget_and_children(child)
+
+        widget.is_draggable = True
+        widget.item = item 
         
     def on_start(self, event):
         self.start_x = event.x
