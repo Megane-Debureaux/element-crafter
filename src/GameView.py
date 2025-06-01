@@ -5,6 +5,12 @@ from DraggableWidget import DraggableWidget
 
 class GameView(tk.Tk):
     def __init__(self, controler):
+        """
+        Initialise la vue du jeu.
+
+        Args:
+            controler (GameControler): Le contrôleur du jeu.
+        """
         super().__init__()
         self.title("Infinite Crafter")
         title = tk.Label(text="Infinite Crafter")
@@ -14,6 +20,7 @@ class GameView(tk.Tk):
         self.create_widgets()
         
     def create_widgets(self):
+        """Crée et configure les widgets de l'interface graphique du jeu."""
         self.right_frame = tk.Frame(self, width=200, bg="lightblue")
         self.right_frame.pack(side=tk.RIGHT, fill=tk.Y, expand=False)
         self.right_frame.pack_propagate(False)  # Prevent frame from shrinking to fit content
@@ -34,8 +41,6 @@ class GameView(tk.Tk):
         self.canvas.bind("<Configure>", self.on_canvas_configure)
 
         self.canvas.bind_all("<MouseWheel>", lambda event: self.canvas.yview_scroll(int(-1*(event.delta/120)), "units"))
-        
-        self.refresh_ui()
 
         # Quit button
 
@@ -46,6 +51,11 @@ class GameView(tk.Tk):
         # Hint button
         self.hint_button = tk.Button(self, text="💡 Obtenir un indice", command=self.controler.display_hint)
         self.hint_button.place(x=self.quit_button.winfo_reqwidth() + 10, y=0)
+
+        # Score Label
+        self.score_label = tk.Label(self, text="Score: 0/0", font=("Arial", 12))
+        self.score_label.place(x=self.quit_button.winfo_reqwidth() + self.hint_button.winfo_reqwidth() + 20, y=0)
+
 
         # Bin icon
         try:
@@ -63,24 +73,35 @@ class GameView(tk.Tk):
             self.bin_icon.place(x=0, rely=1.0, anchor="sw")
 
         self.bin_icon.bin = True  # Custom attribute to identify the bin
-
         self.bin_icon.bind("<Button-1>", self.controler.clear_all_draggable_items)
+
+        # Update the whole UI
+
+        self.refresh_ui()
+
 
 
     def on_frame_configure(self, event):
-        """Mise à jour de la région de défilement quand le contenu change"""
+        """Met à jour la région de défilement lorsque le contenu du cadre change"""
         self.canvas.configure(scrollregion=self.canvas.bbox("all"))
     
 
     def on_canvas_configure(self, event):
-        """Redimensionnement de la fenêtre du scroll_frame quand le canvas change"""
+        """Redimensionne la fenêtre du scroll_frame lorsque la taille du canevas change"""
         self.canvas.itemconfig(self.scroll_window, width=event.width)
     
 
     def refresh_ui(self):
+        """Rafraîchit l'interface utilisateur, met à jour le score et la liste des items découverts."""
+        # Update score label
+        score, total = self.controler.get_score()
+        self.score_label.config(text=f"Score : {score}/{total}")
+
+        # Clear previous items
         for widget in self.scroll_frame.winfo_children():
             widget.destroy()
 
+        # Re-populate items
         useless_items = self.controler.find_useless_items()
         items = list(self.controler.game_model.discovered_items)
 
@@ -94,34 +115,52 @@ class GameView(tk.Tk):
             self.create_item_frame(item, useless)
 
     def create_item_frame(self, item, useless):
+        """
+        Crée un cadre pour un item dans la liste des items découverts.
+
+        Args:
+            item (Item): L'item à afficher.
+            useless (bool): True si l'item est inutile, False sinon.
+        """
         # Frame
-            item_entry_frame = tk.Frame(self.scroll_frame, bg="white")
-            item_entry_frame.pack(pady=10, padx=30, anchor="w", fill=tk.X)
-            if useless:
-                item_entry_frame.config(bg="lightgrey")
+        item_entry_frame = tk.Frame(self.scroll_frame, bg="white")
+        item_entry_frame.pack(pady=10, padx=30, anchor="w", fill=tk.X)
 
-            # Image
-            try:
-                if item.tk_image is None:
-                    images_folder_path = "assets/pictures/"
-                    image = Image.open(images_folder_path + item.image_name)
-                    image = image.resize((64, 64), Image.Resampling.LANCZOS) 
-                    photo_img = ImageTk.PhotoImage(image)
-                    item.tk_image = photo_img
+        # Image
+        try:
+            if item.tk_image is None:
+                images_folder_path = "assets/pictures/"
+                image = Image.open(images_folder_path + item.image_name)
+                image = image.resize((64, 64), Image.Resampling.LANCZOS) 
+                photo_img = ImageTk.PhotoImage(image)
+                item.tk_image = photo_img
 
-                image_widget = tk.Label(item_entry_frame, image=item.tk_image)
-                image_widget.pack(side=tk.LEFT, padx=10)
+            image_widget = tk.Label(item_entry_frame, image=item.tk_image)
+            image_widget.pack(side=tk.LEFT, padx=10)
 
-            except:
-                image_widget = tk.Label(item_entry_frame, text="[ ]", relief="solid", borderwidth=1, width=3, height=1)
-                image_widget.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)
-                print(f"Image non trouvée pour {item.name}: {images_folder_path + item.image_name}")
+        except:
+            image_widget = tk.Label(item_entry_frame, text="[ ]", relief="solid", borderwidth=1, width=3, height=1)
+            image_widget.pack(side=tk.LEFT, padx=(10, 10), ipadx=22, ipady=22)
+            print(f"Image non trouvée pour {item.name}: {images_folder_path + item.image_name}")
 
-            # Name
-            name_label = tk.Label(item_entry_frame, text=item.name, font=("Arial", 14), bg="white")
-            name_label.pack(side=tk.LEFT)
+        # Name
+        name_label = tk.Label(item_entry_frame, text=item.name, font=("Arial", 14), bg="white")
+        name_label.pack(side=tk.LEFT)
 
+        if useless:
+            item_entry_frame.config(bg="lightgrey", cursor="arrow")
+            name_label.config(bg="lightgrey", cursor="arrow")
+            image_widget.config(cursor="arrow") 
+
+            item_entry_frame.config(cursor="X_cursor")
+            name_label.config(cursor="X_cursor")
+            image_widget.config(cursor="X_cursor") 
+        else:
             # Bind click event to create draggable image
+            item_entry_frame.config(cursor="hand2")
+            name_label.config(cursor="hand2")
+            image_widget.config(cursor="hand2") 
+            
             item_entry_frame.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event))
             name_label.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event))
             image_widget.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event))
@@ -129,7 +168,13 @@ class GameView(tk.Tk):
 
 
     def create_draggable_widget(self, item, event):
-        """Create a draggable image widget when clicking on an item frame"""
+        """
+        Crée un widget déplaçable pour un item.
+
+        Args:
+            item (Item): L'item pour lequel créer le widget.
+            event (Event): L'événement de clic qui a déclenché la création.
+        """
         try:
             if item.tk_image is None:
                 images_folder_path = "assets/pictures/"
@@ -157,11 +202,18 @@ class GameView(tk.Tk):
             label.place(x=x, y=y)
             draggable_widget = DraggableWidget(label, item, self.controler.merge_items)
 
-    
+
     def display_hint_popup(self, message):
+        """
+        Affiche une fenêtre popup avec un message d'indice.
+
+        Args:
+            message (str): Le message à afficher.
+        """
         messagebox.showinfo("Indice", message)
 
     def quit(self):
+        """Ferme la fenêtre du jeu."""
         self.destroy()
 
 

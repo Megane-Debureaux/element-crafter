@@ -12,7 +12,7 @@ class DraggableWidget():
         widget.bind("<ButtonPress-1>", self.on_start)
         widget.bind("<B1-Motion>", self.on_drag)
         widget.bind("<ButtonRelease-1>", self.on_drop)
-        widget.configure(cursor="hand1")
+        widget.configure(cursor="hand2")
         for child in widget.winfo_children():
             self.bind_events_to_widget_and_children(child)
 

@@ -4,6 +4,12 @@ from pprint import pprint
 
 class GameModel:
     def __init__(self, save_path):
+        """
+        Initialise le modèle du jeu.
+
+        Args:
+            save_path (str): Le chemin vers le fichier de sauvegarde.
+        """
         self.path_to_csv_insa = "assets/donnees_version_insa.csv"
         self.path_to_csv_classic = "assets/donnees_version_classique.csv"
         
@@ -15,6 +21,11 @@ class GameModel:
         self.read_save()
 
     def read_save(self):
+        """
+        Lit les données de sauvegarde du joueur à partir du fichier spécifié par `save_path`.
+        Cette méthode charge le mode de jeu et la liste des items précédemment découverts par le joueur.
+        Elle appelle ensuite `load_gamemode_items` pour initialiser les items spécifiques au mode de jeu.
+        """
         with open(self.save_path, 'r', encoding='utf-8', newline='') as file:
             reader = csv.reader(file)
             first_row = next(reader)
@@ -34,6 +45,12 @@ class GameModel:
 
 
     def load_gamemode_items(self):
+        """
+        Charge la configuration des items et de leurs combinaisons possibles en fonction du mode de jeu (`self.gamemode`).
+        Les données sont lues à partir d'un fichier CSV (soit `self.path_to_csv_insa` ou `self.path_to_csv_classic`).
+        Les items de base (débloqués par défaut) sont identifiés et ajoutés aux `discovered_items`.
+        Les recettes de combinaison sont stockées dans le `merge_dict` de chaque item.
+        """
         if self.gamemode == "INSA":
             path = self.path_to_csv_insa
         else:
@@ -66,6 +83,7 @@ class GameModel:
                     print(f"/!\\ Skipping malformed row in {path}: {row}") 
         
     def write_save(self):
+        """Écrit l'état actuel du jeu (mode de jeu et items découverts) dans le fichier de sauvegarde."""
         with open(self.save_path, 'w', encoding='utf-8', newline='') as file:
             writer = csv.writer(file)
 
@@ -76,6 +94,15 @@ class GameModel:
 
 
     def get_or_create_item(self, item_name):
+        """
+        Récupère un item existant par son nom ou le crée s'il n'existe pas.
+
+        Args:
+            item_name (str): Le nom de l'item.
+
+        Returns:
+            Item: L'objet Item correspondant.
+        """
         item = self.items_dict.get(item_name, None)
         if item is None:
             item = Item(item_name)
@@ -85,12 +112,10 @@ class GameModel:
 
     def unlock_item(self, item):
         """
-        Debloque un objet et l'ajoute a la liste des objets decouverts.
+        Débloque un item et l'ajoute à la liste des items découverts.
 
-        Parametres :
-        -----------
-        item_name : str
-            L'item a debloquer.
+        Args:
+            item (Item): L'item à débloquer.
         """
         self.discovered_items.add(item)
         self.write_save()

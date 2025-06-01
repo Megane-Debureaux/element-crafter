@@ -5,69 +5,59 @@ import random
 class GameControler:
     
     def __init__(self, global_controler, pseudo, save_path):
+        """
+        Initialise le contrôleur du jeu.
+
+        Args:
+            global_controler (GlobalController): Le contrôleur global de l'application.
+            pseudo (str): Le pseudo du joueur.
+            save_path (str): Le chemin vers le fichier de sauvegarde.
+        """
         
         self.game_model = GameModel(save_path)
         self.game_view = GameView(self)
-        self.score = len(self.game_model.discovered_items)
         self.pseudo = pseudo
         self.global_controler = global_controler
 
     
-    def change_score(self, gamemodel):
+    def get_score(self):
         """
-            Parameters
-            ----------
-            gamemodel : classe
+        Récupère le score actuel du joueur.
 
-            Returns
-            -------
-            score : indique le nombre d'items découverts 
-            nb_all_items :indique le nombre d'items en tout
+        Returns:
+            tuple[int, int]: Le nombre d'items découverts et le nombre total d'items.
         """
         
-        score = self.score
-        list_items = []
-        nb_all_items = 0
-        for item in gamemodel.items_dict.keys:
-            list_items.append(item)
+        score = len(self.game_model.discovered_items)
+        total = len(list(self.game_model.items_dict.keys()))
         
-        nb_all_items = len(list_items)
-        
-        return score, nb_all_items
+        return score, total
         
         
     def merge_items(self, item_1, item_2, event):
         """
-        Permet de mettre à jour la liste des éléments découverts dans le modèle, ainsi que l'interface correspondante dans la vue
-        C'est un callback appelé par les DragManager lorsqu'un item est déposé sur un autre.
-        
-        Parameters
-        ----------
-        item_1 : premier item selectionné par le joueur
-            
-        item_2 : deuxième item selectionné par le joueur
+        Fusionne deux items et met à jour le modèle et la vue.
 
-        Returns
-        -------
-        None.
-
+        Args:
+            item_1 (Item): Le premier item.
+            item_2 (Item): Le deuxième item.
+            event (Event): L'événement de dépôt (drag and drop).
         """
         new_item = item_1.merge_dict.get(item_2, None)
         if new_item is None:
             return
         self.game_model.unlock_item(new_item)
         self.game_view.refresh_ui()
+        
         self.game_view.create_draggable_widget(new_item, event)
         
                        
     def find_useless_items(self):
         """
-        Permet de trouver les items pour lesquels il n'y a plus de d'action à réaliser. Tous les items possible ont été débloqué avec lui.
+        Identifie les items avec lesquels aucune nouvelle combinaison ne peut être faite.
 
-        Returns : 
-        -------
-        None.
-
+        Returns:
+            list[Item]: La liste des items devenus inutiles.
         """
         discovered_items = self.game_model.discovered_items
         
@@ -93,12 +83,10 @@ class GameControler:
         
     def get_hint(self):
         """
-        parcourt le dictionnaire et trouve le/les élément(s) que l’on peut créer en un coups à partir de ceux déjà découverts, 
-        pour aider le joueur
+        Trouve un item qui peut être créé à partir des items découverts.
 
-        Returns
-        -------
-        Item or None.
+        Returns:
+            Item | None: Un item pouvant être créé, ou None si aucun indice n'est disponible.
         """
         discovered_items = self.game_model.discovered_items
         if not discovered_items:
@@ -122,6 +110,7 @@ class GameControler:
 
     
     def display_hint(self):
+        """Affiche une fenêtre popup avec un indice pour le joueur."""
         hint_item = self.get_hint()
         if hint_item:
             self.game_view.display_hint_popup(f"Essayez de faire ceci : '{hint_item.name}'.")
@@ -130,24 +119,20 @@ class GameControler:
 
 
     def clear_all_draggable_items(self, event=None):
-        """Clear all draggable items from the canvas"""
+        """Supprime tous les items déplaçables de la zone de jeu."""
         for widget in self.game_view.winfo_children():
             if hasattr(widget, 'is_draggable') and widget.is_draggable:
                 widget.destroy()
 
 
     def return_to_menu(self, event=None):
-        """
-        permet de retourner au menu (sauvegarde automatiquement la partie)
-        """
+        """Sauvegarde la partie et retourne au menu principal."""
         self.game_model.write_save()
         self.global_controler.switch_to_menu(self.pseudo)
         
         
     def quit(self, event=None):
-        """
-        permet de quitter le jeu (sauvegarde automatiquement la partie)
-        """
+        """Sauvegarde la partie et quitte le jeu."""
         self.game_model.write_save()
         self.game_view.quit()
         

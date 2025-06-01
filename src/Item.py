@@ -1,30 +1,20 @@
 class Item:
     """
-    Represente un item dans le jeu.
+    Représente un item dans le jeu.
 
     Attributs :
-    ----------
-    name : str
-        Le nom de l'objet.
-    image : str
-        Le chemin vers l'image associee a l'objet.
-    merge_dict : dict
-        Un dictionnaire contenant les combinaisons possibles avec d'autres objets.
-
-    Methodes :
-    ---------
-    add_merge(item2, result):
-        Ajoute une combinaison possible avec un autre objet dans le dictionnaire des combinaisons.
+        name (str): Le nom de l'objet.
+        image_name (str): Le nom du fichier image de l'objet.
+        tk_image (PhotoImage): L'objet image Tkinter.
+        merge_dict (dict): Dictionnaire des combinaisons possibles avec d'autres objets.
     """
 
     def __init__(self, name):
         """
-        Initialise un nouvel objet avec un nom.
+        Initialise un nouvel item.
 
-        Parametres :
-        -----------
-        name : str
-            Le nom de l'objet.
+        Args:
+            name (str): Le nom de l'item.
         """
         self.name = name
         self.image_name = name + ".jpg"
@@ -33,16 +23,14 @@ class Item:
 
     def add_merge(self, item2, result):
         """
-        Ajoute une combinaison possible avec un autre objet.
+        Ajoute une combinaison possible avec un autre item.
 
-        Parametres :
-        -----------
-        item2 : str
-            L'item avec lequel cet objet peut etre combine.
-        result : str
-            L'item qui est le resultat de la combinaison.
+        Args:
+            item2 (Item): L'item avec lequel cet objet peut être combiné.
+            result (Item): L'item résultant de la combinaison.
         """
         self.merge_dict[item2] = result
 
     def __str__(self):
+        """Retourne une représentation textuelle de l'item."""
         return f"Item(name={self.name})"
