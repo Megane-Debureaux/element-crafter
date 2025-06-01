@@ -58,7 +58,7 @@ class MenuView(tk.Tk) :
         
         #initialisation d'un controler et de la fenêtre (dimension, couleur)
         self.controler = controler
-        self.geometry("2000x1000")
+        self.geometry("1600x900")
         self.bg = '#d6fcff'
         self.configure(bg = self.bg)
         

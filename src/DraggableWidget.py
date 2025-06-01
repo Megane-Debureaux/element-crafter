@@ -34,6 +34,8 @@ class DraggableWidget():
         self.widget.place(x=x, y=y)
 
     def on_drop(self, event):
+        self.widget.grab_release()
+
         self.widget.place_forget()
         
         x, y = event.widget.winfo_pointerxy()

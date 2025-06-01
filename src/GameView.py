@@ -16,7 +16,7 @@ class GameView(tk.Tk):
         title = tk.Label(text="Infinite Crafter")
         title.pack(side=tk.TOP)
         self.controler = controler
-        self.geometry("1280x720")
+        self.geometry("1600x900")
         self.create_widgets()
         
     def create_widgets(self):
@@ -161,13 +161,13 @@ class GameView(tk.Tk):
             name_label.config(cursor="hand2")
             image_widget.config(cursor="hand2") 
             
-            item_entry_frame.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event))
-            name_label.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event))
-            image_widget.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event))
+            item_entry_frame.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event, start_dragging_immediately=True))
+            name_label.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event, start_dragging_immediately=True))
+            image_widget.bind("<Button-1>", lambda event: self.create_draggable_widget(item, event, start_dragging_immediately=True))
 
 
 
-    def create_draggable_widget(self, item, event):
+    def create_draggable_widget(self, item, event, start_dragging_immediately=False):
         """
         Crée un widget déplaçable pour un item.
 
@@ -185,23 +185,20 @@ class GameView(tk.Tk):
             
             label = tk.Label(self, image=item.tk_image, bg="white", relief="raised", borderwidth=2)
             
-            x = event.widget.winfo_rootx() - self.winfo_rootx() + event.x
-            y = event.widget.winfo_rooty() - self.winfo_rooty() + event.y
-            
-            label.place(x=x, y=y)
-            draggable_widget = DraggableWidget(label, item, self.controler.merge_items)
-            
         except Exception as e:
             print(f"Error creating draggable item for {item.name}: {e}")
             # Create a text-based draggable widget as fallback
             label = tk.Label(self, text=item.name, bg="lightgray", relief="raised", borderwidth=2)
             
-            x = event.widget.winfo_rootx() - self.winfo_rootx() + event.x
-            y = event.widget.winfo_rooty() - self.winfo_rooty() + event.y
-            
-            label.place(x=x, y=y)
-            draggable_widget = DraggableWidget(label, item, self.controler.merge_items)
+        x = event.widget.winfo_rootx() - self.winfo_rootx() + event.x
+        y = event.widget.winfo_rooty() - self.winfo_rooty() + event.y
+        
+        label.place(x=x-32, y=y-32)
+        draggable_widget = DraggableWidget(label, item, self.controler.merge_items)
 
+        if (start_dragging_immediately):
+            draggable_widget.on_start(event)
+            label.grab_set()
 
     def display_hint_popup(self, message):
         """
