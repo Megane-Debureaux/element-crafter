@@ -65,14 +65,16 @@ Pour limiter les erreurs dans le menu, plusieurs sécurités ont été mises en 
 
 Lorsqu'une partie est créée ou chargée, la fenêtre de jeu s'ouvre. À droite de la fenêtre apparaissent les éléments à fusionner, avec leurs noms et illustrations correspondants. Lorsqu'un élément ne peut plus être fusionné (il n'appartient à aucun combinaison non découverte), il apparaît grisé. Il est donc **inutile** de chercher des combinaisons à partir de cet élément.
 
-Pour fusionner deux éléments,le joueur peut récupérer les éléments qu'il souhaite fusionner dans la liste déroulante à droite de la fenêtre en cliquant sur l'élément voulu. Une image apparaît, qu'il peut déplacer à sa guise avec la souris.
+Pour fusionner deux éléments, le joueur peut récupérer les éléments qu'il souhaite fusionner dans la liste déroulante à droite de la fenêtre en cliquant sur l'élément voulu. Une image apparaît, qu'il peut déplacer à sa guise avec la souris.
 Lorsque deux éléments sont superposés, ils fusionnent si c'est possible et le résultat apparaît à la place.
 Il apparaît également dans la liste des éléments, à droite de la fenêtre.
 
-Le score s'affiche en bas de la fenêtre de jeu. Chaque combinaison permet d'ajouter 1 au score. Il y a 95 combinaisons à trouver pour le mode Classique, et 60 combinaisons pour le mode INSA.
+Le score s'affiche en bas de la fenêtre de jeu. Chaque combinaison permet d'ajouter 1 au score. Il y a 90 éléments à trouver pour le mode Classique, et 70 éléments pour le mode INSA.
 
 
 ## Difficulté du projet
 
 L'algorithme complexe de notre projet réside dans la recherche des éléments devenus inutiles. En effet, les données des combinaisons sont stockées dans le CSV, dans une structure qui s'apparente à celle d'un graphe.
 Pour explorer les combinaisons et déterminer les éléments devenus inutiles, nous devons effectuer un parcours de graphe, ce qui correspond bien aux attentes vis-à-vis de l'algorithme complexe.
+
+Nous avons aussi un algorithme d'indices, permettant d'indiquer à l'utilisateur un élément accessible en un coup. Celui-ci réside, lui-aussi, dans le parcours d'un graphe.
