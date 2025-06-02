@@ -1,4 +1,4 @@
-Element 1 ;Element 2;Resultat
+Element 1;Element 2;Résultat
 ;;Feu
 ;;Eau
 ;;Vent
@@ -71,8 +71,8 @@ Nuit;Ciel;Etoiles
 Ciel;Etoiles;Espace
 Vie;Espace;Extraterrestres
 Extraterrestres;Fusée à eau;Ovni
-Feu;Pierre;M�tal
-M�tal;Humain;Outils
+Feu;Pierre;Métal
+Métal;Humain;Outils
 Outils;Arbre;Bois
 Eau;Bois;Bateau
 Bateau;Mer;Voyage

@@ -48,19 +48,19 @@ RI;Argent;Olivier
 Listés;Olivier;Pizza
 CDP;William;Error 404
 After;William;Chamas
-Etudiant;Argent;Asso
+Étudiant;Argent;Asso
 Asso;After;24H
-Etudiant;Sport;SHN
-Etudiant;Etudiant;Classique
-Etudiant;Travail;SCAN
-Etudiant;Chômage;Eurinsa
-Etudiant;Hackers;Asinsa
-Etudiant;Pizza;Amerinsa
-Asso;Asinsa;la SA
-Direction de l'INSA;Etudiant;Rotonde
+Étudiant;Sport;SHN
+Étudiant;Étudiant;Classique
+Étudiant;Travail;SCAN
+Étudiant;Chômage;Eurinsa
+Étudiant;Hackers;Asinsa
+Étudiant;Pizza;Amerinsa
+Asso;Asinsa;La SA
+Direction de l'INSA;Étudiant;Rotonde
 Bâtiment;Dodo;Bât D
 Listés;Bâtiment;Bât C
-Asso;Rotonde;L'Art scène
+Asso;Rotonde;L'Art-Scène
 Rotonde;Sport;Ragda
-24H;Etudiant; Sport
-Post-partiels; Chimie; Dodo
+24H;Étudiant;Sport
+Post-partiels;Chimie;Dodo
