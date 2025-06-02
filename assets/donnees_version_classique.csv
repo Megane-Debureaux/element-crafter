@@ -67,7 +67,7 @@ Vent;Vapeur;Nuage
 Vent;Nuage;Ciel
 Ciel;Pierre;Lune
 Lune;Ciel;Nuit
-Nuit;Ciel ;Etoiles
+Nuit;Ciel;Etoiles
 Ciel;Etoiles;Espace
 Vie;Espace;Extraterrestres
 Extraterrestres;Fusée à eau;Ovni
