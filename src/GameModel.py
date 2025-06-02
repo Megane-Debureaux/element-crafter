@@ -58,7 +58,7 @@ class GameModel:
 
         with open(path, 'r', encoding='utf-8') as file: 
             reader = csv.reader(file, delimiter=';')
-            header = next(reader)  # Skip the header line
+            header = next(reader) 
             for row in reader:
                 if len(row) >= 3:
                     item_1_name, item_2_name, result_name = row[0], row[1], row[2]

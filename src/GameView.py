@@ -13,8 +13,6 @@ class GameView(tk.Tk):
         """
         super().__init__()
         self.title("Infinite Crafter")
-        # title = tk.Label(text="Infinite Crafter")
-        # title.pack(side=tk.TOP)
         self.controler = controler
         self.geometry("1600x900")
         self.widgets_font = font.Font(family = "Cascadia Code", size = 20)
@@ -22,12 +20,12 @@ class GameView(tk.Tk):
         
     def create_widgets(self):
         """Crée et configure les widgets de l'interface graphique du jeu."""
+
+        # Right area
         self.right_frame = tk.Frame(self, width=200, bg='#d6fcff')
         self.right_frame.pack(side=tk.RIGHT, fill=tk.Y, expand=False)
         self.right_frame.pack_propagate(False)  # Prevent frame from shrinking to fit content
         
-        # Right area
-
         self.canvas = tk.Canvas(self.right_frame, bg='#d6fcff')
         self.scrollbar = ttk.Scrollbar(self.right_frame, orient=tk.VERTICAL, command=self.canvas.yview)
         self.scroll_frame = tk.Frame(self.canvas, bg='#d6fcff')
@@ -44,7 +42,6 @@ class GameView(tk.Tk):
         self.canvas.bind_all("<MouseWheel>", lambda event: self.canvas.yview_scroll(int(-1*(event.delta/120)), "units"))
 
         # Quit button
-
         self.quit_button = tk.Button(self, text="Quitter", command=self.quit, font = self.widgets_font, bg = "#ff7171")
         self.quit_button.place(x=0, y=0)
         self.quit_button.bind("<Button-1>", self.controler.return_to_menu)
@@ -57,27 +54,24 @@ class GameView(tk.Tk):
         self.score_label = tk.Label(self, text="Score: 0/0", font=self.widgets_font)
         self.score_label.place(x=self.quit_button.winfo_reqwidth() + self.hint_button.winfo_reqwidth() + 20, y=0)
 
-
         # Bin icon
         try:
-            # Use PIL to load JPG and convert to PhotoImage
             bin_pil_image = Image.open("assets/pictures/Poubelle.jpg")
-            bin_pil_image = bin_pil_image.resize((64, 64), Image.Resampling.LANCZOS)  # Resize if needed
+            bin_pil_image = bin_pil_image.resize((64, 64), Image.Resampling.LANCZOS)  
             bin_image = ImageTk.PhotoImage(bin_pil_image)
             self.bin_icon = tk.Label(self, image=bin_image)
             self.bin_icon.image = bin_image  
             self.bin_icon.place(x=0, rely=1.0, anchor="sw")
         except Exception as e:
             print(f"Could not load bin icon: {e}")
-            # Fallback to text
             self.bin_icon = tk.Label(self, text="🗑️", font=("Arial", 32))
             self.bin_icon.place(x=0, rely=1.0, anchor="sw")
 
-        self.bin_icon.bin = True  # Custom attribute to identify the bin
+        # On met un booléen custom dans le widget tkinter de la poubelle pour l'identifier facilement (pour le drag n drop).
+        self.bin_icon.bin = True 
         self.bin_icon.bind("<Button-1>", self.controler.clear_all_draggable_items)
 
         # Update the whole UI
-
         self.refresh_ui()
 
 
@@ -94,6 +88,7 @@ class GameView(tk.Tk):
 
     def refresh_ui(self):
         """Rafraîchit l'interface utilisateur, met à jour le score et la liste des items découverts."""
+
         # Update score label
         score, total = self.controler.get_score()
         self.score_label.config(text=f"Score : {score}/{total}")
@@ -157,7 +152,6 @@ class GameView(tk.Tk):
             name_label.config(cursor="X_cursor")
             image_widget.config(cursor="X_cursor") 
         else:
-            # Bind click event to create draggable image
             item_entry_frame.config(cursor="hand2")
             name_label.config(cursor="hand2")
             image_widget.config(cursor="hand2") 
@@ -188,7 +182,6 @@ class GameView(tk.Tk):
             
         except Exception as e:
             print(f"Error creating draggable item for {item.name}: {e}")
-            # Create a text-based draggable widget as fallback
             label = tk.Label(self, text=item.name, bg="lightgray", relief="raised", borderwidth=2)
             
         x = event.widget.winfo_rootx() - self.winfo_rootx() + event.x
