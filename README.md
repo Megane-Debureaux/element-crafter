@@ -63,14 +63,17 @@ Pour limiter les erreurs dans le menu, plusieurs sécurités ont été mises en 
 
 ### Jeu
 
-Lorsqu'une partie est créée ou chargée, la fenêtre de jeu s'ouvre. À droite de la fenêtre apparaissent les éléments à fusionner, avec leurs noms et illustrations correspondants. Lorsqu'un élément ne peut plus être fusionné (il n'appartient à aucun combinaison non découverte), il apparaît grisé. Il est donc **inutile** de chercher des combinaisons à partir de cet élément.
+Lorsqu'une partie est créée ou chargée, la fenêtre de jeu s'ouvre. À droite de la fenêtre apparaissent les éléments à fusionner, avec leurs noms et illustrations correspondants. Lorsqu'un élément ne peut plus être fusionné (il n'appartient à aucun combinaison non découverte), il apparaît grisé. On ne peut plus accéder à cet élément.
 
 Pour fusionner deux éléments, le joueur peut récupérer les éléments qu'il souhaite fusionner dans la liste déroulante à droite de la fenêtre en cliquant sur l'élément voulu. Une image apparaît, qu'il peut déplacer à sa guise avec la souris.
 Lorsque deux éléments sont superposés, ils fusionnent si c'est possible et le résultat apparaît à la place.
 Il apparaît également dans la liste des éléments, à droite de la fenêtre.
 
-Le score s'affiche en bas de la fenêtre de jeu. Chaque combinaison permet d'ajouter 1 au score. Il y a 90 éléments à trouver pour le mode Classique, et 70 éléments pour le mode INSA.
+Le score s'affiche en haut de la fenêtre de jeu. Chaque combinaison permet d'ajouter 1 au score. Il y a 90 éléments à trouver pour le mode Classique, et 68 éléments pour le mode INSA.
 
+Un système d'indices est mis en place pour guider le joueur : en cliquant sur le bouton, il lui est indiqué un élément qu'il peut obtenir avec ceux dont il dispose déjà.
+
+Enfin, une icône de poubelle est visible en bas à gauche de l'écran. En glissant un élément dessus, il est supprimé, et si le joueur clique sur la poubelle, cela supprime tous les éléments dans la zone de jeu.
 
 ## Difficulté du projet
 

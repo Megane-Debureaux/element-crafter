@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, font
 from PIL import Image, ImageTk 
 from DraggableWidget import DraggableWidget
 
@@ -13,23 +13,24 @@ class GameView(tk.Tk):
         """
         super().__init__()
         self.title("Infinite Crafter")
-        title = tk.Label(text="Infinite Crafter")
-        title.pack(side=tk.TOP)
+        # title = tk.Label(text="Infinite Crafter")
+        # title.pack(side=tk.TOP)
         self.controler = controler
         self.geometry("1600x900")
+        self.widgets_font = font.Font(family = "Cascadia Code", size = 20)
         self.create_widgets()
         
     def create_widgets(self):
         """Crée et configure les widgets de l'interface graphique du jeu."""
-        self.right_frame = tk.Frame(self, width=200, bg="lightblue")
+        self.right_frame = tk.Frame(self, width=200, bg='#d6fcff')
         self.right_frame.pack(side=tk.RIGHT, fill=tk.Y, expand=False)
         self.right_frame.pack_propagate(False)  # Prevent frame from shrinking to fit content
         
         # Right area
 
-        self.canvas = tk.Canvas(self.right_frame, bg="lightblue")
+        self.canvas = tk.Canvas(self.right_frame, bg='#d6fcff')
         self.scrollbar = ttk.Scrollbar(self.right_frame, orient=tk.VERTICAL, command=self.canvas.yview)
-        self.scroll_frame = tk.Frame(self.canvas, bg="lightblue")
+        self.scroll_frame = tk.Frame(self.canvas, bg='#d6fcff')
         self.scroll_window = self.canvas.create_window((0, 0), window=self.scroll_frame, anchor="nw")
         
         self.canvas.grid(row=0, column=0, sticky="nsew")
@@ -44,16 +45,16 @@ class GameView(tk.Tk):
 
         # Quit button
 
-        self.quit_button = tk.Button(self, text="Quitter", command=self.quit)
+        self.quit_button = tk.Button(self, text="Quitter", command=self.quit, font = self.widgets_font, bg = "#ff7171")
         self.quit_button.place(x=0, y=0)
         self.quit_button.bind("<Button-1>", self.controler.return_to_menu)
 
         # Hint button
-        self.hint_button = tk.Button(self, text="💡 Obtenir un indice", command=self.controler.display_hint)
+        self.hint_button = tk.Button(self, text="💡 Obtenir un indice", command=self.controler.display_hint, font = self.widgets_font, bg = "#f5eb95")
         self.hint_button.place(x=self.quit_button.winfo_reqwidth() + 10, y=0)
 
         # Score Label
-        self.score_label = tk.Label(self, text="Score: 0/0", font=("Arial", 12))
+        self.score_label = tk.Label(self, text="Score: 0/0", font=self.widgets_font)
         self.score_label.place(x=self.quit_button.winfo_reqwidth() + self.hint_button.winfo_reqwidth() + 20, y=0)
 
 
