@@ -57,7 +57,7 @@ Plat;Humain;Vie
 Vie;Temps;Mort
 Temps;Temps;Evolution
 Humain;Mer;Plongée
-Plongée;Algues;Poisson
+Plongée;Algue;Poisson
 Poisson;Evolution;Dinosaures
 Dinosaures;Mort;Météorite
 Amour;Temps;Vie
