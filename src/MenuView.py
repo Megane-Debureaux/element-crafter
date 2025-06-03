@@ -13,7 +13,7 @@ class MenuView(tk.Tk) :
     Attributs : 
         title : titre de la fenêtre
         gamemode : mode de jeu choisi par l'utilisateur 
-        current_save : sauvegarde courente du jeu en cours
+        current_save : sauvegarde sélectionnée dans la listbox
         controler : controler issu de la classe MenuControler
         validate_command : validation des entrees a laquelle on passe %P la valeur de l'entree après changement
         corps : police pour le corps du menu
@@ -66,7 +66,7 @@ class MenuView(tk.Tk) :
         self.gamemode = tk.StringVar()
         self.gamemode.initialize("Classique")
         
-        #initialisation d'un attribut qui stocke les sauvegardes pour chaque joueur
+        #initialisation d'un attribut qui stocke la sauvegarde sélectionnée dans la listbox
         self.current_save = ""
         
         #Enregistrement d'une fonction de validation des entrees a laquelle on passe %P la valeur de l'entree après changement
