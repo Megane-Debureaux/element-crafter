@@ -61,7 +61,7 @@ Pour fusionner deux éléments, le joueur peut récupérer les éléments qu'il 
 
 Lorsque deux éléments sont superposés et qu'une combinaison entre eux existe, ils fusionnent et le l'élément résultant apparaît à leur place. Il est alors débloqué dans la liste à droite de la fenêtre et peut être utilisé à l'infini pour créer d'autres combinaisons.
 
-Le score s'affiche en haut de la fenêtre de jeu. Chaque combinaison permet d'ajouter 1 au score. Il y a 90 éléments à trouver pour le mode Classique, et 68 éléments pour le mode INSA.
+Le score s'affiche en haut de la fenêtre de jeu. Chaque combinaison permet d'ajouter 1 au score. Il y a 90 éléments à trouver pour le mode Classique, et 64 éléments pour le mode INSA.
 
 Un système d'indices est mis en place pour guider le joueur : en cliquant sur le bouton "Indice", il lui est indiqué un élément qu'il peut obtenir avec ceux dont il dispose déjà. La recherche de cet élément se fait en parcourant les combinaisons possibles, ce qui constitue notre second "algorithme non trivial".
 
