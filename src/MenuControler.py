@@ -1,5 +1,4 @@
-import os
-import csv
+import os, csv
 from MenuView import MenuView
 
 class MenuControler:
@@ -29,13 +28,13 @@ class MenuControler:
     quit():
         Permet de quitter le jeu
     cancel_new_game():
-        Permet de fermer la fenetre de création de nouvelle partie
+        Permet de fermer l'interface de création de nouvelle partie
     cancel_save_edition():
-        Permet de fermer la fenêtre de chargement / suppression de sauvegarde
+        Permet de fermer l'interface de chargement / suppression de sauvegarde
     entry_modification_is_valid(content):
         Verifie la validite de la saisie de l'utilisateur, a chaque caractere ajoute
     entry_content_is_valid(content):
-        Verifie si l'utilisateur a entre un nom de fichier/dossier valide
+        Verifie si l'utilisateur a entre un nom de fichier/dossier valide (non vide)
     """
 
     def __init__(self, global_controler, username = None):
@@ -158,6 +157,6 @@ class MenuControler:
     
     def entry_content_is_valid(self, content):
         """
-        Verifie si l'utilisateur a entre un nom de fichier/dossier valide
+        Verifie si l'utilisateur a entre un nom de fichier/dossier valide (non vide)
         """
         return len(content.strip()) >= 1
