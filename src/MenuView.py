@@ -22,6 +22,7 @@ class MenuView(tk.Tk) :
         frame_saves : zone contenant la liste déroulante et les widgets permettant de gérer les choix concernants les sauvegardes
         frame_modes : zone contenant les widgets permettant de gérer les choix de mode de jeu
         display_saves : liste déroulante des sauvegardes du joueur
+        existing_loading_widgets : la valeur de cet attribut permet de savoir si un widget existe odéjà ou pas
        
         certains widgets sont passés en attributs pour permettre leur gestion par le controler
         
@@ -242,7 +243,7 @@ Voyons si tu peux tous les découvrir ! \n"
         
         # Ajouter les sauvegardes
         for save in liste_sauvegardes:
-            self.display_saves.insert(tk.END, save)
+            self.display_saves.insert(tk.END, save) #ajout du nom de la sauvegarde dans la liste
         
         # Lier ListBox a une sauvegarde choisie
         self.display_saves.bind("<<ListboxSelect>>", self.display_choice_saves)
