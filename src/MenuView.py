@@ -90,9 +90,13 @@ class MenuView(tk.Tk) :
         self.main_title = font.Font(family = 'Gabriola', size = 42, weight = 'bold')
         self.tuto_title = font.Font(family = 'Gabriola', size = 30, weight = 'bold')
         
+        #frame avec boutons quitter et retour
+        self.back_frame = tk.Frame(width = 300, height = 550, bg = self.bg)
+        self.back_frame.pack(side = tk.TOP, anchor = tk.W)
+        
         #bouton quitter en haut à gauche
-        button_quit = tk.Button(text = "Quitter", fg = "white", font = self.corps, bg = "#ff7171")
-        button_quit.pack(side = tk.TOP, anchor = tk.W)
+        button_quit = tk.Button(text = "Quitter", font = self.corps, bg = "#ff7171")
+        button_quit.pack(in_ = self.back_frame, side = tk.LEFT)
         button_quit.bind("<Button-1>", self.controler.quit)
         
         #titre Menu Principal
@@ -143,6 +147,11 @@ Voyons si tu peux tous les découvrir ! \n"
         #destruction de la frame initiale dans laquelle le joueur s'identifie
         self.frame.destroy()
         
+        #bouton retour 
+        back_button = tk.Button(text = "Retour", font = self.corps, bg = "#fff5bc")
+        back_button.pack(in_ = self.back_frame, side = tk.TOP, anchor = tk.W)
+        #à bind 
+        
         #création d'un frame à gauche de la fenêtre
         self.frame_modes = tk.Frame(width = 300, height = 550, bg = self.bg)
         self.frame_modes.pack(side = tk.LEFT, anchor = tk.CENTER, expand = 1, padx = 10)
@@ -150,7 +159,6 @@ Voyons si tu peux tous les découvrir ! \n"
         #création d'un frame à droite de la fenêtre
         self.frame_saves = tk.Frame(width = 300, height = 550, bg = self.bg)
         self.frame_saves.pack(side = tk.RIGHT, anchor = tk.CENTER, expand = 1)
-        
         
           #etiquette sauvegardes
         saves_label = tk.Label(text = "Sauvegardes", font = self.corps, bg = self.bg)
