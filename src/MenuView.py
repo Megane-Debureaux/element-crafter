@@ -15,7 +15,7 @@ class MenuView(tk.Tk) :
         controler : controler issu de la classe MenuControler
         validate_command : validation des entrees a laquelle on passe %P la valeur de l'entree après changement
         corps : police pour le corps du menu
-        main-title : police pour le titre principal du menu
+        main_title : police pour le titre principal du menu
         frame : zone contenant les widget permettant l'identification du joueur à l'ouverture du MenuView
         frame_saves : zone contenant la liste déroulante et les widgets permettant de gérer les choix concernants les sauvegardes
         frame_modes : zone contenant les widgets permettant de gérer les choix de mode de jeu
