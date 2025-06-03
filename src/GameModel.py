@@ -3,13 +3,16 @@ from Item import Item
 from pprint import pprint
 
 class GameModel:
-    def __init__(self, save_path):
-        """
-        Initialise le modèle du jeu.
+    """
+        Le modèle du jeu.
 
-        Args:
+        Propriétés:
+            items_dict (dict): Un dictionnaire contenant tous les items du jeu, indexés par leur nom.
+            discovered_items (set): Un ensemble contenant les items découverts par le joueur.
             save_path (str): Le chemin vers le fichier de sauvegarde.
         """
+    def __init__(self, save_path):
+        
         self.path_to_csv_insa = "assets/donnees_version_insa.csv"
         self.path_to_csv_classic = "assets/donnees_version_classique.csv"
         

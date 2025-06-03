@@ -3,21 +3,23 @@ from GameView import GameView
 import random
 
 class GameControler:
-    
-    def __init__(self, global_controler, pseudo, save_path):
-        """
-        Initialise le contrôleur du jeu.
+    """
+        Le contrôleur du jeu.
 
-        Args:
+        Propriétés:
             global_controler (GlobalController): Le contrôleur global de l'application.
+            game_view (GameView): La vue du jeu.
+            game_model (GameModel): le modèle du jeu.
             pseudo (str): Le pseudo du joueur.
             save_path (str): Le chemin vers le fichier de sauvegarde.
-        """
+    """
+    def __init__(self, global_controler, pseudo, save_path):
         
+        
+        self.global_controler = global_controler
         self.game_model = GameModel(save_path)
         self.game_view = GameView(self)
         self.pseudo = pseudo
-        self.global_controler = global_controler
 
     
     def get_score(self):

@@ -4,13 +4,15 @@ from PIL import Image, ImageTk
 from DraggableWidget import DraggableWidget
 
 class GameView(tk.Tk):
-    def __init__(self, controler):
-        """
-        Initialise la vue du jeu.
+    """
+        La vue du jeu.
 
-        Args:
+        Propriétés:
             controler (GameControler): Le contrôleur du jeu.
-        """
+            et tous les widgets tkinter nécessaires pour l'interface graphique.
+    """
+    def __init__(self, controler):
+        
         super().__init__()
         self.title("Infinite Crafter")
         self.controler = controler
