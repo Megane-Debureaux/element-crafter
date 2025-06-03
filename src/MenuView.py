@@ -6,9 +6,7 @@ import os
 
 class MenuView(tk.Tk) :
     """ 
-    C'est l'interface graphique du menu principal lorsque l'on lance le jeu. La vue principale contient un titre, deux 
-    RadioButton pour choisir le mode, une zone de saisie permettant d'entrer le nom d'utilisateur et une étiquette pour 
-    l'indiquer. Il y a aussi un bouton pour quitter le jeu.
+    C'est l'interface graphique du menu principal lorsque l'on lance le jeu. Il permet d'enregistrer les joueurs, de lancer ou de charger des parties et de gérer les parties sauvegardées.
     
     Attributs : 
         title : titre de la fenêtre
