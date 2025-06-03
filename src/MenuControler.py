@@ -51,11 +51,8 @@ class MenuControler:
         self.global_controler = global_controler
         self.user_dir_path = os.path.join("saves")
         self.menu_view = MenuView(self)
-        cwd = os.path.split(os.getcwd())[1]
-        if cwd != "projet-isn":
-            self.menu_view.display_wrong_working_directory()
-        else:
-            self.menu_view.create_menu_view()
+
+        self.menu_view.create_menu_view()
         self.user = username
         if self.user != None:
             self.load_saves("<Button-1>")
