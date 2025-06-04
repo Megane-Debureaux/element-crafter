@@ -149,7 +149,7 @@ Voyons si tu peux tous les découvrir ! \n"
         
         #bouton retour 
         back_button = tk.Button(text = "Retour", font = self.corps, bg = "#fff5bc")
-        back_button.pack(in_ = self.back_frame, side = tk.TOP, anchor = tk.W)
+        back_button.pack(in_ = self.back_frame, side = tk.TOP, anchor = tk.W, padx = 10)
         back_button.bind("<Button-1>", self.controler.back_to_main_menu)
         #à bind 
         
