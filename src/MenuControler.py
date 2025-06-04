@@ -115,7 +115,7 @@ class MenuControler:
                 file.close()
             self.global_controler.switch_to_game(self.user, save_path)
     
-    def quit(self, event):
+    def quit(self, event = "<Button-1>"):
         """
         Ferme la vue du menu.
         """
@@ -140,6 +140,10 @@ class MenuControler:
         self.menu_view.cancel_button_saves.destroy()
         self.menu_view.save_button.destroy()
         self.menu_view.existing_loading_widgets = False
+
+    def back_to_main_menu(self, event):
+        """Renvoie a la fenetre principale du menu"""
+        self.global_controler.switch_to_menu(None)
 
     def entry_modification_is_valid(self, content):
         """
