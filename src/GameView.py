@@ -204,6 +204,17 @@ class GameView(tk.Tk):
             message (str): Le message à afficher.
         """
         messagebox.showinfo("Indice", message)
+        
+    def display_end_game(self) : 
+        """
+        Affiche une fenêtre popup "Vous avez gagné"
+
+        Returns
+        -------
+        None.
+
+        """
+        messagebox.showinfo("Fin de la partie", "Bravo, vous avez gagné ! ")
 
     def quit(self):
         """Ferme la fenêtre du jeu."""

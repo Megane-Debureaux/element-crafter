@@ -138,6 +138,19 @@ class GameControler:
         self.game_model.write_save()
         self.game_view.quit()
         
+    def end_game(self) :
+        """
+        teste si la partie est finie
+
+        Returns
+        -------
+        None.
+
+        """
+        score, total = self.get_score()
+        if score == total : 
+            self.GameView.display_end_game()
+        
 if __name__ == "__main__":
     
     GameControler("..\\saves\\ln test\\test.csv")

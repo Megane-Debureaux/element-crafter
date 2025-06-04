@@ -242,9 +242,12 @@ Voyons si tu peux tous les découvrir ! \n"
         """
         # Recuperation de la liste des sauvegardes
         self.liste_sauvegardes = liste_sauvegardes
+        
+        #police dans la listbox
+        font_listbox = font.Font(family = "Cascadia Code", size = 12)
 
         # Creation d'une ListBox
-        self.display_saves = tk.Listbox(selectmode = tk.SINGLE, borderwidth = 2)
+        self.display_saves = tk.Listbox(selectmode = tk.SINGLE, borderwidth = 2, font = font_listbox)
         self.display_saves.grid(in_ = self.frame_saves, row = 2, column = 0, columnspan = 5)
         
         
