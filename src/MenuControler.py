@@ -31,6 +31,8 @@ class MenuControler:
         Permet de fermer l'interface de création de nouvelle partie
     cancel_save_edition():
         Permet de fermer l'interface de chargement / suppression de sauvegarde
+    back_to_main_menu():
+        Renvoie a la fenetre principale du menu
     entry_modification_is_valid(content):
         Verifie la validite de la saisie de l'utilisateur, a chaque caractere ajoute
     entry_content_is_valid(content):
