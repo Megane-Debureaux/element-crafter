@@ -36,7 +36,7 @@ class GlobalController:
         save_path : str
             Le chemin de la sauvegarde a charger.
         """
-        self.current_controller.quit("<Button-1>")
+        self.current_controller.quit()
         self.current_controller = GameControler(self, pseudo, save_path)
         self.current_controller.game_view.mainloop()
 

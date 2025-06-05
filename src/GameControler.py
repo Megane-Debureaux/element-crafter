@@ -52,6 +52,8 @@ class GameControler:
         self.game_view.refresh_ui()
         
         self.game_view.create_draggable_widget(new_item, event)
+
+        self.game_view.after(50, self.end_game)
         
                        
     def find_useless_items(self):
@@ -148,8 +150,8 @@ class GameControler:
 
         """
         score, total = self.get_score()
-        if score == total : 
-            self.GameView.display_end_game()
+        if score == total :
+            self.game_view.display_end_game()
         
 if __name__ == "__main__":
     
