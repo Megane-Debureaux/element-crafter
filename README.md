@@ -73,3 +73,10 @@ L'algorithme complexe de notre projet réside dans la recherche des éléments d
 Pour explorer les combinaisons et déterminer les éléments devenus inutiles, nous devons donc effectuer un parcours de graphe.
 
 Nous avons aussi un algorithme de recherche d'indices, permettant d'indiquer à l'utilisateur un élément accessible "en un coup". Il fonctionne donc lui aussi grâce à un parcours de graphe.
+
+## Implication des membres du groupe
+
+- DEBUREAUX Mégane : 25%
+- GARDETTE Hélène : 25%
+- OLLIER Gabin : 25%
+- POYET Chloé : 25%
