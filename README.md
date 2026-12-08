@@ -68,10 +68,3 @@ Le score s'affiche en haut de la fenêtre de jeu. Chaque combinaison permet d'aj
 Un système d'indices est mis en place pour guider le joueur : en cliquant sur le bouton "Indice", il lui est indiqué un élément qu'il peut obtenir avec ceux dont il dispose déjà. La recherche de cet élément se fait en parcourant les combinaisons possibles, ce qui constitue notre second "algorithme non trivial".
 
 Enfin, une icône de poubelle est visible en bas à gauche de l'écran. En glissant un élément dessus, il est supprimé, et si le joueur clique sur la poubelle, cela supprime tous les éléments dans la zone de jeu.
-
-## Difficulté du projet
-
-L'algorithme complexe de notre projet réside dans la recherche des éléments devenus inutiles. En effet, les données des combinaisons sont stockées dans le CSV, dans une structure qui s'apparente à celle d'un graphe.
-Pour explorer les combinaisons et déterminer les éléments devenus inutiles, nous devons donc effectuer un parcours de graphe.
-
-Nous avons aussi un algorithme de recherche d'indices, permettant d'indiquer à l'utilisateur un élément accessible "en un coup". Il fonctionne donc lui aussi grâce à un parcours de graphe.
