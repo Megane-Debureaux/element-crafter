@@ -1,23 +1,25 @@
 
-# Notre infinite-crafter revisité
+# Notre element crafter
+
+Ce projet a été réalisé en collaboration, dans le cadre d'un cours d'informatique donné en deuxième année à l'INSA Lyon.
 
 Étudiants : Mégane DEBUREAUX, Hélène GARDETTE, Gabin OLLIER, Chloé POYET
 
 ## Rappel du principe du jeu
 
-Notre projet est un crafteur infini. Il s'agit d'un jeu dans lequel le joueur dispose des quatre éléments de base (_Eau_, _Terre_, _Feu_, _Air_) qu'il peut fusionner pour en créer des nouveaux.
+Notre projet est un crafteur d'éléments. Il s'agit d'un jeu dans lequel le joueur dispose des quatre éléments de base (_Eau_, _Terre_, _Feu_, _Air_) qu'il peut fusionner pour en créer des nouveaux.
 
 Par exemple, s'il fusionne _Eau_ et _Terre_, il obtient _Plante_.
 
 Une fois qu'un objet a été créé, il peut être réutilisé à l'infini, jusqu'à ce que toutes les combinaisons aient été découvertes. Dans le cadre de notre projet, nous avons défini deux modes de jeu :
 
 - Un mode de jeu _Classique_ comportant une centaine de combinaisons, correspondant à la définition donnée ci-dessus.
-- Un mode de jeu _INSA_, qui est une version revisitée, basée sur les quatre éléments suivants : _Étudiant_, _Bâtiment_, _Turne_ et _Boulgour_.
+- Un mode de jeu _INSA_, qui est une version revisitée, basée sur les quatre éléments suivants : _Étudiant_, _Bâtiment_, _Turne_ et _Boulgour_. Ce mode de jeu est plutôt à titre humoristique, et ne reflète pas la réalité des choses à l'INSA Lyon.
 
 ## Instructions d'utilisation
 
-Pour lancer le jeu, il faut exécuter le fichier `main.py` depuis la racine du projet. Si le programme est exécuté depuis un autre répertoire, un message d'erreur s'affichera pour le signaler.
-Si le répertoire est le bon, une fenêtre "Menu Principal" s'ouvre, et le joueur peut entrer son pseudo. C'est sous ce pseudo que seront enregistrées ses parties. Il doit donc le conserver.
+Pour lancer le jeu, il faut exécuter le fichier `main.py`.
+Une fenêtre "Menu Principal" s'ouvre, et le joueur peut entrer son pseudo. C'est sous ce pseudo que seront enregistrées ses parties. Il doit donc le conserver.
 
 Dans la fenêtre suivante, le joueur peut soit commencer une nouvelle partie, soit reprendre une de ses parties précédentes.
 
@@ -73,10 +75,3 @@ L'algorithme complexe de notre projet réside dans la recherche des éléments d
 Pour explorer les combinaisons et déterminer les éléments devenus inutiles, nous devons donc effectuer un parcours de graphe.
 
 Nous avons aussi un algorithme de recherche d'indices, permettant d'indiquer à l'utilisateur un élément accessible "en un coup". Il fonctionne donc lui aussi grâce à un parcours de graphe.
-
-## Implication des membres du groupe
-
-- DEBUREAUX Mégane : 25%
-- GARDETTE Hélène : 25%
-- OLLIER Gabin : 25%
-- POYET Chloé : 25%
